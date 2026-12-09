@@ -1,0 +1,584 @@
+{
+ "workshop_id": 1767179069,
+ "tiles": {
+  "start": {
+   "hospital": 147,
+   "gangHQ_storeD": 149
+  },
+  "A": [
+   133,
+   131,
+   135
+  ],
+  "B": [
+   146,
+   145,
+   143
+  ],
+  "C": [
+   138,
+   137,
+   136
+  ],
+  "D": [
+   139,
+   141,
+   142
+  ]
+ },
+ "tile_locations": {
+  "131": [
+   "clinic",
+   "safehouse"
+  ],
+  "133": [
+   "subway",
+   "exit2"
+  ],
+  "135": [
+   "church",
+   "exit3"
+  ],
+  "136": [
+   "business",
+   "ganghq"
+  ],
+  "137": [
+   "business",
+   "storeB"
+  ],
+  "138": [
+   "storeA",
+   "exit1"
+  ],
+  "139": [
+   "business",
+   "storeC"
+  ],
+  "141": [
+   "ganghq",
+   "business"
+  ],
+  "142": [
+   "business",
+   "subway"
+  ],
+  "143": [
+   "ganghq",
+   "business"
+  ],
+  "145": [
+   "subway",
+   "safehouse"
+  ],
+  "146": [
+   "heliport",
+   "safehouse"
+  ],
+  "147": [
+   "hospital"
+  ],
+  "149": [
+   "storeD",
+   "ganghq"
+  ]
+ },
+ "helipad_tiles": [
+  131,
+  141,
+  143,
+  145,
+  147
+ ],
+ "ferry_tiles": [
+  135,
+  139,
+  142
+ ],
+ "notoriety": {
+  "A_4_5p": {
+   "levels": 7,
+   "penalty": [
+    0,
+    10,
+    30,
+    40,
+    60,
+    80,
+    100
+   ],
+   "thresholds_after_level": [
+    2,
+    5,
+    6
+   ]
+  },
+  "B_1_3p": {
+   "levels": 6,
+   "penalty": [
+    0,
+    10,
+    30,
+    50,
+    80,
+    100
+   ],
+   "thresholds_after_level": [
+    2,
+    4,
+    5
+   ]
+  },
+  "rewards": [
+   "1 asset",
+   "2 assets",
+   "1 asset + extra action disc"
+  ]
+ },
+ "lockers": {
+  "black": {
+   "vals": [
+    0,
+    70,
+    70,
+    100,
+    100
+   ],
+   "min": 5,
+   "draw": "contacts"
+  },
+  "green": {
+   "vals": [
+    0,
+    60,
+    60,
+    60,
+    90
+   ],
+   "min": 1,
+   "draw": "contacts+1"
+  },
+  "brown": {
+   "vals": [
+    0,
+    80,
+    110,
+    110,
+    110
+   ],
+   "min": 8,
+   "draw": "contacts-1"
+  }
+ },
+ "escape_plans": [
+  {
+   "casino": "I",
+   "bar": 90,
+   "restaurant": 60,
+   "gym": 70,
+   "nightclub": "I",
+   "art": 80,
+   "sh": [
+    50,
+    100,
+    "I"
+   ]
+  },
+  {
+   "casino": 90,
+   "bar": 60,
+   "restaurant": "I",
+   "gym": "I",
+   "nightclub": 80,
+   "art": 70,
+   "sh": [
+    100,
+    "I",
+    50
+   ]
+  },
+  {
+   "casino": 80,
+   "bar": "I",
+   "restaurant": 70,
+   "gym": 50,
+   "nightclub": 100,
+   "art": "I",
+   "sh": [
+    "I",
+    60,
+    90
+   ]
+  },
+  {
+   "casino": 60,
+   "bar": "I",
+   "restaurant": 90,
+   "gym": 80,
+   "nightclub": 70,
+   "art": "I",
+   "sh": [
+    "I",
+    50,
+    100
+   ]
+  },
+  {
+   "casino": 100,
+   "bar": "I",
+   "restaurant": 50,
+   "gym": 90,
+   "nightclub": 60,
+   "art": "I",
+   "sh": [
+    "I",
+    80,
+    70
+   ]
+  },
+  {
+   "casino": "I",
+   "bar": 70,
+   "restaurant": 80,
+   "gym": 100,
+   "nightclub": "I",
+   "art": 50,
+   "sh": [
+    60,
+    90,
+    "I"
+   ]
+  },
+  {
+   "casino": 50,
+   "bar": 100,
+   "restaurant": "I",
+   "gym": "I",
+   "nightclub": 90,
+   "art": 60,
+   "sh": [
+    70,
+    "I",
+    80
+   ]
+  },
+  {
+   "casino": 70,
+   "bar": 80,
+   "restaurant": "I",
+   "gym": "I",
+   "nightclub": 50,
+   "art": 100,
+   "sh": [
+    90,
+    "I",
+    60
+   ]
+  },
+  {
+   "casino": "I",
+   "bar": 50,
+   "restaurant": 100,
+   "gym": 60,
+   "nightclub": "I",
+   "art": 90,
+   "sh": [
+    80,
+    70,
+    "I"
+   ]
+  }
+ ],
+ "fixer": [
+  {
+   "n": "firstaid",
+   "c": 1
+  },
+  {
+   "n": "telephone",
+   "c": 2
+  },
+  {
+   "n": "disguise",
+   "c": 2
+  },
+  {
+   "n": "helicopter",
+   "c": 1
+  },
+  {
+   "n": "idcard",
+   "c": 4
+  },
+  {
+   "n": "energydrink",
+   "c": 2
+  },
+  {
+   "n": "motorcycle",
+   "c": 2,
+   "note": "mod tile prints 1; rulebook 2"
+  },
+  {
+   "n": "safe",
+   "c": 3
+  }
+ ],
+ "contact_nostar": [
+  "bribeCounty2",
+  "bribeFed2",
+  "sewer2",
+  "bribeSWAT2",
+  "informer3",
+  "medevac0",
+  "medic2",
+  "jetski0",
+  "chopper3",
+  "fixer4",
+  "generalstore2",
+  "medic2",
+  "informer3",
+  "gang3",
+  "informer3",
+  "spy1_2"
+ ],
+ "contact_star": [
+  "snitchFed1",
+  "snitchCounty1",
+  "snitchSWAT1",
+  "spy2_3",
+  "spy3_3",
+  "rallySWAT1",
+  "stunt1",
+  "fighter2(county+swat)",
+  "gang2",
+  "chopper2",
+  "boxer2(fed+swat)",
+  "fastcar3",
+  "ninja2(fed+county)",
+  "fixer3",
+  "sewer1",
+  "rallyFed1",
+  "rallyCounty1"
+ ],
+ "contact_step": {
+  "footprint=TRAVEL": [
+   "sewer",
+   "informer",
+   "medevac",
+   "jetski",
+   "chopper",
+   "fixer",
+   "generalstore",
+   "spy",
+   "gang"
+  ],
+  "cog=AVOID": [
+   "bribe",
+   "medic",
+   "snitch",
+   "rally",
+   "stunt",
+   "fighter",
+   "boxer",
+   "fastcar",
+   "ninja",
+   "gang"
+  ]
+ },
+ "sandra_deck": [
+  [
+   "sh2",
+   "-",
+   1,
+   "fixer,key"
+  ],
+  [
+   "sh3",
+   "-",
+   1,
+   "fixer,key"
+  ],
+  [
+   "storeA",
+   "+",
+   0,
+   "2contacts,brown"
+  ],
+  [
+   "exit2",
+   "-",
+   0,
+   "2contacts,exit"
+  ],
+  [
+   "gym",
+   "+",
+   1,
+   "2contacts"
+  ],
+  [
+   "sh1",
+   "-",
+   1,
+   "fixer,key"
+  ],
+  [
+   "art",
+   "+",
+   1,
+   "2contacts"
+  ],
+  [
+   "restaurant",
+   "+",
+   1,
+   "2contacts"
+  ],
+  [
+   "exit3",
+   "-",
+   0,
+   "2contacts,exit"
+  ],
+  [
+   "storeB",
+   "-",
+   0,
+   "2contacts,black"
+  ],
+  [
+   "storeD",
+   "-",
+   0,
+   "2contacts,allLockers"
+  ],
+  [
+   "nightclub",
+   "+",
+   1,
+   "2contacts"
+  ],
+  [
+   "exit1",
+   "-",
+   0,
+   "2contacts,exit"
+  ],
+  [
+   "casino",
+   "+",
+   1,
+   "2contacts"
+  ],
+  [
+   "bar",
+   "+",
+   1,
+   "2contacts"
+  ],
+  [
+   "storeC",
+   "+",
+   0,
+   "2contacts,green"
+  ]
+ ],
+ "costa_deck": [
+  [
+   "exit3",
+   "-",
+   "exit"
+  ],
+  [
+   "exit2",
+   "-",
+   "exit"
+  ],
+  [
+   "casino",
+   "+",
+   "2 asset?"
+  ],
+  [
+   "storeA",
+   "+",
+   "brown"
+  ],
+  [
+   "sh1",
+   "-",
+   "fixer,key"
+  ],
+  [
+   "nightclub",
+   "+",
+   ""
+  ],
+  [
+   "bar",
+   "+",
+   ""
+  ],
+  [
+   "exit1",
+   "-",
+   "exit"
+  ],
+  [
+   "restaurant",
+   "+",
+   ""
+  ],
+  [
+   "storeC",
+   "+",
+   "green"
+  ],
+  [
+   "storeB",
+   "-",
+   "black"
+  ],
+  [
+   "gym",
+   "+",
+   ""
+  ],
+  [
+   "sh2",
+   "-",
+   "fixer,key"
+  ],
+  [
+   "storeD",
+   "-",
+   "all"
+  ],
+  [
+   "sh3",
+   "-",
+   "fixer,key"
+  ],
+  [
+   "art",
+   "+",
+   ""
+  ]
+ ],
+ "board_hex_grid": "18 cells flat-top; cols x=545,747,950,1152,1355 px in 1865x1024 board image; start cells col3 y=393,628",
+ "open_questions": [
+  "RESUELTO: reglamento 2022 oficial dice 33 contactos y 16 Inspectores y Motocicleta $2k (el mod coincide)",
+  "Upgrade Pack: el reglamento oficial v22 (2 págs, upgrade_pack_rules_v22.pdf) solo muestra 4 poderes y 1 carta de misión de ejemplo; los otros 6 poderes y 5 misiones solo existen en las cartas físicas / archivo BGG de MiltoLab (403 desde aquí)",
+  "Gas Can contact card: efecto desconocido (solo 'añadir al mazo de contactos')"
+ ],
+ "mod_missions_homebrew": "6 cards, $60k each, differ from official Upgrade Pack missions (official: pick 1 of 3 abilities: +$5k income / 1 contact per day / avoid 1 SWAT per day). Follow official rulebook; mod missions optional only.",
+ "upgrade_powers_known": {
+  "Mr. Bones": "start 1 Gas Can; all City tiles count as Helipad; only 2 MP per turn",
+  "Lady T.": "refresh Fixer tiles like Equipment; pay $1k + tile cost each time",
+  "Kitty": "start controlling the starting-tile Gangs, $3k less; may not hire Gangs",
+  "Ruby": "enter closed Business without key; gain 2 Notoriety each time",
+  "missing": "6 more powers (10 cards in pack): need source"
+ },
+ "upgrade_powers_status": "Descargados los PDFs oficiales de Eagle-Gryphon (Drive): no incluyen los 6 poderes restantes. Kickstarter menciona borrador 'Da Silva - The Banker: +$2k cada vez que cobra ingresos' (no confirmado en versión final)."
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Escape Plan"><meta name="theme-color" content="#10151c"><title>Escape Plan digital</title><meta name="claude:search" content="Juego de mesa Escape Plan digital en 3D: huyes de la ciudad con el mayor botín mientras la policía cierra las salidas. Se juega contra IA con tres dificultades o con un amigo, con mapa 3D, cartas, reglas en PDF y partidas guardadas. Estilo juego de mesa de atracos y estrategia por turnos.">
+<style>html,body{margin:0;height:100%;background:#10151c;color:#eee;font:14px system-ui,sans-serif;overflow:hidden}#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;top:6px;left:8px;font-weight:600;text-shadow:0 1px 2px #000}#players{position:fixed;top:28px;left:8px;background:#000a;border-radius:8px;padding:4px 6px;font-size:12px}#players td{padding:1px 5px}#players .cur{background:#ffd40033}
+#panel{position:fixed;right:0;bottom:0;top:auto;max-height:46%;width:min(360px,100%);overflow:auto;background:#0d1117ee;padding:8px;border-top-left-radius:12px}#panel h3{margin:2px 0 6px;font-size:15px}#panel button{display:block;width:100%;margin:4px 0;padding:10px;background:#1f6feb;color:#fff;border:0;border-radius:8px;font-size:14px;text-align:left}
+#log{position:fixed;left:0;bottom:0;width:min(300px,50%);max-height:22%;overflow:auto;background:#0009;font-size:11px;padding:4px}
+#modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;z-index:5}.card{background:#161b22;border-radius:12px;padding:18px;max-width:80%}.card button{padding:10px 24px;background:#1f6feb;color:#fff;border:0;border-radius:8px;font-size:16px}
+#menu{overflow:auto;position:fixed;inset:0;background:#10151c;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}#menu select,#menu button,#menu input{font-size:16px;padding:8px}#tb{position:fixed;top:6px;right:6px;display:flex;gap:6px;flex-wrap:wrap;z-index:6;justify-content:flex-end;max-width:70%}#tb button,#tb select{padding:8px 10px;background:#1f6feb;color:#fff;border:0;border-radius:8px;font-size:14px}#tb button:disabled{opacity:.4}#banner{position:fixed;top:44px;left:50%;transform:translateX(-50%);background:#b62324;padding:6px 14px;border-radius:8px;display:none;z-index:6}#rival{position:fixed;left:8px;top:120px;max-width:260px;background:#000b;border:1px solid #ff8c1a;border-radius:8px;padding:6px 8px;font-size:12px;display:none;z-index:4;max-height:30%;overflow:auto}
+#insp{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;z-index:12;text-align:center}#insp .card{max-height:92%;overflow:auto}#insp button{padding:8px 20px;background:#1f6feb;color:#fff;border:0;border-radius:8px}
+#onl{display:none;max-width:90%;font-size:13px}#onl textarea{width:100%;font-size:11px}#saves{max-width:92%}#saves .sv{display:flex;gap:6px;margin:4px 0}#saves .sv button{padding:8px;background:#1f6feb;color:#fff;border:0;border-radius:8px;font-size:13px}
+.sel{display:none;gap:6px}.sel select{flex:1;font-size:15px;padding:8px;min-width:0}.sel button{width:auto!important;margin:0!important}
+body[data-lay=pc] #panel,body[data-lay=tablet] #panel{top:0;bottom:0;max-height:none;width:340px;border-radius:0;font-size:15px}
+body[data-lay=tablet] #panel{width:380px;font-size:17px}body[data-lay=tablet] #tb{max-width:48%}body[data-lay=pc] #tb{right:350px;max-width:calc(100% - 640px);min-width:420px}body[data-lay=tablet] #tb{right:390px}
+body[data-lay=pc] #panel button:hover{filter:brightness(1.25)}body[data-lay=pc] #log{max-height:30%;width:340px}
+body[data-lay=phone-l] #panel{left:0;right:0;width:auto;max-height:64px;padding:6px 8px;border-radius:0}body[data-lay=phone-l] #panel.big{max-height:70%;left:auto;width:320px}
+body[data-lay=phone-l] #panel.hasSel .lst,body[data-lay=phone-l] #panel.hasSel h3,body[data-lay=phone-l] #panel.hasSel small{display:none}body[data-lay=phone-l] #panel.hasSel .sel{display:flex}
+body[data-lay=phone-l] #log{display:none}body[data-lay=phone-l] #players{font-size:10px}body[data-lay=phone-l] #tb{max-width:75%}body[data-lay=phone-l] #tb button,body[data-lay=phone-l] #tb select{padding:5px 7px;font-size:12px}
+#pick{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;z-index:7}.pk{display:flex;align-items:center;gap:8px;margin:6px 0}.pk span{flex:1;font-size:13px}.pk button{padding:8px 14px;background:#1f6feb;color:#fff;border:0;border-radius:8px}.th{height:44px;border-radius:4px;margin-right:6px;vertical-align:middle;float:left}#panel button .th{float:none}
+
+:root{--fs:1}#panel{font-size:calc(14px*var(--fs))}#panel button{font-size:calc(14px*var(--fs))}body[data-lay=pc] #panel{font-size:calc(15px*var(--fs))}body[data-lay=tablet] #panel{font-size:calc(17px*var(--fs))}#hud,#players,#log,#rival{font-size:calc(12px*var(--fs))}#hud{font-size:calc(14px*var(--fs))}
+.gd{background:#1b2a41;border-left:3px solid #58a6ff;border-radius:6px;padding:6px 8px;margin:4px 0 8px;font-size:.85em;line-height:1.35}.gd .why{color:#ffb86b;margin-top:4px}
+.fl{position:fixed;z-index:20;font-weight:700;pointer-events:none;text-shadow:0 1px 3px #000;animation:rise 1.4s ease-out forwards}@keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+#perf{display:none;position:fixed;left:50%;bottom:4px;transform:translateX(-50%);background:#000c;color:#9f9;padding:2px 8px;border-radius:6px;font:11px monospace;z-index:30;pointer-events:none}
+body.lefty #panel{right:auto;left:0;border-top-left-radius:0;border-top-right-radius:12px}body.lefty #players{left:auto;right:8px}body.lefty #hud{left:auto;right:8px}body.lefty #log{left:auto;right:0}body.lefty #rival{left:auto;right:8px}
+body.lefty[data-lay=pc] #tb{right:auto;left:350px;justify-content:flex-start;max-width:calc(100% - 640px)}body.lefty[data-lay=tablet] #tb{right:auto;left:390px;justify-content:flex-start}body.lefty[data-lay=phone-l] #tb{right:auto;left:6px;justify-content:flex-start}
+#set{max-width:92%;display:grid;grid-template-columns:auto auto;gap:6px 12px;align-items:center;font-size:14px;text-align:left}#set label{display:contents}#set .full{grid-column:1/3}
+body[data-lay=phone-p] #tb{left:0;right:0;top:0;max-width:none;flex-wrap:nowrap;overflow-x:auto;padding:6px;justify-content:flex-start;background:#10151cdd;-webkit-overflow-scrolling:touch}body[data-lay=phone-p] #tb>*{flex:0 0 auto;white-space:nowrap}body[data-lay=phone-p] #hud{top:54px}body[data-lay=phone-p] #players{top:78px}body[data-lay=phone-p] #rival{top:196px}body[data-lay=phone-p] #banner{top:54px}body[data-lay=phone-p] #log{display:none}
+@media (prefers-reduced-motion:reduce){.fl{animation-duration:.01s}}
+</style></head><body>
+<canvas id="c"></canvas><div id="hud"></div><div id="players"></div><div id="log"></div><div id="panel"></div><div id="modal"></div><div id="banner"></div><div id="rival"></div><div id="insp"></div><div id="pick"></div><div id="perf"></div><div id="tb"><button id="bMenu">☰</button><button id="bTok">👁 Ocultar fichas</button><button id="bCfm">✔ Confirmar: no</button><button id="bCards">🃏 Cartas</button><button id="bPdf">📖 Reglas</button><button id="bHelp" title="Tutorial">❓</button><button id="bSnd" title="Sonido">🔊</button><button id="bUndo" disabled>↶ Deshacer</button><button id="bRep" disabled>⏪ Repetir turno rival</button><select id="spd"><option value="1">Velocidad normal</option><option value="0.5">Velocidad ½</option></select></div>
+<div id="menu"><h2>Escape Plan</h2>
+<label>Jugadores totales <select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Humanos <input id="nh" type="number" min="1" max="2" value="1"></label>
+<label><input type="checkbox" id="upP"> Poderes (Upgrade Pack)</label>
+<label><input type="checkbox" id="upM"> Misiones (Upgrade Pack)</label>
+<label>Dificultad IA <select id="lvl"><option value="easy">Fácil</option><option value="medium" selected>Medio</option><option value="hard">Difícil</option></select></label>
+<label><input type="checkbox" id="cfmM"> Confirmar mis acciones</label>
+<div id="set"><b class="full">Ajustes</b>
+<label>Volumen <input type="range" id="sVol" min="0" max="1" step="0.05"></label>
+<label>Silencio <input type="checkbox" id="sMute"></label>
+<label>Ambiente sonoro <input type="checkbox" id="sAmb"></label>
+<label>Tamaño de texto <input type="range" id="sFs" min="80" max="170" step="10"></label>
+<label>Modo zurdo (panel a la izquierda) <input type="checkbox" id="sLeft"></label>
+<label>Etiquetas en fichas (daltonismo) <input type="checkbox" id="sCb"></label>
+<label>Ayudas de cada decisión <input type="checkbox" id="sHelp"></label>
+<label>Mostrar fps y memoria <input type="checkbox" id="sPerf"></label>
+<button id="sTut" class="full">❓ Tutorial</button></div><button id="start">Empezar</button><div style="display:flex;gap:8px"><button id="onHost">🌐 Online: crear</button><button id="onJoin">🌐 Online: unirme</button></div><div id="onl"></div><div id="saves"></div></div>
+<!--ASSETS--><script>/*TEX*/</script><script>/*APP*/</script></body></html>

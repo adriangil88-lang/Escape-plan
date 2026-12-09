@@ -1,0 +1,10 @@
+Escape Plan digital - mejoras de calidad de producto (uso personal)
+- PWA: instalable desde Safari (Compartir > Añadir a pantalla de inicio), pantalla completa, icono propio. Con servidor http(s) (carpeta ui/dist: index.html + sw.js) funciona offline; abierto como archivo suelto no registra el service worker.
+- Guardado: autoguardado tras cada acción y al cerrar/ocultar la pestaña; espejo en IndexedDB que restaura las partidas si el navegador vacía localStorage; exportar/importar partidas (.json); aviso si el navegador no deja guardar.
+- Online: la invitación es un enlace corto (código comprimido ~600 caracteres) con QR y botón de compartir; abrir el enlace une automáticamente. Reconexión: si se corta, ☰ > Online > mismo proceso y la partida continúa desde el estado del anfitrión. (El código de respuesta se devuelve copiando/compartiendo; no hay lector de QR integrado.)
+- Ayuda: tutorial de 8 pasos (se abre la primera vez; botón ❓), recuadro de ayuda en cada decisión con el texto del reglamento, aviso de por qué no se puede Descansar.
+- Audio sintetizado (sin archivos): clic, fichas, cartas, dinero, policía, alarma, escape/arresto, cambio de día; volumen, silencio y ambiente en ajustes. Vibración en Android (iOS no la permite).
+- Números flotantes (+$, notoriedad, heridas) en el panel de jugadores.
+- Accesibilidad: tamaño de texto 80-170 %, modo zurdo, etiquetas numéricas/letras sobre fichas (jugadores 1-5, policías F/C/S) para daltonismo, respeta 'reducir movimiento'.
+- Móvil vertical: barra de herramientas desplazable en una fila, sin solapes.
+- Rendimiento: PDFs, cartas y texturas se leen bajo demanda (no se descodifican al arrancar); resolución adaptativa (baja el pixel ratio si los fps caen); contador de fps/memoria en ajustes.
