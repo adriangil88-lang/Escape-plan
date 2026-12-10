@@ -151,8 +151,8 @@ function execOptions(S, P, stage) {
 function gangAbilityOpts(S, P, stage) {
   const r = [];
   r.push({ ab: 'noto' }); // perder 1 notoriedad (cualquier momento)
-  if (stage === 'travel' && S.turn.mp >= 1 && hasHelipad(S, P, K.cellOfKey(S.turn.pos)) && !S.turn.noMove) {
-    for (const d of heliDestinations(S, P, S.turn.pos, S.turn.mp - 1)) r.push({ ab: 'heli', to: d });
+  if (stage === 'travel' && hasHelipad(S, P, K.cellOfKey(S.turn.pos)) && !S.turn.noMove) { // igual que el Chopper: sin coste de PM (solo el Helicóptero indica 1 PM)
+    for (const d of heliDestinations(S, P, S.turn.pos, S.turn.mp)) r.push({ ab: 'heli', to: d });
   }
   if (stage === 'avoid') for (const o of avoidTargetsTile(S, 'any', x => x)) r.push({ ab: 'avoid', cell: o.cell });
   return r;
@@ -285,7 +285,7 @@ function applyExec(S, P, act) {
 function applyGangAbility(S, P, act) {
   switch (act.ab) {
     case 'noto': K.loseNoto(P, 1); break;
-    case 'heli': { S.turn.mp -= 1; heliJump(S, P, act.to); break; }
+    case 'heli': { heliJump(S, P, act.to); break; }
     case 'avoid': avoidTileApply(S, act, 'any'); break;
   }
 }

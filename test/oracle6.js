@@ -67,8 +67,8 @@ function post(kind) {
     };
     if (act.a === 'gang') { C('banda-uso'); if (P.gangs !== b.gangs - 1) V('BANDA: gastar 1 miembro'); const need = b.gangAt + 1; if (need >= 2 && S.gangCtl[act.at] !== undefined) V('BANDA: con los 2 miembros devueltos se retira el marcador de control', act.at);
       if (need >= 2 && P.gangMarkers !== b.mark + 1) V('BANDA: recuperas el marcador de control'); if (dm !== 0) V('BANDA: usar un miembro es gratis', dm);
-      if (act.ab === 'heli' && b.mp - T.mp !== 1) V('BANDA habilidad helipuerto: 1 PM', b.mp - T.mp); abil(act.ab); }
-    if (act.a === 'fixer' && kindId === 'motorcycle') { C('motocicleta'); if (P.gangs !== b.gangs) V('MOTOCICLETA: no necesita miembro de banda'); if (!it.used) V('MOTOCICLETA: se gira'); if (act.ab === 'heli' && b.mp - T.mp !== 1) V('MOTOCICLETA helipuerto: 1 PM', b.mp - T.mp); abil(act.ab); }
+      if (act.ab === 'heli' && b.mp !== T.mp) V('BANDA habilidad helipuerto: sin coste de PM (icono idéntico al Chopper)', b.mp - T.mp); abil(act.ab); }
+    if (act.a === 'fixer' && kindId === 'motorcycle') { C('motocicleta'); if (P.gangs !== b.gangs) V('MOTOCICLETA: no necesita miembro de banda'); if (!it.used) V('MOTOCICLETA: se gira'); if (act.ab === 'heli' && b.mp !== T.mp) V('MOTOCICLETA helipuerto: sin coste de PM', b.mp - T.mp); abil(act.ab); }
     if (act.a === 'fixer' && kindId === 'helicopter') { C('helicoptero'); if (b.mp - T.mp !== 1) V('HELICÓPTERO: cuesta 1 PM', b.mp - T.mp); const m = moved(); if (!helipad(S, P, fromCell)) V('HELICÓPTERO: solo desde tile con Helipuerto'); if (!m || m.d < 1 || m.d > 2) V('HELICÓPTERO: 1 o 2 tiles', m && m.d); }
     if (act.a === 'contact' && HELI_NO_MP.includes(kindId)) { C('chopper'); if (b.mp !== T.mp) V('CHOPPER: no gasta PM', b.mp - T.mp); const m = moved(); if (!helipad(S, P, fromCell)) V('CHOPPER: solo desde tile con Helipuerto'); if (!m || m.d < 1 || m.d > 2) V('CHOPPER: 1 o 2 tiles', m && m.d); if (!c.used && !act.keep) V('CHOPPER: se gira'); }
     if (act.a === 'contact' && /^jetski/.test(kindId)) { C('jetski'); if (!T.jetski) V('JET SKI: activa agua este turno'); if (!c.used) V('JET SKI: se gira'); }

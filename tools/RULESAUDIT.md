@@ -21,7 +21,9 @@ Cinco oráculos + desempates sintéticos, todos independientes del motor (consta
 - Falsos positivos del oráculo (corregidos y documentados): heridas por esposas; Fixers de 1 uso no se giran al descansar; Sandra/Costa cuentan como jugador al ganar notoriedad; B2.2 ignora 1 ganancia/día; Sandra cuenta como policía de cualquier tipo y Costa ($3k) es evitable con Stunt; el Almacén (General Store) da ingresos al pagarse; K1.2 mantiene el Contacto sin girar; los iconos de Helipuerto vienen de la loseta, no de la ubicación.
 
 ## Sin verificar por oráculo (límite honesto)
-- Geometría de las losetas (bordes y adyacencias), líneas de umbral y precios de los Contactos dependen de los datos del mod/imagen: el oráculo comprueba su coherencia, no la transcripción de cada imagen.
-- Las 3 habilidades de Banda (perder notoriedad / Helipuerto con 1 PM / evitar todos los policías de una tile) están tomadas de la imagen del tablero; no hay texto que las contraste.
+- (Verificado contra imágenes) Geometría de losetas: 14 losetas comparadas con las imágenes del mod (regiones, lugares, helipuertos «H», ferris «F»); data/tiles.json coincide con una segmentación independiente (tile_analysis.json) en el 99,4 % de las muestras de borde (las 57 diferencias son de resolución en la frontera).
+- (Verificado contra imágenes) Líneas de umbral y penalizaciones: tablero A [2,5,6] y 10/30/40/60/80/100; tablero B [2,4,5] y 10/30/50/80/100; recompensas 1/2/1 fichas + disco en la 3.ª línea. Coinciden.
+- (Verificado contra imágenes) Precios de Contactos y Fixers: coinciden todos salvo la Motocicleta (imagen $1k, reglamento 2022 $2k); se mantiene $2k porque manda el libro.
+- (Verificado contra imágenes) Habilidades de Banda: la del helipuerto lleva el mismo icono que el Chopper → sin coste de PM (corregido en el motor; antes costaba 1 PM). Perder 1 notoriedad y evitar los policías de una tile coinciden con el icono.
 - La colocación de la loseta cuando no existe colocación legal (el reglamento no lo prevé; el motor relaja condiciones: ~1 de 80 partidas).
 - Texto y orden exacto de los popups (UI), que no es regla de juego.

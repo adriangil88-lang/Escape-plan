@@ -25,3 +25,5 @@ Ver tools/RULESAUDIT.md: ~1.600 partidas, 0 violaciones reales, 25/25 mutaciones
 
 == Cierre de reglas pendientes (oracle6) ==
 Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades de misión verificadas. 2 bugs corregidos: Spy 2 queda boca abajo; R2.2 gasta 1 PM. 38/38 mutaciones detectadas.
+
+[Verificación contra imágenes] Losetas, umbrales, precios y habilidades de Banda contrastados con las imágenes del mod. Corregido: habilidad de Banda del helipuerto sin coste de PM. Motocicleta: se mantiene $2k (libro) frente a $1k (imagen).
