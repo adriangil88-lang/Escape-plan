@@ -3,4 +3,5 @@
 cd "$(dirname "$0")/.."
 node test/rules_unit.js | tail -1
 node test/oracle_tie.js | tail -1
-for o in audit oracle2 oracle3 oracle4 oracle5; do echo "== $o"; node test/$o.js ${1:-100} ${2:-1} 2>&1 | sed -n '/VIOLACIONES/,/COBERTURA/p' | grep -v COBERTURA | head -20; done
+for o in audit oracle2 oracle3 oracle4 oracle5 oracle6; do echo "== $o"; node test/$o.js ${1:-100} ${2:-1} 2>&1 | sed -n '/VIOLACIONES/,/COBERTURA/p' | grep -v COBERTURA | head -20; done
+echo "== oracle6 (misiones/habilidades pre-reveladas)"; PREREVEAL=1 node test/oracle6.js ${1:-100} ${2:-1} 2>&1 | sed -n "/VIOLACIONES/,/COBERTURA/p" | grep -v COBERTURA | head -20

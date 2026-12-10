@@ -112,7 +112,7 @@ function execOptions(S, P, stage) {
   }
   if (stage === 'main' && require('./powers').mabFree(P, 'K2', 2) && S.contactDisplay.length && P.contacts.slice(0, 5).some(c => !c)) res.push({ a: 'mabcontact' });
   // ---- Misión R2.2: Helipuerto como helicóptero (1 vez al día) ----
-  if (inTravel && require('./powers').mabFree(P, 'R2', 2) && !S.turn.noMove && hasHelipad(S, P, K.cellOfKey(S.turn.pos))) for (const d of heliDestinations(S, P, S.turn.pos, S.turn.mp)) res.push({ a: 'mab2heli', to: d });
+  if (inTravel && require('./powers').mabFree(P, 'R2', 2) && S.turn.mp >= 1 && !S.turn.noMove && hasHelipad(S, P, K.cellOfKey(S.turn.pos))) for (const d of heliDestinations(S, P, S.turn.pos, S.turn.mp - 1)) res.push({ a: 'mab2heli', to: d });
   // ---- Poderes/misiones: evitar policías ----
   if (inAvoid) {
     const PW = require('./powers');
@@ -249,13 +249,13 @@ function applyExec(S, P, act) {
     case 'contact': {
       const c = P.contacts[act.slot]; const k = kindOf(c);
       if (act.free) P.mission.used = true; else pay(P, K.cost(P, c.cost) + (act.keep ? 2 : 0)); if (c.star) K.gainNoto(P, 1);
-      if (!act.keep) c.used = true;
       log(S, `${P.name} usa el contacto ${c.id}`);
       applyContactEffect(S, P, c, k, act);
+      if (!act.keep) c.used = true; // se gira DESPUÉS de resolver el efecto (también Spy 2)
       return;
     }
     case 'mabcontact': P.mission.used = true; E.pushFront(S, { s: 'takeContact', a: { pid: P.id } }); log(S, `${P.name} toma un contacto (habilidad de misión)`); return;
-    case 'mab2heli': P.mission.used = true; heliJump(S, P, act.to); log(S, `${P.name} usa un Helipuerto como helicóptero`); return;
+    case 'mab2heli': P.mission.used = true; S.turn.mp -= 1; heliJump(S, P, act.to); log(S, `${P.name} usa un Helipuerto como helicóptero`); return;
     case 'scar': P.money -= K.cost(P, 2); P.gas--; S.gasStore++; avoidSingleApply(S, act); log(S, `${P.name} (Scar) paga $2k y descarta un bidón para evitar un policía`); return;
     case 'mab3': P.mission.used = true; avoidSingleApply(S, act); log(S, `${P.name} usa su habilidad de misión para evitar un policía`); return;
     case 'shield': P.unlocked[act.idx].shUsed = true; avoidSingleApply(S, act); log(S, `${P.name} evita un policía con un activo con escudo`); return;

@@ -22,3 +22,6 @@ Ver tools/RULESAUDIT.md: 380 partidas, 0 violaciones reales, 11/11 mutaciones de
 
 == Verificación completa con oráculos independientes (oracle2..5 + tie) ==
 Ver tools/RULESAUDIT.md: ~1.600 partidas, 0 violaciones reales, 25/25 mutaciones detectadas, 0 bugs del motor.
+
+== Cierre de reglas pendientes (oracle6) ==
+Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades de misión verificadas. 2 bugs corregidos: Spy 2 queda boca abajo; R2.2 gasta 1 PM. 38/38 mutaciones detectadas.
