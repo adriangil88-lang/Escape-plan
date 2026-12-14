@@ -47,7 +47,7 @@ function check(S, b, act, init) {
     if (P.level < 1 || P.level > D.NOTORIETY[S.side].levels) V('NOTORIEDAD: marcador dentro de la pista', P.level);
     if (!P.bot) { const mk = Object.values(S.gangCtl).filter(x => x === P.id).length + (P.gangMarkers || 0); if (mk !== 2) V('BANDAS: 2 marcadores de control por jugador', `${P.name} ${mk}`); }
     if (P.money < 0) V('DINERO ≥ 0', P.money);
-    const inGang = P.gangs || 0; if (inGang < 0 || inGang > 2) V('BANDAS: máx. 2 miembros en el tablero del jugador (1 por Banda controlada...)', inGang);
+    const inGang = P.gangs || 0; const ctl = Object.values(S.gangCtl).filter(x => x === P.id).length; if (!P.bot && (inGang < 0 || inGang > 2 * ctl)) V('BANDAS: cada Banda controlada aporta 2 miembros (máx. 2 por marcador colocado)', inGang + ' ctl ' + ctl);
     if (!P.bot && P.gas > 2) V('GASOLINA: máx. 2 por jugador', P.gas);
   }
   if (S.day < 1 || S.day > 3 || S.part < 0 || S.part > 4) V('TIEMPO: día 1-3, parte 0-4', `${S.day}/${S.part}`);
