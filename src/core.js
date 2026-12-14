@@ -18,7 +18,7 @@ function rnd(S) {
 function ri(S, n) { return Math.floor(rnd(S) * n); }
 function shuffle(S, a) { for (let i = a.length - 1; i > 0; i--) { const j = ri(S, i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-function clone(S) { return JSON.parse(JSON.stringify(S)); }
+function clone(S) { return JSON.parse(JSON.stringify(S, (k, v) => (k === '_graph' ? undefined : v))); } // el grafo es derivado: se reconstruye al primer uso (G)
 
 // ---------- Log / anuncios ----------
 function log(S, text, data) { S.log.push({ day: S.day, part: S.part, text, data }); if (S.log.length > 400) S.log.splice(0, 100); }

@@ -52,3 +52,8 @@ Cinco oráculos + desempates sintéticos, todos independientes del motor (consta
 - Puntuación de pilas de Costa: «choose the one with the highest value» (un 0 cuenta como la más alta de su pila) → el motor ya lo hace.
 - Sandra en salida abierta el día 3: «she simply moves to that Location but does not perform any other action» → el motor ya lo hace (sin notoriedad).
 - Costa se queda los contactos que toma (VideoGameGeek) → coincide. Sin FAQ oficial en BGG que contradiga el reglamento.
+
+## Auditoría con oráculo independiente nº5: proceso y motor (test/oracle9.js)
+- Tiempo (3 días, nunca retrocede ni salta), un turno por jugador y parte, arrestados no juegan; opciones nunca vacías ni duplicadas; toda opción ofrecida se ejecuta sin excepción sobre una copia; la acción de la IA siempre está entre las opciones; determinismo (misma semilla ⇒ mismo final); clonar el estado y continuar da el mismo final.
+- Hallazgo: `core.clone` copiaba `_graph` (con Sets) por JSON y rompía las copias (`ferryBodies.has is not a function`). Corregido: el grafo derivado se omite y se reconstruye al primer uso.
+- Mutaciones (no determinismo, salto de día): 2/2 detectadas.
