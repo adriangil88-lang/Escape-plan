@@ -46,3 +46,9 @@ Cinco oráculos + desempates sintéticos, todos independientes del motor (consta
 - **Fallo real del motor corregido:** `takeWound` ponía una 6ª/7ª carta de Esposas con índice negativo (`P.contacts[-1]`). Ahora hay máximo 5 por jugador y 10 en total (componentes limitados); el cubo de herida pasa igualmente de rojo a verde. oracle2 acepta esa pérdida solo cuando no queda hueco/cartas.
 - Mutaciones (cubo de ingreso, bidón, esposas sin tope, herida que pierde cubo): 5/5 detectadas.
 - Nota de fuentes: `base_plain.txt` procede del reglamento 2018; el diff 2018→2022 solo cambia recuentos (32→33 contactos, 15→16 inspectores), «Heliport»→«Helipad» y una nota de Sandra; el motor ya usa los datos de 2022.
+
+## Ambigüedades Sandra/Costa: resueltas con la fuente (reglamento 2022, búsqueda web)
+- Costa en tiendas y salidas cerradas: «take the 2 topmost tiles» y los pone en una pila en un hueco de Objeto (Store D: la loseta superior de cada pila) → el motor ya lo hace.
+- Puntuación de pilas de Costa: «choose the one with the highest value» (un 0 cuenta como la más alta de su pila) → el motor ya lo hace.
+- Sandra en salida abierta el día 3: «she simply moves to that Location but does not perform any other action» → el motor ya lo hace (sin notoriedad).
+- Costa se queda los contactos que toma (VideoGameGeek) → coincide. Sin FAQ oficial en BGG que contradiga el reglamento.
