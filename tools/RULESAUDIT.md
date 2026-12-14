@@ -34,3 +34,8 @@ Cinco oráculos + desempates sintéticos, todos independientes del motor (consta
 - **Bug real corregido (1):** Costa tomaba un Contacto también en tiendas y salidas; su carta solo lleva el icono de Contacto en los Negocios (en tiendas y salidas solo lleva losetas). Ahora Costa toma Contacto solo en Negocios; Sandra sigue descartando 2 en Negocios, tiendas y salidas.
 - Decisiones por ambigüedad (documentadas): (1) las tiendas/salidas de Costa toman las **2** losetas superiores según el texto del reglamento aunque la carta muestre «1x»; (2) cada pila de Costa puntúa solo su loseta de mayor valor (un 0 cuenta como el mayor de su pila); (3) en una salida abierta del día 3 Sandra solo se mueve (no suma notoriedad por otros jugadores).
 - Ya verificado en la pasada anterior contra imágenes: geometría de losetas, umbrales, precios, habilidades de Banda (helipuerto sin PM).
+
+## Auditoría frase a frase nº3 (14-dic): datos contra imágenes
+- Contrastados con las imágenes del mod y fijados en test/oracle_data.js: las 9 cartas de Plan de Escape (valores por Negocio/Casa Segura), las 2 pilas de 5 losetas de Salida (0,0,50,50,70), las 3 Taquillas (negra 0/70/70/100/100, verde 0/60/60/60/90, marrón 0/80/110/110/110) y el coste/protección del Equipo.
+- Diferencia de componentes (el reglamento gana): el mod trae 5 copias de cada Equipo; el reglamento dice 16 losetas en 4 tipos = 4 de cada una. El motor usa 4.
+- Frases de reglas con texto truncado en el PDF (salidas, Taquillas): releídas del texto original; el motor coincide (salida abierta: ingresos opcionales + Contacto; cerrada: ingresos O loseta + Contacto; robo de losetas = nº de Contactos, +1 verde, −1 marrón).
