@@ -81,11 +81,15 @@ function takeWound(S, P, n = 1) {
   for (let i = 0; i < n; i++) {
     if (P.wounds.green > 0) { P.wounds.green--; P.wounds.red++; continue; }
     // caja verde vacía: esposas en el espacio libre de esposas más a la derecha (fila de contactos)
-    P.cuffs++;
-    const idx = 5 - P.cuffs;
-    const s0 = P.contacts[idx];
-    P.contacts[idx] = { t: 'cuffs', card: (s0 && s0.t === 'contact') ? s0 : null }; // activo: se descarta; contacto: queda cubierto
-    compactRow(P, 'contacts');
+    // Solo hay 5 espacios y 10 cartas de Esposas en total (los componentes son limitados): sin espacio o sin cartas no se coloca otra, pero el cubo sigue pasando de rojo a verde.
+    const supply = 10 - S.players.reduce((n, p) => n + p.cuffs, 0);
+    if (P.cuffs < 5 && supply > 0) {
+      P.cuffs++;
+      const idx = 5 - P.cuffs;
+      const s0 = P.contacts[idx];
+      P.contacts[idx] = { t: 'cuffs', card: (s0 && s0.t === 'contact') ? s0 : null }; // activo: se descarta; contacto: queda cubierto
+      compactRow(P, 'contacts');
+    }
     P.wounds.red--; P.wounds.green++;
   }
 }

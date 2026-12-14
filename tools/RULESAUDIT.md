@@ -39,3 +39,10 @@ Cinco oráculos + desempates sintéticos, todos independientes del motor (consta
 - Contrastados con las imágenes del mod y fijados en test/oracle_data.js: las 9 cartas de Plan de Escape (valores por Negocio/Casa Segura), las 2 pilas de 5 losetas de Salida (0,0,50,50,70), las 3 Taquillas (negra 0/70/70/100/100, verde 0/60/60/60/90, marrón 0/80/110/110/110) y el coste/protección del Equipo.
 - Diferencia de componentes (el reglamento gana): el mod trae 5 copias de cada Equipo; el reglamento dice 16 losetas en 4 tipos = 4 de cada una. El motor usa 4.
 - Frases de reglas con texto truncado en el PDF (salidas, Taquillas): releídas del texto original; el motor coincide (salida abierta: ingresos opcionales + Contacto; cerrada: ingresos O loseta + Contacto; robo de losetas = nº de Contactos, +1 verde, −1 marrón).
+
+## Auditoría con oráculo independiente nº4: leyes de conservación (test/oracle8.js)
+- Comprueba tras cada paso, sin reutilizar lógica del motor: componentes finitos (contactos 33, +1 «Gas Can» con Upgrade Pack; llaves 9; taquillas 15; fixers 8; equipo 16; fichas de salida 10) nunca aumentan ni superan el total; 14 losetas de ciudad; 8 miembros de banda; 6 bidones; patrullas ≤5 y bloqueo ⇔ patrulla ≥2; esposas ≤5 por jugador y ≤10 en total; 9 cubos de ingreso por jugador; 4 de notoriedad; heridas 3; 2 marcadores de control; tiempo; contador de escapados.
+- Una loseta robada y aún sin colocar («en vuelo») no cuenta como duplicada (falso positivo del oráculo, corregido).
+- **Fallo real del motor corregido:** `takeWound` ponía una 6ª/7ª carta de Esposas con índice negativo (`P.contacts[-1]`). Ahora hay máximo 5 por jugador y 10 en total (componentes limitados); el cubo de herida pasa igualmente de rojo a verde. oracle2 acepta esa pérdida solo cuando no queda hueco/cartas.
+- Mutaciones (cubo de ingreso, bidón, esposas sin tope, herida que pierde cubo): 5/5 detectadas.
+- Nota de fuentes: `base_plain.txt` procede del reglamento 2018; el diff 2018→2022 solo cambia recuentos (32→33 contactos, 15→16 inspectores), «Heliport»→«Helipad» y una nota de Sandra; el motor ya usa los datos de 2022.

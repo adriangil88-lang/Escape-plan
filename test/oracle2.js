@@ -124,7 +124,7 @@ wrapStep('adjustOne', (S, a, run) => {
   if (nl < 1) nl = 1; if (nl > max) { over = nl - max; nl = max; }
   if (P.level !== nl) V('NOTORIEDAD: marcador sube 1 por cubo rojo y baja 1 por azul (mín 1, máx del tablero)', S, `${old}+${red}-${blue} => ${P.level} (exp ${nl})`);
   if (P.cb.bottom !== 4 || P.cb.red || P.cb.blue) V('NOTORIEDAD: los cubos vuelven abajo tras ajustar', S, JSON.stringify(P.cb));
-  if (over && !P.bot) { const w = P.wounds.red + 2 * P.cuffs - w0; if (w !== over) V('NOTORIEDAD: exceso sobre el máximo = heridas', S, `${w} vs ${over}`); }
+  if (over && !P.bot) { const w = P.wounds.red + 2 * P.cuffs - w0; const lleno = P.cuffs >= 5 || S.players.reduce((n, q) => n + q.cuffs, 0) >= 10; /* sin hueco/cartas de Esposas no se puede añadir más (componentes limitados) */ if (w !== over && !(lleno && w < over)) V('NOTORIEDAD: exceso sobre el máximo = heridas', S, `${w} vs ${over}`); }
 });
 
 // ---- Visitar: +1 notoriedad por cada otro jugador en la ubicación (no en Hospital) ----

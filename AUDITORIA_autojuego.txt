@@ -29,3 +29,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [Verificación contra imágenes] Losetas, umbrales, precios y habilidades de Banda contrastados con las imágenes del mod. Corregido: habilidad de Banda del helipuerto sin coste de PM. Motocicleta: se mantiene $2k (libro) frente a $1k (imagen).
 
 [Auditoría frase a frase nº2] 865 frases revisadas. Nuevo oráculo 7 (Sandra/Costa). Corregido: Costa toma Contacto solo en Negocios. 0 violaciones en todos los oráculos.
+
+[oracle8] Leyes de conservación: 0 violaciones (IA y RAND). Corregido desbordamiento de Esposas (máx. 5 por jugador, 10 en total).
