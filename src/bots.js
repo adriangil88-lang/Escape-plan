@@ -80,7 +80,7 @@ STEP.botTurn = {
       }
       case 'storeA': case 'storeB': case 'storeC': case 'storeD': {
         if (sign > 0) K.gainNoto(W, 1); else K.loseNoto(W, 1);
-        removeContacts(S, W, 2);
+        if (W.bot === 'sandra') removeContacts(S, W, 2); // la carta de Costa no lleva el icono de Contacto en las tiendas (solo losetas)
         const colors = eff === 'storeA' ? ['brown'] : eff === 'storeB' ? ['black'] : eff === 'storeC' ? ['green'] : D.KEY_COLORS;
         W.__g = (W.__g || 0) + 1;
         for (const c of colors) {
@@ -95,7 +95,7 @@ STEP.botTurn = {
       case 'exit': { // salida cerrada
         K.loseNoto(W, 1);
         const st = S.exitStack[en]; W.__g = (W.__g || 0) + 1; for (let k = 0; k < (W.bot === 'costa' ? 2 : 1) && st && st.length; k++) { const v = st.splice(K.ri(S, st.length), 1)[0]; if (W.bot === 'costa') W.pile.push({ exit: en, val: v, g: W.__g }); }
-        removeContacts(S, W, 2); break;
+        if (W.bot === 'sandra') removeContacts(S, W, 2); break; // la carta de Costa en las salidas solo lleva la loseta de Salida
       }
     }
   },

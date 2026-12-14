@@ -10,6 +10,7 @@ Cinco oráculos + desempates sintéticos, todos independientes del motor (consta
 | test/oracle4.js | Equipo (tipo de policía evitado, gratis); Primeros Auxilios; Fixers (Primeros auxilios, Disfraz, ID Card, Safe, Energy Drink, Teléfono, Helicóptero, Motocicleta); Activos (precio por espacio $5k…, Extra, Curar, Evitar tile, Mover policía F/C/S); Contactos (Informer, Medic, Fixer, Snitch, Medevac, Stunt, Fighter/Boxer/Ninja, Spy 2) |
 | test/oracle5.js | Upgrade Pack: poderes (Bones, Kitty, Mr. V, Claws, Scar, Shadow, Ruby, Vinnie, Da Silva) y habilidades de misión |
 | test/oracle6.js | Motocicleta, Banda (3 habilidades, marcador de control, 1 PM del helipuerto), Chopper, Helicóptero, Sewer (2 tiles en línea recta, 1 PM solo si cambia el terreno), Jet Ski; las 18 habilidades de misión (B1.1 B1.2 B1.3 B2.1 B2.2 B2.3 R1.1 R1.2 R1.3 R2.1 R2.2 R2.3 K1.1 K1.2 K1.3 K2.1 K2.2 K2.3) y los 12 objetivos de misión (cuándo se revela la carta). Modo PREREVEAL=1 reparte misiones ya reveladas con las 3 habilidades rotadas para cubrirlas todas |
+| test/oracle7.js | Sandra y Teniente Costa (tablas transcritas de las imágenes de sus mazos): signo de notoriedad por carta, +1 por otros jugadores, Contactos (Sandra descarta 2; Costa toma 1 solo en Negocios), cubos, cierre de Negocios, Fixer/llave de Casas Seguras, Taquillas por tienda (A marrón, B negro, C verde, D una de cada), losetas de Salida, bonos de grupo, salidas abiertas, adyacencia de Costa, carta retirada del juego |
 | test/oracle_tie.js | desempate: puntos → dinero → menor notoriedad → menos heridas → victoria compartida; sin huidos no hay ganador |
 
 ## Resultado
@@ -27,3 +28,9 @@ Cinco oráculos + desempates sintéticos, todos independientes del motor (consta
 - (Verificado contra imágenes) Habilidades de Banda: la del helipuerto lleva el mismo icono que el Chopper → sin coste de PM (corregido en el motor; antes costaba 1 PM). Perder 1 notoriedad y evitar los policías de una tile coinciden con el icono.
 - La colocación de la loseta cuando no existe colocación legal (el reglamento no lo prevé; el motor relaja condiciones: ~1 de 80 partidas).
 - Texto y orden exacto de los popups (UI), que no es regla de juego.
+
+## Auditoría frase a frase nº2 (14-dic)
+- Se recorrieron las 865 frases del reglamento 2022 y se cruzaron con los oráculos. Hueco encontrado: Sandra y Costa solo tenían comprobaciones mínimas. Nuevo test/oracle7.js (0 violaciones; 8 mutaciones detectadas).
+- **Bug real corregido (1):** Costa tomaba un Contacto también en tiendas y salidas; su carta solo lleva el icono de Contacto en los Negocios (en tiendas y salidas solo lleva losetas). Ahora Costa toma Contacto solo en Negocios; Sandra sigue descartando 2 en Negocios, tiendas y salidas.
+- Decisiones por ambigüedad (documentadas): (1) las tiendas/salidas de Costa toman las **2** losetas superiores según el texto del reglamento aunque la carta muestre «1x»; (2) cada pila de Costa puntúa solo su loseta de mayor valor (un 0 cuenta como el mayor de su pila); (3) en una salida abierta del día 3 Sandra solo se mueve (no suma notoriedad por otros jugadores).
+- Ya verificado en la pasada anterior contra imágenes: geometría de losetas, umbrales, precios, habilidades de Banda (helipuerto sin PM).
