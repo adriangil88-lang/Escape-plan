@@ -35,3 +35,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [oracle12] Orden de turno, notoriedad, umbrales y escape: 0 violaciones. Corregida la distancia en losetas (solo losetas colocadas) para policías y helipuertos.
 
 [oracle13] Paso EVITAR: 0 violaciones. Ambigüedad documentada: viaje de ida y vuelta.
+
+[oracle14] Cobertura de anuncios: 4 pasos automaticos sin popup corregidos (ultimo Negocio/Casa Segura, bandas del Cuartel, Taquilla identica); anuncio de visita detallado.

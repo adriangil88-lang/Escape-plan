@@ -158,6 +158,7 @@ DEC.place_tile = {
   },
 };
 STEP.pickBiz = {
+  announce: (S) => S.bizFree.length === 1 ? 'Se coloca en esta loseta el último Negocio disponible (no queda otro que elegir).' : null,
   run(S, a) {
     if (S.bizFree.length === 1) { assignBiz(S, a.key, S.bizFree[0]); return; }
     S.pending = { kind: 'pick_biz', player: a.pid, key: a.key };
@@ -166,6 +167,7 @@ STEP.pickBiz = {
 DEC.pick_biz = { options: (S) => S.bizFree.map(b => ({ a: 'biz', id: b })), apply(S, act, p) { assignBiz(S, p.key, act.id); } };
 function assignBiz(S, key, id) { S.bizAt[key] = id; S.bizFree.splice(S.bizFree.indexOf(id), 1); log(S, `Negocio ${id} colocado`); }
 STEP.pickSh = {
+  announce: (S) => S.shFree.length === 1 ? 'Se coloca en esta loseta la última Casa Segura disponible (no queda otra que elegir).' : null,
   run(S, a) {
     if (S.shFree.length === 1) { assignSh(S, a.key, S.shFree[0]); return; }
     S.pending = { kind: 'pick_sh', player: a.pid, key: a.key };
@@ -173,7 +175,7 @@ STEP.pickSh = {
 };
 DEC.pick_sh = { options: (S) => S.shFree.map(b => ({ a: 'sh', id: b })), apply(S, act, p) { assignSh(S, p.key, act.id); } };
 function assignSh(S, key, id) { S.shAt[key] = id; S.shFree.splice(S.shFree.indexOf(id), 1); log(S, `Casa segura ${id} colocada`); }
-STEP.placeGang = { run(S, a) { S.gangAt[a.key] = (S.gangAt[a.key] || 0) + 2; S.gangReserve -= 2; } };
+STEP.placeGang = { announce: () => 'Cuartel de Bandas: se colocan 2 miembros de banda en la loseta (de la reserva).', run(S, a) { S.gangAt[a.key] = (S.gangAt[a.key] || 0) + 2; S.gangReserve -= 2; } };
 
 STEP.revealCity = {
   announce: () => 'Se revelan las nuevas losetas de la ciudad y se añaden 2 policías del saco a cada una.',

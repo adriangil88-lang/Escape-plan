@@ -12,8 +12,30 @@ function contactsHeld(P) { return E.contactsCountable(P); }
 // =================== Entrada de la visita ===================
 STEP.visit = {
   announce: (S, a) => {
-    const P = S.players[a.pid]; const d = K.locDesc(S, P.pos);
-    return `${P.name} visita: ${d.id}. Se resuelven los pasos de la ubicación en orden.`;
+    const P = S.players[a.pid]; const d = K.locDesc(S, P.pos); const T = S.turn;
+    const n = othersAt(S, P, P.pos).length; const L = [];
+    const oth = () => (n ? `ganas +${n} de notoriedad (hay ${n} otro(s) jugador(es) aquí, Sandra/Costa incluidos)` : null);
+    const mb11 = require('./powers').mab(P, 'B1', 1);
+    switch (d.kind) {
+      case 'business':
+        if (T && T.endKey) L.push('se usa la llave elegida (queda girada)');
+        if (oth()) L.push(oth());
+        L.push('se coloca tu cubo en el Negocio (dinero para tu Plan de Escape o ingreso; con el 2.º cubo el Negocio se cierra)', 'después tomas un Contacto (eliges tú)');
+        break;
+      case 'safehouse':
+        if (!mb11 && oth()) L.push(oth());
+        L.push('se coloca tu cubo en la Casa Segura', 'pierdes 1 de notoriedad', 'tomas una Llave', 'después puedes elegir un Fixer');
+        break;
+      case 'ganghq': L.push('puedes pagar $5k para tomar las 2 bandas de la loseta'); break;
+      case 'storeA': case 'storeB': case 'storeC': case 'storeD':
+        if (oth()) L.push(oth());
+        L.push('puedes comprar bidones, hasta 2 Equipos y una loseta de Taquilla (eliges tú)'); break;
+      case 'clinic': if (oth()) L.push(oth()); L.push('puedes desbloquear un Activo gratis, curar 1 herida y tomar un Contacto'); break;
+      case 'church': if (oth()) L.push(oth()); L.push('puedes dar limosna, desbloquear un Activo gratis y tomar un Contacto'); break;
+      case 'hospital': L.push('puedes curarte; después ganas 1 de notoriedad'); break;
+      default: if (/^exit/.test(d.kind)) { if (oth()) L.push(oth()); L.push('se toma una loseta de Salida', 'después tomas un Contacto'); }
+    }
+    return `${P.name} visita: ${d.id}. Se resuelve en orden: ${L.join('; ')}.`;
   },
   run(S, a) {
     const P = S.players[a.pid]; const T = S.turn; const key = P.pos; const d = K.locDesc(S, key);
@@ -223,6 +245,7 @@ DEC.open_locker = {
   },
 };
 STEP.lockerChoose = {
+  announce: (S, a) => new Set(a.drawn).size === 1 ? `Taquilla ${a.color}: las losetas robadas son idénticas (valor ${a.drawn[0]}); no hay nada que elegir, se toma esa y las demás vuelven a la pila barajadas.` : null,
   run(S, a) {
     const vals = [...new Set(a.drawn)];
     if (vals.length === 1) { finishLocker(S, a, vals[0]); return; }
