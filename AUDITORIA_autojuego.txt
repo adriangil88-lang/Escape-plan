@@ -31,3 +31,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [Auditoría frase a frase nº2] 865 frases revisadas. Nuevo oráculo 7 (Sandra/Costa). Corregido: Costa toma Contacto solo en Negocios. 0 violaciones en todos los oráculos.
 
 [oracle8] Leyes de conservación: 0 violaciones (IA y RAND). Corregido desbordamiento de Esposas (máx. 5 por jugador, 10 en total).
+
+[oracle12] Orden de turno, notoriedad, umbrales y escape: 0 violaciones. Corregida la distancia en losetas (solo losetas colocadas) para policías y helipuertos.

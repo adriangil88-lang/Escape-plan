@@ -151,4 +151,14 @@ function bfsCellDist(a, b) {
   return dist[b];
 }
 
-module.exports = { CELLS, START_CELLS, LAND, DIRS, buildGraph, passable, bfsCellDist, origEdge };
+// Distancia en losetas pasando solo por losetas COLOCADAS (no se puede atravesar un hueco vacío del tablero).
+function bfsCityDist(S, a, b) {
+  if (a === b) return 0;
+  const dist = {}; dist[a] = 0; const q = [a];
+  while (q.length) {
+    const x = q.shift();
+    for (const y of CELLS[x].nb) if (y >= 0 && S.city[y] && dist[y] === undefined) { dist[y] = dist[x] + 1; if (y === b) return dist[y]; q.push(y); }
+  }
+  return 99;
+}
+module.exports = { CELLS, START_CELLS, LAND, DIRS, buildGraph, passable, bfsCellDist, bfsCityDist, origEdge };

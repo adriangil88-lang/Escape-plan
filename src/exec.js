@@ -75,7 +75,7 @@ function heliDestinations(S, P, fromKey, mpAfter) {
   const g = K.G(S); const from = K.cellOfKey(fromKey); const res = [];
   for (const n of g.nodes) {
     if (n.cell === from) continue;
-    const d = C.bfsCellDist(from, n.cell);
+    const d = C.bfsCityDist(S, from, n.cell);
     if (d >= 1 && d <= 2) res.push(n.id);
   }
   return mpAfter == null || !module.exports.viab ? res : res.filter(id => module.exports.viab(S, P, id, mpAfter));

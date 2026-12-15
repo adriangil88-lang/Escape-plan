@@ -166,7 +166,7 @@ function distToEnd(S, P) {
     }
     for (const a of subs) for (const b of subs) if (a !== b && dist[b] < dist[a]) { dist[a] = dist[b]; changed = true; }
     for (const h of heli) for (const m of g.nodes) {
-      if (m.id === h) continue; const d = C.bfsCellDist(g.nodes[h].cell, m.cell);
+      if (m.id === h) continue; const d = C.bfsCityDist(S, g.nodes[h].cell, m.cell);
       if (d >= 1 && d <= 2 && dist[m.id] + 1 < dist[h]) { dist[h] = dist[m.id] + 1; changed = true; }
     }
   }

@@ -267,13 +267,13 @@ function policeMoveOptions(S, target) {
   const res = [];
   for (const [cs, offs] of Object.entries(S.officers)) {
     const src = Number(cs); if (!S.city[src]) continue;
-    const ds = C.bfsCellDist(src, tc);
+    const ds = C.bfsCityDist(S, src, tc);
     for (const t of new Set(offs)) {
       for (const dst of Object.keys(S.city).map(Number)) {
         if (dst === src) continue;
         if (S.city[dst].tile === K.START.hospital) continue;
         if ((S.officers[dst] || []).includes(t)) continue;
-        if (C.bfsCellDist(dst, tc) < ds) res.push({ a: 'police', from: src, to: dst, t });
+        if (C.bfsCityDist(S, dst, tc) < ds) res.push({ a: 'police', from: src, to: dst, t });
       }
     }
   }
