@@ -39,3 +39,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [oracle14] Cobertura de anuncios: 4 pasos automaticos sin popup corregidos (ultimo Negocio/Casa Segura, bandas del Cuartel, Taquilla identica); anuncio de visita detallado.
 
 [oracle15] Puntuacion final y ganador: 0 violaciones, 8 mutaciones detectadas; sin cambios en el motor.
+
+[oracle16] Tabla de notoriedad verificada con las imagenes del tablero; Costa: 6.a pila corregida (max 5, reemplaza +1 notoriedad); mutaciones 7/7.

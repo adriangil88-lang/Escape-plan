@@ -25,6 +25,13 @@ function botGroupBonus(S, who) {
   for (let g = 0; g < 2; g++) if (!who.vis.bonusBiz[g] && D.GROUPS[g].every(b => who.vis.biz[b])) { who.vis.bonusBiz[g] = true; who.discs++; }
   if (!who.vis.bonusSh && ['sh1', 'sh2', 'sh3'].every(s => who.vis.sh[s])) { who.vis.bonusSh = true; who.discs++; }
 }
+// Costa sólo tiene 5 espacios de Objeto (5 pilas). Si ya los tiene ocupados y toma otra pila, debe REEMPLAZAR una (Notoriedad +1: «reemplazas una carta o loseta de tu tablero»).
+// El reglamento no dice cuál: Costa no mira las losetas, así que se descarta una pila al azar (consenso de la comunidad BGG: 5 pilas máximo y +1 de notoriedad).
+function costaMakeRoom(S, W) {
+  const gs = [...new Set(W.pile.map(t => t.g))]; if (gs.length < 5) return;
+  const g = gs[K.ri(S, gs.length)]; W.pile = W.pile.filter(t => t.g !== g); K.gainNoto(W, 1);
+  log(S, `${W.name} no tiene espacio libre: reemplaza una pila de losetas y gana 1 de notoriedad`);
+}
 function botDeck(S, who) { return who.bot === 'sandra' ? S.sandraDeck : S.costaDeck; }
 
 STEP.botTurn = {
@@ -83,6 +90,7 @@ STEP.botTurn = {
         if (W.bot === 'sandra') removeContacts(S, W, 2); // la carta de Costa no lleva el icono de Contacto en las tiendas (solo losetas)
         const colors = eff === 'storeA' ? ['brown'] : eff === 'storeB' ? ['black'] : eff === 'storeC' ? ['green'] : D.KEY_COLORS;
         W.__g = (W.__g || 0) + 1;
+        if (W.bot === 'costa' && colors.some(c => S.lockers[c].length)) costaMakeRoom(S, W);
         for (const c of colors) {
           const st = S.lockers[c]; const take = (W.bot === 'costa' && eff !== 'storeD') ? 2 : 1;   // Costa: 2 losetas superiores (Tienda D: 1 de cada pila)
           for (let k = 0; k < take && st.length; k++) {
@@ -94,7 +102,7 @@ STEP.botTurn = {
       }
       case 'exit': { // salida cerrada
         K.loseNoto(W, 1);
-        const st = S.exitStack[en]; W.__g = (W.__g || 0) + 1; for (let k = 0; k < (W.bot === 'costa' ? 2 : 1) && st && st.length; k++) { const v = st.splice(K.ri(S, st.length), 1)[0]; if (W.bot === 'costa') W.pile.push({ exit: en, val: v, g: W.__g }); }
+        const st = S.exitStack[en]; W.__g = (W.__g || 0) + 1; if (W.bot === 'costa' && st && st.length) costaMakeRoom(S, W); for (let k = 0; k < (W.bot === 'costa' ? 2 : 1) && st && st.length; k++) { const v = st.splice(K.ri(S, st.length), 1)[0]; if (W.bot === 'costa') W.pile.push({ exit: en, val: v, g: W.__g }); }
         if (W.bot === 'sandra') removeContacts(S, W, 2); break; // la carta de Costa en las salidas solo lleva la loseta de Salida
       }
     }
