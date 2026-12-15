@@ -43,3 +43,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [oracle16] Tabla de notoriedad verificada con las imagenes del tablero; Costa: 6.a pila corregida (max 5, reemplaza +1 notoriedad); mutaciones 7/7.
 
 [oracle17] Tiendas/Taquillas/Fixers/colocacion: 0 violaciones, mutaciones 6/6; sin cambios en el motor. Artefacto publicado (1797350092-ef63).
+
+[verificacion profunda] Falso positivo de audit.js (distancia de policias) corregido; oracle7 contempla el reemplazo de pila de Costa; colocacion de losetas: bordes con Lugar cuentan el terreno de debajo (ambiguo, documentado); Taquilla verde verificada con la imagen.

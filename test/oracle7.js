@@ -19,7 +19,7 @@ const visitedIds = {};
 wrapStep('botTurn', (S, a, run) => {
   const P = S.players[a.pid]; const kind = P.bot; C('turno-' + kind);
   const deck = kind === 'sandra' ? S.sandraDeck : S.costaDeck;
-  const b = { dsp: S.contactDisplay.map(c => c.id), dspN: S.contactDisplay.length, cdeck: S.contactDeck.length, deck: deck.length, deckIds: deck.map(c => c[0]), net: levelsNet(P), discs: P.discs, pos: P.pos,
+  const b = { piles: kind === 'costa' ? new Set(P.pile.map(t => t.g)).size : 0, maxg: kind === 'costa' ? Math.max(0, ...P.pile.map(t => t.g)) : 0, dsp: S.contactDisplay.map(c => c.id), dspN: S.contactDisplay.length, cdeck: S.contactDeck.length, deck: deck.length, deckIds: deck.map(c => c[0]), net: levelsNet(P), discs: P.discs, pos: P.pos,
     lockers: cp(Object.fromEntries(Object.entries(S.lockers).map(([k, v]) => [k, v.length]))), exits: [1, 2, 3].map(n => (S.exitStack[n] || []).length), fixers: S.fixers.length,
     keys: Object.fromEntries(Object.entries(S.shKeys).map(([k, v]) => [k, v.length])), bizCubes: Object.fromEntries(Object.entries(S.bizCubes).map(([k, v]) => [k, v.length])), shCubes: Object.fromEntries(Object.entries(S.shCubes).map(([k, v]) => [k, v.length])),
     comp: complete(P), costaCards: P.costaCards ? P.costaCards.length : 0, pile: P.pile ? P.pile.length : 0, others: S.players.filter(p => p.id !== P.id && !p.escaped && !p.arrested), bizClosed: { ...S.bizClosed }, day: S.day, blocked: { ...S.blocked }, escaped: P.escaped };
@@ -48,7 +48,9 @@ wrapStep('botTurn', (S, a, run) => {
   // Costa solo visita ubicaciones en la misma tile o adyacente a la del jugador
   if (kind === 'costa') { const h = S.players.find(p => !p.bot && !p.escaped && !p.arrested); if (h && h.pos) { const hc = K.cellOfKey(h.pos), cc = K.cellOfKey(P.pos); if (!(hc === cc || K.C.CELLS[hc].nb.includes(cc))) V('R: Costa visita en la misma tile o adyacente al jugador', id); else C('costa-adyacente'); } }
   // notoriedad: signo de la carta + 1 por cada otro jugador en la ubicación (Sandra/Costa cuentan)
-  const others = b.others.filter(p => p.pos === P.pos).length; const exp = SIGN[id] + others;
+  const others = b.others.filter(p => p.pos === P.pos).length; let exp = SIGN[id] + others;
+  // Costa con 5 pilas que toma otra: reemplaza una (+1 notoriedad, «reemplazas una loseta de tu tablero»)
+  if (kind === 'costa' && b.piles >= 5 && P.pile.some(t => t.g > b.maxg)) exp += 1;
   if (a2.net - b.net !== exp) V('R: notoriedad de la carta (' + id + ') + otros jugadores', `${a2.net - b.net} vs ${exp} (otros ${others})`); else C('noto-ok');
   // contactos: Sandra descarta los 2 más a la derecha (negocios, tiendas, salidas); Costa toma 1 solo en negocios (carta); casas seguras: ninguno
   const k = kind === 'sandra' ? (/^sh\d$/.test(id) ? 0 : 2) : (BIZ.includes(id) ? 1 : 0);

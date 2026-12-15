@@ -112,7 +112,7 @@ function landMatch(S, cell, tile, rot) {
     const N = ea.length;
     for (let s = 0; s < N; s++) {
       const sa = ea[s], sb = eb[N - 1 - s];
-      if (sa[1] != null || sb[1] != null) continue;
+      // AMBIGUO: el reglamento no dice si un Lugar sobre el borde rompe la conexión; el Lugar está sobre un tipo de terreno (y los Lugares que se tocan cuentan como conectados), así que cuenta el terreno de debajo
       if (t.regions[sa[0]] === u.regions[sb[0]]) return true;
     }
   }

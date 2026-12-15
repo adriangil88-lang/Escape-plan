@@ -75,7 +75,7 @@ function matches(S, cell, tile, rot) { // reimplementado: algún Land del borde 
   const nb = CELLS[cell].nb; let adj = 0, ok = false;
   for (let k = 0; k < 6; k++) { const n = nb[k]; if (n < 0 || !S.city[n]) continue; adj++;
     const q = S.city[n]; const ea = TL[tile].edges[(k - rot + 6) % 6], eb = TL[q.tile].edges[(((k + 3) % 6) - q.rot + 6) % 6];
-    for (let i = 0; i < ea.length; i++) { const x = ea[i], y = eb[ea.length - 1 - i]; if (x[1] != null || y[1] != null) continue; if (TL[tile].regions[x[0]] === TL[q.tile].regions[y[0]]) ok = true; } }
+    for (let i = 0; i < ea.length; i++) { const x = ea[i], y = eb[ea.length - 1 - i]; if (TL[tile].regions[x[0]] === TL[q.tile].regions[y[0]]) ok = true; } }
   return { adj, ok };
 }
 const _pt = E.DEC.place_tile.apply;
