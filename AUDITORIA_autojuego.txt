@@ -41,3 +41,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [oracle15] Puntuacion final y ganador: 0 violaciones, 8 mutaciones detectadas; sin cambios en el motor.
 
 [oracle16] Tabla de notoriedad verificada con las imagenes del tablero; Costa: 6.a pila corregida (max 5, reemplaza +1 notoriedad); mutaciones 7/7.
+
+[oracle17] Tiendas/Taquillas/Fixers/colocacion: 0 violaciones, mutaciones 6/6; sin cambios en el motor. Artefacto publicado (1797350092-ef63).
