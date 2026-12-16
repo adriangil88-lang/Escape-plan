@@ -29,7 +29,7 @@ wrap(E.STEP, 'adjustOne', function (o, S, a) { const P = S.players[a.pid]; const
   if (over && !P.bot) { Cv('notoriedad-maxima'); const w = P.wounds.red + 2 * P.cuffs - w0; const lleno = P.cuffs >= 5 || S.players.reduce((n, q) => n + q.cuffs, 0) >= 10; if (w !== over && !(lleno && w < over)) V('NOTORIEDAD: 1 herida por cada aumento sobre la fila superior', `exceso ${over} heridas ${w}`); } });
 // ---- UMBRALES ----
 let thr = null; let unlockExp = [];
-wrap(E.STEP, 'threshold', function (o, S, a) { const P = S.players[a.pid]; Cv('umbral'); const lower = S.order.filter(id => id !== a.pid && !S.players[id].arrested && !S.players[id].escaped && S.players[id].level < P.level);
+wrap(E.STEP, 'threshold', function (o, S, a) { const P = S.players[a.pid]; Cv('umbral'); const lower = S.order.filter(id => id !== a.pid && !S.players[id].arrested && S.players[id].level < P.level);
   thr = { crosser: a.pid, k: a.k, lower: lower.slice(), movers: [] }; const q0 = S.q.length; o.call(this, S, a); const added = S.q.slice(0, S.q.length - q0);
   const mv = added.filter(x => x.s === 'movePolice').length, un = added.filter(x => x.s === 'unlockN'), gd = added.filter(x => x.s === 'gainDisc').length;
   if (mv !== lower.length) V('UMBRAL: un movimiento de policía por cada jugador con menos notoriedad', `${mv} vs ${lower.length}`);

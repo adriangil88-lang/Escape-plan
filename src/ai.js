@@ -184,7 +184,7 @@ function numFeatures(S, P, kind, o, p, ctx) {
     case 'pick_biz': { const v = valOf(P, o.id); return [v === 'I' ? 0.5 : v / 100, v === 'I' ? 1 : 0, C.bfsCellDist(K.cellOfKey(p.key), K.cellOfKey(P.pos)) / 4]; }
     case 'pick_sh': { const v = valOf(P, o.id); return [v === 'I' ? 0.5 : v / 100, v === 'I' ? 1 : 0, C.bfsCellDist(K.cellOfKey(p.key), K.cellOfKey(P.pos)) / 4]; }
     case 'move_police': {
-      const my = K.cellOfKey(P.pos);
+      const my = P.escaped && P.lastCell != null ? P.lastCell : K.cellOfKey(P.pos);
       const dSrc = C.bfsCellDist(o.from, my), dDst = C.bfsCellDist(o.to, my);
       const tgt = p.target; const gain = C.bfsCellDist(o.from, tgt) - C.bfsCellDist(o.to, tgt);
       return [dSrc / 4, dDst / 4, gain / 2, (S.officers[o.to] || []).length / 2, o.from === my ? 1 : 0, o.to === my ? 1 : 0];

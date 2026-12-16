@@ -27,7 +27,7 @@ E.STEP.avoidAsk.run = function (S, a) { const T = S.turn;
     T.av._m = { money: P.money, w: P.wounds.red + 2 * P.cuffs, list: T.av.list.length }; }
   return _aa.call(this, S, a); };
 const _rv = E.STEP.resolveAvoid.run;
-E.STEP.resolveAvoid.run = function (S, a) { const T = S.turn; const P = S.players[T.pid]; const list = T.av.list.slice(); const m0 = P.money, w0 = P.wounds.red + 2 * P.cuffs, cu0 = P.cuffs; _rv.call(this, S, a); Cv('resolver');
+E.STEP.resolveAvoid.run = function (S, a) { const T = S.turn; const P = S.players[T.pid]; const list = T.av.list.slice(); const m0 = P.money, w0 = P.wounds.red + 2 * P.cuffs, cu0 = P.cuffs; _rv.call(this, S, a); Cv('resolver'); { let gd = 0; while (S.pending && S.pending.kind === 'cuff_asset' && gd++ < 12) { const q = S.pending; S.pending = null; E.DEC.cuff_asset.apply(S, E.DEC.cuff_asset.options(S, q)[0], q); } }
   const costa = list.filter(e => e.t === '$').length, others = list.length - costa; let expW = others, expM = 0; if (costa) { if (m0 >= 3) expM = 3; else expW += 2; }
   const w = P.wounds.red + 2 * P.cuffs - w0; const lleno = P.cuffs >= 5 || S.players.reduce((n, q) => n + q.cuffs, 0) >= 10;
   if (w !== expW && !(lleno && w < expW)) V('EVITAR: 1 herida por cada policía no evitado (Costa: $3k o 2 heridas)', `lista ${list.map(e => e.t)} heridas ${w} esperado ${expW}`);

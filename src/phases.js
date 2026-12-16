@@ -243,7 +243,7 @@ STEP.threshold = {
     const steps = [];
     for (const id of S.order) {
       const Q = S.players[id];
-      if (id === a.pid || Q.arrested || Q.escaped) continue;
+      if (id === a.pid || Q.arrested) continue; // pág. 20: «all players with less Notoriety than you … must move one Police Officer»: los jugadores que ya han escapado siguen siendo jugadores (sólo se excluye a los arrestados, «out of the game»)
       if (Q.level < P.level) steps.push({ s: 'movePolice', a: { mover: moverFor(S, Q, a.pid), target: a.pid, of: id } });
     }
     // Sandra/Costa: si pasan umbral, los jugadores con menos notoriedad mueven; si un jugador pasa y Sandra tiene menos, "el otro jugador" mueve por ella (incluido arriba)

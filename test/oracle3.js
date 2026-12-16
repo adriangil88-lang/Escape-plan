@@ -59,7 +59,7 @@ wrapStep('adjustOne', (S, a, run) => {
   C('umbral-chk'); if (exp.join() !== got.join()) V('UMBRAL: líneas cruzadas al subir', `${old}->${nl} exp=${exp} got=${got}`);
 });
 wrapStep('threshold', (S, a, run) => {
-  const P = S.players[a.pid]; const less = S.order.filter(id => id !== P.id && !S.players[id].arrested && !S.players[id].escaped && S.players[id].level < P.level).length;
+  const P = S.players[a.pid]; const less = S.order.filter(id => id !== P.id && !S.players[id].arrested && S.players[id].level < P.level).length; // pág. 20: «all players with less Notoriety» (los que han escapado siguen siendo jugadores)
   const n0 = S.q.length; run(); const added = S.q.slice(0, S.q.length - n0); C('umbral');
   const mv = added.filter(s => s.s === 'movePolice').length; if (mv !== less) V('UMBRAL: cada jugador con menos notoriedad mueve 1 policía', `${mv} vs ${less}`);
   if (!P.bot) { const un = added.find(s => s.s === 'unlockN'); const expN = [1, 2, 1][a.k]; if (!un || un.a.n !== expN) V('UMBRAL: desbloquea 1/2/1 activos', a.k + ':' + (un && un.a.n));
