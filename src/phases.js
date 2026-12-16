@@ -112,7 +112,8 @@ function landMatch(S, cell, tile, rot) {
     const N = ea.length;
     for (let s = 0; s < N; s++) {
       const sa = ea[s], sb = eb[N - 1 - s];
-      // AMBIGUO: el reglamento no dice si un Lugar sobre el borde rompe la conexión; el Lugar está sobre un tipo de terreno (y los Lugares que se tocan cuentan como conectados), así que cuenta el terreno de debajo
+      // Reglamento (pág. 8): «A Location is any space on a City tile which is not a Land type». Un Lugar NO es un tipo de terreno: los tramos de borde ocupados por un Lugar no cuentan para la conexión de terreno.
+      if (sa[1] != null || sb[1] != null) continue;
       if (t.regions[sa[0]] === u.regions[sb[0]]) return true;
     }
   }

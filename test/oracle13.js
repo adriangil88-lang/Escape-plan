@@ -1,7 +1,7 @@
 // Oráculo independiente nº13: PASO 2 · EVITAR (AVOID) — reglamento 2022 págs. 12-13 y 22-23.
 // Reglas (transcritas): si te mueves entre Ubicaciones de la MISMA loseta, se omite el paso. Si acabas en otra loseta, debes intentar evitar a los policías de cada loseta que DEJASTE
 // (la de salida y todas por las que pasaste), no los de la loseta donde terminas. Con Metro/Helipuerto/Chopper solo cuentan las losetas desde las que saltas (no las intermedias).
-// AMBIGUO (el reglamento no cubre el viaje de ida y vuelta, que acaba en la loseta de salida): se evita a las losetas intermedias (filosofía de diseño: estuviste a la intemperie); la de destino nunca.
+// Viaje de ida y vuelta (acaba en OTRA Ubicación de la loseta de salida): el texto sólo exige evitar si acabas en una loseta DISTINTA (caso 2); entre Ubicaciones de la misma loseta se omite (caso 1) → no se evita nada.
 // Sandra cuenta como un policía más (de cualquier tipo). Por cada policía no evitado, 1 herida. Costa: pagar $3k o 2 heridas. Al ESCAPAR también se evita a los de la loseta de la salida.
 // Las losetas dejadas se reconstruyen aquí observando cada acción de viaje (posición antes/después), sin leer T.left.
 const E = require('../src/engine'); const AI = require('../src/ai'); const K = require('../src/core'); const fs = require('fs');
@@ -21,7 +21,7 @@ const _aa = E.STEP.avoidAsk.run;
 E.STEP.avoidAsk.run = function (S, a) { const T = S.turn;
   if (T && T.av && !T.av._o13 && rec && rec.turn === T) { T.av._o13 = 1; const P = S.players[T.pid]; const end = cellOf(T.pos); const escaping = !!T.escaping;
     const exp = []; const lefts = new Set(rec.left); if (escaping) lefts.add(end);
-    if (true) for (const c of lefts) { if (c === end && !escaping) continue; for (const t of (S.officers[c] || [])) exp.push(c + ':' + t); for (const q of S.players) if (q.bot && q.id !== P.id && !q.escaped && cellOf(q.pos) === c) exp.push(c + ':' + (q.bot === 'sandra' ? '*' : '$')); }
+    if (true) for (const c of lefts) { if ((c === end || end === rec.start) && !escaping) continue; for (const t of (S.officers[c] || [])) exp.push(c + ':' + t); for (const q of S.players) if (q.bot && q.id !== P.id && !q.escaped && cellOf(q.pos) === c) exp.push(c + ':' + (q.bot === 'sandra' ? '*' : '$')); }
     const got = T.av.list.map(e => e.cell + ':' + e.t).sort(), want = exp.sort(); Cv(escaping ? 'evitar-escape' : exp.length ? 'evitar' : 'evitar-vacio'); if (end === rec.start && !escaping) Cv('misma-loseta-o-vuelta');
     if (JSON.stringify(got) !== JSON.stringify(want)) V(escaping ? 'EVITAR al escapar: policías de las losetas dejadas (incluida la de la salida)' : 'EVITAR: policías de cada loseta que dejaste, no de la de destino; nada si no cambias de loseta', `dejadas ${[...lefts]} fin ${end} inicio ${rec.start} → motor ${got} esperado ${want}`);
     T.av._m = { money: P.money, w: P.wounds.red + 2 * P.cuffs, list: T.av.list.length }; }

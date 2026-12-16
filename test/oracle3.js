@@ -75,9 +75,24 @@ function matches(S, cell, tile, rot) { // reimplementado: algún Land del borde 
   const nb = CELLS[cell].nb; let adj = 0, ok = false;
   for (let k = 0; k < 6; k++) { const n = nb[k]; if (n < 0 || !S.city[n]) continue; adj++;
     const q = S.city[n]; const ea = TL[tile].edges[(k - rot + 6) % 6], eb = TL[q.tile].edges[(((k + 3) % 6) - q.rot + 6) % 6];
-    for (let i = 0; i < ea.length; i++) { const x = ea[i], y = eb[ea.length - 1 - i]; if (TL[tile].regions[x[0]] === TL[q.tile].regions[y[0]]) ok = true; } }
+    for (let i = 0; i < ea.length; i++) { const x = ea[i], y = eb[ea.length - 1 - i]; if (x[1] != null || y[1] != null) continue; if (TL[tile].regions[x[0]] === TL[q.tile].regions[y[0]]) ok = true; } }
   return { adj, ok };
 }
+
+// ---- Conjunto EXACTO de colocaciones ofrecidas (recalculado aquí) ----
+// Regla: ≥2 losetas vecinas y algún tipo de terreno conectado con el mismo tipo (los tramos ocupados por un Lugar no son terreno: «A Location is any space on a City tile which is not a Land type», pág. 8).
+// Excepción del diseñador (cuando no hay colocación con coincidencia): se prioriza tocar 2 losetas y se ignora el terreno.
+const _po = E.DEC.place_tile.options;
+E.DEC.place_tile.options = function (S, p) {
+  const got = _po.call(this, S, p); C('ciudad-opciones');
+  const exp = []; let relaxed = false;
+  const gen = (needMatch) => { const r = []; for (const l of ['A', 'B', 'C', 'D']) { const d = S.display[l]; if (!d) continue; for (const c of CELLS) { if (S.city[c.id]) continue; for (let rot = 0; rot < 6; rot++) { const m = matches(S, c.id, d.tile, rot); if (m.adj >= 2 && (!needMatch || m.ok)) r.push(JSON.stringify({ a: 'place', stack: l, cell: c.id, rot })); } } } return r; };
+  let e = gen(true); if (!e.length) { e = gen(false); relaxed = true; C('ciudad-sin-coincidencia'); }
+  if (!e.length) { C('ciudad-sin-2-vecinas'); return got; }
+  const g = got.map(x => JSON.stringify({ a: x.a, stack: x.stack, cell: x.cell, rot: x.rot })).sort(), w = e.slice().sort();
+  if (JSON.stringify(g) !== JSON.stringify(w)) V('CIUDAD: opciones de colocación = losetas con ≥2 vecinas y terreno coincidente (o, sin ninguna, sólo ≥2 vecinas)', `motor ${g.length} esperado ${w.length} relajado=${relaxed}`);
+  return got;
+};
 const _pt = E.DEC.place_tile.apply;
 E.DEC.place_tile.apply = function (S, act, p) {
   const d = S.display[act.stack]; const m = matches(S, act.cell, d.tile, act.rot); C('ciudad-colocar');

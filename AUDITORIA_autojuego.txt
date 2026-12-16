@@ -44,4 +44,4 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 
 [oracle17] Tiendas/Taquillas/Fixers/colocacion: 0 violaciones, mutaciones 6/6; sin cambios en el motor. Artefacto publicado (1797350092-ef63).
 
-[verificacion profunda] Falso positivo de audit.js (distancia de policias) corregido; oracle7 contempla el reemplazo de pila de Costa; colocacion de losetas: bordes con Lugar cuentan el terreno de debajo (ambiguo, documentado); Taquilla verde verificada con la imagen.
+[verificacion profunda] Falso positivo de audit.js (distancia de policias) corregido; oracle7 contempla el reemplazo de pila de Costa; colocacion de losetas estricta (un Lugar no es terreno, pag. 8; oracle3 recalcula el conjunto exacto); ida y vuelta sin evitar (pag. 12); Taquilla verde verificada con la imagen.

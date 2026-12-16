@@ -274,8 +274,11 @@ function endTravel(S, P) {
   T.stage = 'avoid';
   { const d = K.locDesc(S, T.pos); T.reserve = d && d.kind === 'ganghq' ? 5 : 0; }
   const list = [];
+  // Reglamento (pág. 12): sólo hay dos casos que mencionan el paso: (1) entre Ubicaciones de la MISMA loseta se omite; (2) si acabas en una loseta DISTINTA de la de salida, evitas las de cada loseta dejada.
+  // Un viaje que acaba en la loseta de salida (otra Ubicación de la misma loseta) es el caso (1) y no cumple el (2): se omite el paso.
+  const sameTile = here === K.cellOfKey(T.start);
   for (const c of Object.keys(T.left).map(Number)) {
-    if (c === here) continue;
+    if (c === here || sameTile) continue;
     for (const t of K.officersAt(S, c)) list.push({ cell: c, t });
     for (const q of S.players) if (q.bot && q.id !== P.id && !q.escaped && K.cellOfKey(q.pos) === c) list.push({ cell: c, t: q.bot === 'sandra' ? '*' : '$' });
   }
