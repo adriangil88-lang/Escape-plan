@@ -46,3 +46,4 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 
 [verificacion profunda] Falso positivo de audit.js (distancia de policias) corregido; oracle7 contempla el reemplazo de pila de Costa; colocacion de losetas estricta (un Lugar no es terreno, pag. 8; oracle3 recalcula el conjunto exacto); ida y vuelta sin evitar (pag. 12); Taquilla verde verificada con la imagen.
 [oracle18] Salidas: visita abierta/cerrada, tirada de losetas = Contactos no esposados, pila conservada, invariantes de patrulla y día 3. 0 violaciones; 4 mutaciones detectadas.
+[oracle19] Viaje de extremo a extremo con grafo y geometria propios: conjunto exacto de Ubicaciones donde terminar (PM, ferry, metro, helipuerto, bidones, 'cannot visit'). 0 violaciones; 6 mutaciones detectadas.
