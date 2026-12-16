@@ -22,7 +22,7 @@ wrap(E.STEP, 'turnOrder', function (o, S, a) { const before = S.order.slice(), l
   if (JSON.stringify(exp) !== JSON.stringify(S.order)) V('ORDEN DE TURNO: notoriedad ↓ y empates en orden invertido', `${before} niv ${lv} → ${S.order} esperado ${exp}`);
   if (S.day === 1 && new Set(lv).size === 1 && JSON.stringify(S.order) !== JSON.stringify(before.slice().reverse())) V('ORDEN DE TURNO: el día 1 (todos empatados) el último pasa a ser el primero', `${before}→${S.order}`); });
 // ---- ACTUALIZAR NOTORIEDAD ----
-wrap(E.STEP, 'adjustOne', function (o, S, a) { const P = S.players[a.pid]; const lvl = P.level, r = P.cb.red, b = P.cb.blue, w0 = P.wounds.red + 2 * P.cuffs; o.call(this, S, a); Cv('notoriedad');
+wrap(E.STEP, 'adjustOne', function (o, S, a) { const P = S.players[a.pid]; const lvl = P.level, r = P.cb.red, b = P.cb.blue, w0 = P.wounds.red + 2 * P.cuffs; o.call(this, S, a); while (S.pending && S.pending.kind === 'cuff_asset') { const pd = S.pending; S.pending = null; E.DEC.cuff_asset.apply(S, E.DEC.cuff_asset.options(S, pd)[0], pd); } Cv('notoriedad');
   const max = LEVELS[S.side]; let nl = lvl + r - b, over = 0; if (nl < 1) nl = 1; if (nl > max) { over = nl - max; nl = max; }
   if (P.level !== nl) V('NOTORIEDAD: marcador = nivel + rojos − azules (mín. 1, máx. de la pista)', `${lvl}+${r}-${b} → ${P.level} esperado ${nl}`);
   if (P.cb.bottom !== 4 || P.cb.red || P.cb.blue) V('NOTORIEDAD: los 4 cubos vuelven a la parte inferior', JSON.stringify(P.cb));

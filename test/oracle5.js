@@ -13,7 +13,7 @@ E.DEC.pick_power.apply = function (S, act, p) { const P = S.players[p.player]; c
   if (act.id === 'bones' && (P.gas !== 1 || S.gasStore !== store0 - 1)) V('Bones: empieza con 1 bidón');
   if (act.id === 'kitty') { if (m0 - P.money !== 3) V('Kitty: $3k menos', m0 - P.money); if (P.gangs < 1) V('Kitty: empieza controlando Bandas'); } };
 // Mr. V
-const _mrv = E.DEC.mrv.apply; E.DEC.mrv.apply = function (S, act, p) { const P = S.players[p.player]; const w0 = P.wounds.red + 2 * P.cuffs; _mrv.call(this, S, act, p); C('mrv'); const w = P.wounds.red + 2 * P.cuffs - w0;
+const _mrv = E.DEC.mrv.apply; E.DEC.mrv.apply = function (S, act, p) { const P = S.players[p.player]; const w0 = P.wounds.red + 2 * P.cuffs; _mrv.call(this, S, act, p); while (S.pending && S.pending.kind === 'cuff_asset') { const pd = S.pending; S.pending = null; E.DEC.cuff_asset.apply(S, E.DEC.cuff_asset.options(S, pd)[0], pd); } C('mrv'); const w = P.wounds.red + 2 * P.cuffs - w0;
   const lleno = P.cuffs >= 5 || S.players.reduce((n, q) => n + q.cuffs, 0) >= 10; /* sin hueco/cartas de Esposas la herida no se puede colocar */ if ((act.a === 'lose' && w !== 0) || (act.a !== 'lose' && w !== 1 && !(lleno && w < 1))) V('Mr. V: perder la notoriedad no cuesta herida; ganar 1 o ninguna sí (1 herida)', act.a + ':' + w); };
 // Claws: $2k por loseta extra, máx. 2
 const _cl = E.DEC.claws.apply; E.DEC.claws.apply = function (S, act, p) { const P = S.players[p.player]; const m0 = P.money; if (act.n > 2) V('Claws: máx. 2 adicionales'); _cl.call(this, S, act, p); C('claws'); if (m0 - P.money !== 2 * act.n + (P.power === 'dasilva' ? act.n : 0)) V('Claws: $2k por loseta adicional', act.n + ':' + (m0 - P.money)); };

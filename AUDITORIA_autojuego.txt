@@ -50,3 +50,4 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [auditoria 4 + oracle20] Esposas: el jugador elige que Activo pierde (pag. 13); umbrales: los escapados con menos notoriedad tambien mueven policia (pag. 20). oracle20 de Heridas/Esposas, 5 mutaciones detectadas.
 [auditoria 5 + oracle20 ampliado] Activos reordenables en la fila de Contactos (pag. 13): decision de Esposa con 'no perder nada' y eleccion del espacio al tomar Contacto (B). Pilas de Salida confirmadas por el reverso impreso (2x0, 2x50, 1x70). 3 mutaciones detectadas.
 [oracle21] Negocios, Casas Seguras, Bandas, bonificaciones de grupo, Hospital/Clinica/Iglesia: orden de pasos, Plan de Escape (datos del mod), cierre, llaves, ingresos, Banda, bonus. 0 violaciones; 9 mutaciones detectadas.
+[oracle21 ampliado] Poderes y misiones incluidos: Da Silva, Kitty, Ruby, Mr. V, B1.1, R1.2, B2.2 (sin exclusiones). 0 violaciones; 9 mutaciones adicionales detectadas.
