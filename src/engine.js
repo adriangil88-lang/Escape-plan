@@ -74,7 +74,10 @@ function assetPrice(P, idx) { return K.cost(P, 5 - idx); }
 function hasEmptyItem(P) { return P.items.some(s => !s); }
 
 // Coloca un objeto en un espacio de objetos; devuelve true si pidió reemplazo (requiere decisión)
-function gainDisc(P) { P.discs++; }
+// Pág. 4/5: «All game components are limited with the exception of money»; hay 8 discos de Acción Extra (reserva junto al tablero). Tomar uno «from the supply» exige que quede alguno; un disco gastado vuelve a la reserva.
+function takeDisc(S, P) { if (!(S.discSupply > 0)) return false; S.discSupply--; P.discs++; return true; }
+function returnDisc(S) { S.discSupply++; }
+function gainDisc(S, P) { return takeDisc(S, P); }
 
 // =================== Heridas ===================
 function takeWound(S, P, n = 1) {
@@ -138,7 +141,7 @@ function noteLevelChange(S, P) {
 }
 
 module.exports = { STEP, DEC, push, pushFront, advance, options, act, lockedAssets, compactRow, unlockAsset, unlockPlace, assetPrice, hasEmptyItem, takeWound, contactsCountable,
-  noteLevelChange, gainDisc, announceFor, SETUP, K };
+  noteLevelChange, gainDisc, takeDisc, returnDisc, announceFor, SETUP, K };
 require('./phases');
 require('./turn');
 require('./powers');

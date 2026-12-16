@@ -169,7 +169,7 @@ function contactEffectOpts(S, P, c, stage) {
     case 'chopper': case 'chopper2':
       if (stage === 'travel' && !T.noMove && hasHelipad(S, P, K.cellOfKey(T.pos))) for (const d of heliDestinations(S, P, T.pos, T.mp)) r.push({ to: d });
       break;
-    case 'fixer': case 'fixer3': r.push({}); break;
+    case 'fixer': case 'fixer3': if (S.discSupply > 0) r.push({}); break;
     case 'generalstore': r.push({}); break;
     case 'spy1': if (S.contactDisplay.length) r.push({}); break;
     case 'spy2': r.push({}); break;
@@ -195,7 +195,7 @@ function fixerOpts(S, P, it, stage) {
     case 'helicopter':
       if (stage === 'travel' && T.mp >= 1 && !T.noMove && hasHelipad(S, P, K.cellOfKey(T.pos))) for (const d of heliDestinations(S, P, T.pos, T.mp - 1)) r.push({ to: d });
       break;
-    case 'idcard': r.push({}); break;
+    case 'idcard': if (S.discSupply > 0) r.push({}); break;
     case 'energydrink': r.push({}); break;
     case 'gascan': if (stage === 'travel') r.push({}); break;
     case 'motorcycle': for (const o of gangAbilityOpts(S, P, stage)) r.push(o); break;
@@ -207,7 +207,7 @@ function fixerOpts(S, P, it, stage) {
 function assetOpts(S, P, u, stage) {
   const r = [];
   switch (u.id) {
-    case 'extra': r.push({}); break;
+    case 'extra': if (S.discSupply > 0) r.push({}); break;
     case 'moveF': for (const o of moveOfficerOpts(S, 'F', x => x)) r.push(o); break;
     case 'moveC': for (const o of moveOfficerOpts(S, 'C', x => x)) r.push(o); break;
     case 'moveS': for (const o of moveOfficerOpts(S, 'S', x => x)) r.push(o); break;
@@ -273,7 +273,7 @@ function applyExec(S, P, act) {
     case 'asset': {
       const u = P.unlocked[act.idx]; pay(P, E.assetPrice(P, act.idx)); u.used = true; log(S, `${P.name} usa el activo ${u.id}`);
       switch (u.id) {
-        case 'extra': P.discs++; P.extraDay = (P.extraDay || 0) + 1; break;
+        case 'extra': E.takeDisc(S, P); P.extraDay = (P.extraDay || 0) + 1; break;
         case 'moveF': case 'moveC': case 'moveS': doMoveOfficer(S, act); break;
         case 'avoid': avoidTileApply(S, act, 'any'); break;
         case 'heal': HEAL(P); break;
@@ -303,7 +303,7 @@ function applyContactEffect(S, P, c, k, act) {
     case 'medevac': T.left[K.cellOfKey(T.pos)] = true; T.pos = S.hospitalKey; T.noMove = true; T.path.push(T.pos); break;
     case 'jetski': T.jetski = true; break;
     case 'chopper': case 'chopper2': heliJump(S, P, act.to); break;
-    case 'fixer': case 'fixer3': P.discs++; break;
+    case 'fixer': case 'fixer3': E.takeDisc(S, P); break;
     case 'generalstore': P.money += K.income(P); break;
     case 'spy1': S.pending = null; E.pushFront(S, { s: 'takeContact', a: { pid: P.id } }); break;
     case 'spy2': flipBack(P); if (P.power === 'ladyt') E.pushFront(S, { s: 'refreshFixers', a: { pid: P.id } }); break;
@@ -329,7 +329,7 @@ function applyFixer(S, P, it, act) {
     case 'telephone': E.pushFront(S, { s: 'takeContact', a: { pid: P.id } }); break;
     case 'disguise': K.loseNoto(P, 1); break;
     case 'helicopter': S.turn.mp -= 1; heliJump(S, P, act.to); break;
-    case 'idcard': P.discs++; break;
+    case 'idcard': E.takeDisc(S, P); break;
     case 'gascan': S.turn.mp += 1; break;
     case 'energydrink': flipBack(P); if (P.power === 'ladyt') E.pushFront(S, { s: 'refreshFixers', a: { pid: P.id } }); break;
     case 'motorcycle': applyGangAbility(S, P, act); break;

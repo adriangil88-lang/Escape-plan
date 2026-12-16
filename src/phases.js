@@ -261,7 +261,7 @@ function moverFor(S, Q, crosser) {
   return (other || hs[0] || S.players[0]).id;
 }
 STEP.unlockN = { run(S, a) { requestUnlock(S, a.pid, a.n); } };
-STEP.gainDisc = { run(S, a) { S.players[a.pid].discs++; log(S, `${S.players[a.pid].name} toma un disco de acción extra`); } };
+STEP.gainDisc = { run(S, a) { if (E.takeDisc(S, S.players[a.pid])) log(S, `${S.players[a.pid].name} toma un disco de acción extra`); else log(S, 'no quedan discos de acción extra en la reserva'); } };
 
 // ---- mover policía hacia un jugador ----
 function targetCell(S, pid) { const P = S.players[pid]; return K.cellOfKey(P.pos); }

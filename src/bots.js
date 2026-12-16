@@ -17,13 +17,13 @@ function removeContacts(S, who, n) { // Sandra descarta n cartas; Costa toma sol
   for (let i = 0; i < n && S.contactDisplay.length; i++) {
     const c = S.contactDisplay.pop();
     if (who.bot === 'costa') who.costaCards.push(c);
-    if (c.id === 'fixer' || c.id === 'fixer3') who.discs++;
+    if (c.id === 'fixer' || c.id === 'fixer3') E.takeDisc(S, who);
     if (S.contactDeck.length) S.contactDisplay.unshift(S.contactDeck.shift());
   }
 }
 function botGroupBonus(S, who) {
-  for (let g = 0; g < 2; g++) if (!who.vis.bonusBiz[g] && D.GROUPS[g].every(b => who.vis.biz[b])) { who.vis.bonusBiz[g] = true; who.discs++; }
-  if (!who.vis.bonusSh && ['sh1', 'sh2', 'sh3'].every(s => who.vis.sh[s])) { who.vis.bonusSh = true; who.discs++; }
+  for (let g = 0; g < 2; g++) if (!who.vis.bonusBiz[g] && D.GROUPS[g].every(b => who.vis.biz[b])) { who.vis.bonusBiz[g] = true; E.takeDisc(S, who); }
+  if (!who.vis.bonusSh && ['sh1', 'sh2', 'sh3'].every(s => who.vis.sh[s])) { who.vis.bonusSh = true; E.takeDisc(S, who); }
 }
 // Costa sólo tiene 5 espacios de Objeto (5 pilas). Si ya los tiene ocupados y toma otra pila, debe REEMPLAZAR una (Notoriedad +1: «reemplazas una carta o loseta de tu tablero»).
 // El reglamento no dice cuál: Costa no mira las losetas, así que se descarta una pila al azar (consenso de la comunidad BGG: 5 pilas máximo y +1 de notoriedad).

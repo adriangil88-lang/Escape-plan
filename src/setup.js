@@ -64,7 +64,7 @@ function setup(opts) {
   const keys = shuffle(S, ['black', 'black', 'black', 'green', 'green', 'green', 'brown', 'brown', 'brown']);
   ['sh1', 'sh2', 'sh3'].forEach((s, i) => { S.shKeys[s] = keys.slice(i * 3, i * 3 + 3); });
   // tiendas
-  S.equip = { vest: 4, hat: 4, helmet: 4, gasmask: 4 }; S.gasStore = 6;
+  S.equip = { vest: 4, hat: 4, helmet: 4, gasmask: 4 }; S.gasStore = 6; S.discSupply = 8;
   S.fixers = shuffle(S, D.FIXERS.map(f => f.id));
   S.lockers = {}; for (const c of D.KEY_COLORS) S.lockers[c] = shuffle(S, D.LOCKERS[c].vals.slice());
   S.contactDeck = shuffle(S, D.CONTACTS.concat((S.opts.upgrade.powers || S.opts.upgrade.missions) ? [{ id: 'gascan', cost: 0, star: false, step: 'T' }] : []).map((c, i) => Object.assign({}, c, { uid: i })));

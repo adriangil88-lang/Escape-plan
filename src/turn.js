@@ -17,7 +17,7 @@ STEP.nextTurn = {
       const P = S.players[id];
       if (P.escaped || P.arrested) continue;
       if (P.bot) {
-        if (S.part < 3 || P.discs > 0) { if (S.part >= 3) P.discs--; pushFront(S, { s: 'botTurn', a: { pid: id } }, { s: 'nextTurn' }); return; }
+        if (S.part < 3 || P.discs > 0) { if (S.part >= 3) { P.discs--; E.returnDisc(S); } pushFront(S, { s: 'botTurn', a: { pid: id } }, { s: 'nextTurn' }); return; }
         continue;
       }
       if (S.part >= 3) {
@@ -33,7 +33,7 @@ STEP.nextTurn = {
 DEC.night_offer = {
   options: () => [{ a: 'use' }, { a: 'skip' }],
   apply(S, act, p) {
-    if (act.a === 'use') { S.players[p.player].discs--; log(S, `${S.players[p.player].name} gasta un disco de acción extra`); pushFront(S, { s: 'startTurn', a: { pid: p.player } }, { s: 'nextTurn' }); }
+    if (act.a === 'use') { S.players[p.player].discs--; E.returnDisc(S); log(S, `${S.players[p.player].name} gasta un disco de acción extra`); pushFront(S, { s: 'startTurn', a: { pid: p.player } }, { s: 'nextTurn' }); }
     else pushFront(S, { s: 'nextTurn' });
   },
 };
@@ -387,17 +387,16 @@ function bonusPending(S, P) {
 }
 DEC.bonus = {
   options(S, p) {
-    const P = S.players[p.player]; const r = [{ a: 'disc' }];
-    if (p.which.t === 'biz') { if (E.lockedAssets(P).length) r.push({ a: 'unlock' }); }
-    else if (E.lockedAssets(P).length) r.push({ a: 'unlock' });
-    return r;
+    const P = S.players[p.player]; const r = S.discSupply > 0 ? [{ a: 'disc' }] : [];
+    if (E.lockedAssets(P).length) r.push({ a: 'unlock' });
+    return r.length ? r : [{ a: 'skip' }]; // sin discos en la reserva ni Activos bloqueados no hay nada que elegir
   },
   apply(S, act, p) {
     const P = S.players[p.player];
     if (p.which.t === 'biz') P.vis.bonusBiz[p.which.g] = true; else P.vis.bonusSh = true;
     pushFront(S, { s: 'turnEnd', a: { pid: P.id } });
-    if (act.a === 'disc') P.discs++;
-    else {
+    if (act.a === 'disc') E.takeDisc(S, P);
+    else if (act.a === 'unlock') {
       if (p.which.t === 'biz') { K.loseNoto(P, 1); E.requestUnlockRef(S, P.id, 1); }
       else { P.money += K.income(P); E.requestUnlockRef(S, P.id, 1); }
     }
