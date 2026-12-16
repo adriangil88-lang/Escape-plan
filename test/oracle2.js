@@ -119,7 +119,7 @@ let S0 = null;
 
 // ---- Ajuste de notoriedad (fin de parte) ----
 wrapStep('adjustOne', (S, a, run) => {
-  const P = S.players[a.pid]; const old = P.level, red = P.cb.red, blue = P.cb.blue, w0 = P.wounds.red + 2 * P.cuffs; run(); C('ajuste-noto');
+  const P = S.players[a.pid]; const old = P.level, red = P.cb.red, blue = P.cb.blue, w0 = P.wounds.red + 2 * P.cuffs; run(); while (S.pending && S.pending.kind === 'cuff_asset') { const pd = S.pending; S.pending = null; E.DEC.cuff_asset.apply(S, E.DEC.cuff_asset.options(S, pd)[0], pd); } C('ajuste-noto');
   const max = S.side === 'A' ? 7 : 6; let nl = old + red - blue; let over = 0;
   if (nl < 1) nl = 1; if (nl > max) { over = nl - max; nl = max; }
   if (P.level !== nl) V('NOTORIEDAD: marcador sube 1 por cubo rojo y baja 1 por azul (mín 1, máx del tablero)', S, `${old}+${red}-${blue} => ${P.level} (exp ${nl})`);

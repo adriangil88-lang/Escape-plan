@@ -48,3 +48,4 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [oracle18] Salidas: visita abierta/cerrada, tirada de losetas = Contactos no esposados, pila conservada, invariantes de patrulla y día 3. 0 violaciones; 4 mutaciones detectadas.
 [oracle19] Viaje de extremo a extremo con grafo y geometria propios: conjunto exacto de Ubicaciones donde terminar (PM, ferry, metro, helipuerto, bidones, 'cannot visit'). 0 violaciones; 6 mutaciones detectadas.
 [auditoria 4 + oracle20] Esposas: el jugador elige que Activo pierde (pag. 13); umbrales: los escapados con menos notoriedad tambien mueven policia (pag. 20). oracle20 de Heridas/Esposas, 5 mutaciones detectadas.
+[auditoria 5 + oracle20 ampliado] Activos reordenables en la fila de Contactos (pag. 13): decision de Esposa con 'no perder nada' y eleccion del espacio al tomar Contacto (B). Pilas de Salida confirmadas por el reverso impreso (2x0, 2x50, 1x70). 3 mutaciones detectadas.

@@ -30,7 +30,7 @@ Sh.items[0].with={t:'locker',val:1};Sh.items[1].with={t:'exit',val:1};T('Shadow 
  if(S2.pending&&S2.pending.what==='swap'){E.act(S2,E.options(S2).find(o=>o.a==='swap')||E.options(S2)[0]);T('B1.2 intercambia posiciones',S2.order[0]===1&&S2.order[1]===0);}}
 // Esposas (pág. 13): ejemplo del reglamento — Claws con los 3 cubos en Rojo sufre 3 heridas: 2 Esposas y acaba con 2 en Rojo y 1 en Verde; el jugador ELIGE qué Activo pierde (nota «you choose which Asset tile to lose»)
 {const S3=mk({},3);const Q=S3.players[0];Q.wounds={green:0,red:3};S3.pending=null;E.takeWound(S3,Q,3);
- T('Esposas: con ≥2 Activos distintos la pérdida es una decisión del jugador',S3.pending&&S3.pending.kind==='cuff_asset'&&E.options(S3).length===3);
+ T('Esposas: con ≥2 Activos distintos la pérdida es una decisión del jugador',S3.pending&&S3.pending.kind==='cuff_asset'&&E.options(S3).length===4&&E.options(S3).some(o=>o.a==='keep'));
  E.act(S3,{a:'lose',id:'masterkey'});T('Esposas: se descarta el Activo elegido y se conservan los otros',!Q.contacts.some(x=>x&&x.t==='asset'&&x.id==='masterkey')&&Q.contacts.some(x=>x&&x.id==='avoid')&&Q.contacts.some(x=>x&&x.id==='heal')||S3.pending);
  let g=0;while(S3.pending&&S3.pending.kind==='cuff_asset'&&g++<4)E.act(S3,E.options(S3)[0]);
  T('Esposas: 3 heridas desde Rojo=3 ⇒ 2 Esposas, Rojo 2, Verde 1 (ejemplo del reglamento)',Q.cuffs===2&&Q.wounds.red===2&&Q.wounds.green===1);}

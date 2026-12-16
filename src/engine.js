@@ -84,34 +84,40 @@ function takeWound(S, P, n = 1) {
     // Solo hay 5 espacios y 10 cartas de Esposas en total (los componentes son limitados): sin espacio o sin cartas no se coloca otra, pero el cubo sigue pasando de rojo a verde.
     const supply = 10 - S.players.reduce((n, p) => n + p.cuffs, 0);
     if (P.cuffs < 5 && supply > 0) {
-      P.cuffs++;
-      const idx = 5 - P.cuffs;
-      const s0 = P.contacts[idx];
-      // Pág. 13: «You may rearrange the position of your Asset tiles on your Contact spaces at any time. Therefore, when you take a Handcuffs card, you choose which Asset tile to lose.»
-      // Con ≥2 Activos distintos en la fila de Contactos, la pérdida la elige el jugador (decisión pendiente); el resto de las heridas se resuelve después.
-      const cand = [...new Set(P.contacts.slice(0, idx + 1).filter(x => x && x.t === 'asset').map(x => x.id))];
-      if (s0 && s0.t === 'asset' && cand.length >= 2) {
-        P.contacts[idx] = { t: 'cuffs', card: null };
-        P.wounds.red--; P.wounds.green++;
-        S.pending = { kind: 'cuff_asset', player: P.id, a0: s0, cand, left: n - i - 1 };
-        return;
+      // Pág. 13: la Esposa se coloca en el espacio libre de Esposas más a la derecha. Si ahí hay un Contacto, queda cubierto.
+      // «You may rearrange the position of your Asset tiles on your Contact spaces at any time»: los Activos pueden estar en cualquier espacio de Contacto que no tenga un Contacto,
+      // así que cuando la Esposa caería sobre un Activo (o un espacio vacío) el jugador decide qué se pierde: no perder nada (si sobra un espacio libre) o descartar uno de sus Activos.
+      const idx = 4 - P.cuffs; const s0 = P.contacts[idx];
+      if (s0 && s0.t === 'contact') { P.cuffs++; P.contacts[idx] = { t: 'cuffs', card: s0 }; compactRow(P, 'contacts'); }
+      else {
+        const freeSp = []; for (let j = 0; j <= idx; j++) if (!(P.contacts[j] && P.contacts[j].t === 'contact')) freeSp.push(j);
+        const ids = P.contacts.slice(0, idx + 1).filter(x => x && x.t === 'asset').map(x => x.id); const cand = [...new Set(ids)];
+        const canKeep = freeSp.length > ids.length;
+        if (!ids.length || (!canKeep && cand.length === 1)) { cuffOn(P, idx, ids.length ? cand[0] : null); }
+        else {
+          P.wounds.red--; P.wounds.green++;
+          S.pending = { kind: 'cuff_asset', player: P.id, cand, canKeep, left: n - i - 1 };
+          return;
+        }
       }
-      P.contacts[idx] = { t: 'cuffs', card: (s0 && s0.t === 'contact') ? s0 : null }; // activo: se descarta; contacto: queda cubierto
-      compactRow(P, 'contacts');
     }
     P.wounds.red--; P.wounds.green++;
   }
 }
+// Coloca la Esposa en el espacio idx (cuffs++), descartando un Activo (loseId) si se elige; los Activos restantes se reubican a la derecha entre los espacios libres.
+function cuffOn(P, idx, loseId) {
+  const assets = P.contacts.slice(0, idx + 1).filter(x => x && x.t === 'asset'); for (let j = 0; j <= idx; j++) if (P.contacts[j] && P.contacts[j].t === 'asset') P.contacts[j] = null;
+  if (loseId != null) { const k = assets.findIndex(x => x.id === loseId); assets.splice(k, 1); }
+  P.cuffs++; P.contacts[idx] = { t: 'cuffs', card: null };
+  const free = []; for (let j = 0; j < idx; j++) if (!P.contacts[j]) free.push(j);
+  assets.forEach((a, k) => { P.contacts[free[free.length - assets.length + k]] = a; });
+}
 DEC.cuff_asset = {
-  options: (S, p) => p.cand.map(id => ({ a: 'lose', id })),
+  options: (S, p) => (p.canKeep ? [{ a: 'keep' }] : []).concat(p.cand.map(id => ({ a: 'lose', id }))),
   apply(S, act, p) {
-    const P = S.players[p.player];
-    if (act.id !== p.a0.id) { // el jugador reordena sus Activos: el elegido ocupa el espacio de las Esposas y se descarta; el que estaba allí ocupa su sitio
-      const j = P.contacts.findIndex(x => x && x.t === 'asset' && x.id === act.id);
-      P.contacts[j] = p.a0;
-    }
-    log(S, `${P.name} descarta el Activo ${act.id} por las Esposas`);
-    compactRow(P, 'contacts');
+    const P = S.players[p.player]; const idx = 4 - P.cuffs;
+    if (act.a === 'lose') { cuffOn(P, idx, act.id); log(S, `${P.name} descarta el Activo ${act.id} por las Esposas`); }
+    else { cuffOn(P, idx, null); log(S, `${P.name} reordena sus Activos: las Esposas caen en un espacio vacío`); }
     if (p.left > 0) takeWound(S, P, p.left);
   },
 };

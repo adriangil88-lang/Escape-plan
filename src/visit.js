@@ -164,14 +164,21 @@ E.requestPlaceItem = requestPlaceItem;
 
 // =================== Contactos ===================
 function leftmostEmptyContact(P) { for (let i = 0; i < 5; i++) if (!P.contacts[i]) return i; return -1; }
+// Pág. 13: el Contacto va «on the leftmost empty Contact card space (contains no other Contact card or an Asset tile)» y pág. 13 (Esposas): «You may rearrange the position of your Asset tiles on your Contact spaces at any time».
+// Espacios libres = sin Contacto ni Esposa; con a Activos, reordenándolos el «más a la izquierda vacío» puede ser cualquiera de los a+1 primeros espacios libres (si hay algún vacío).
+function slotChoices(P) {
+  const free = []; for (let j = 0; j < 5 - P.cuffs; j++) if (!(P.contacts[j] && P.contacts[j].t === 'contact')) free.push(j);
+  const a = P.contacts.slice(0, 5 - P.cuffs).filter(x => x && x.t === 'asset').length;
+  if (free.length <= a) return []; return free.slice(0, a + 1);
+}
 STEP.takeContact = { run(S, a) { if (!S.contactDisplay.length) return; S.pending = { kind: 'contact_pick', player: a.pid }; } };
 DEC.contact_pick = {
   options(S, p) {
     const P = S.players[p.player]; const r = [];
-    const empty = leftmostEmptyContact(P);
+    const slots = slotChoices(P);
     for (const c of S.contactDisplay) {
       r.push({ a: 'box', uid: c.uid });
-      if (empty >= 0) r.push({ a: 'slot', uid: c.uid });
+      for (const i of slots) r.push({ a: 'slot', uid: c.uid, i });
       P.contacts.forEach((s, i) => { if (s && s.t === 'contact') r.push({ a: 'replace', uid: c.uid, i }); });
     }
     return r;
@@ -180,7 +187,10 @@ DEC.contact_pick = {
     const P = S.players[p.player];
     const idx = S.contactDisplay.findIndex(c => c.uid === act.uid);
     const card = S.contactDisplay.splice(idx, 1)[0];
-    if (act.a === 'slot') P.contacts[leftmostEmptyContact(P)] = Object.assign({ t: 'contact', used: false }, card);
+    if (act.a === 'slot') { // los Activos se reordenan para que el espacio elegido quede libre; los demás se agrupan a la derecha
+      const lim = 5 - P.cuffs; const assets = P.contacts.slice(0, lim).filter(x => x && x.t === 'asset'); for (let j = 0; j < lim; j++) if (P.contacts[j] && P.contacts[j].t === 'asset') P.contacts[j] = null;
+      P.contacts[act.i] = Object.assign({ t: 'contact', used: false }, card);
+      const fr = []; for (let j = 0; j < lim; j++) if (!P.contacts[j]) fr.push(j); assets.forEach((a, k) => { P.contacts[fr[fr.length - assets.length + k]] = a; }); }
     else if (act.a === 'replace') { P.contacts[act.i] = Object.assign({ t: 'contact', used: false }, card); K.gainNoto(P, 1); }
     // (box): devuelta a la caja
     log(S, `${P.name} elige el contacto ${card.id} (${act.a})`);
