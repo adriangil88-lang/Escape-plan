@@ -102,3 +102,8 @@ Resultado: 0 violaciones en ~160 partidas; mutaciones 6/6 detectadas. Verificado
 - Viaje de ida y vuelta (acaba en otra Ubicación de la loseta de salida): pág. 12 sólo manda evitar si acabas en una loseta DISTINTA y omite el paso entre Ubicaciones de la misma loseta → se omite. Ya no hay ambigüedad (oracle13 lo verifica).
 - Pila 6ª de Costa: el reglamento no dice cuál; las pilas están boca abajo e indistinguibles, así que el azar es exacto; se aplica «como un jugador humano» (+1 notoriedad). oracle16 verifica ≤5 pilas y el +1.
 - Sin fuente que lo cierre (no hay imagen del tablero solitario de Costa ni FAQ oficial): nº de espacios de Item de Costa (5, supuesto); redacción exacta de popups (el oráculo14 sólo exige existencia y efectos reales).
+## oracle18 — Salidas (págs. 17 y 20) y patrulla
+- Texto transcrito: visita a Salida abierta (ingreso opcional + Contacto) y cerrada (ingreso O loseta + Contacto); tirada = nº de Contactos no tapados por Esposas; se elige 1 en secreto; las demás vuelven a la pila y se baraja; pilas de 5 (10 losetas = 2 pilas); día 3 queda 1 salida abierta (1 carta).
+- Comprueba: tipo de decisión según nº de cartas, conjunto exacto de opciones de la salida cerrada, nº de losetas robadas, conservación de la pila (robadas / devueltas), opciones de elección (valores distintos), invariantes patrulla/bloqueo/pilas libres en cada paso, y el estado del día 3. Modo estrés: fuerza elegir loseta y elecciones aleatorias.
+- Mutaciones detectadas: loseta sin Contactos, robo +1, no devolver a la pila, cerrada con 1 carta.
+- Sin fuente que lo cierre: los valores de las 2 pilas de Salida (0,0,50,50,70 en ambas) vienen de las imágenes del mod; no hay texto oficial.
