@@ -1,6 +1,6 @@
 # Bordes de las losetas a resolución completa (786 muestras por borde, 1 por píxel) a partir de las imágenes del mod (tiles/tNNN.png).
 # Tipo por colores: 0 industrial (negro), 1 comercial (gris/beige), 2 residencial (verde), 3 agua (azul), 4 otro (Lugar, línea, ruido).
-# Salida: data/edges_fullres.json = {tile: [6 bordes: [[tipo, ini, fin], ...]]}; huecos de <12 px entre tramos del mismo tipo se rellenan.
+# Salida: data/edges_fullres.json = {tile: [6 bordes: [[tipo, ini, fin], ...]]}; huecos de <40 px (marcas de borde, líneas) entre tramos del mismo tipo se rellenan.
 import cv2, numpy as np, json, math
 W, H = 1573, 1359
 TILES = [131,133,135,136,137,138,139,141,142,143,145,146,147,149]
@@ -14,7 +14,22 @@ def classify(im):
     lab[(Vv<110)&(Ss<70)] = 0
     lab[(Hh>=25)&(Hh<=55)&(Ss>25)&(Ss<130)&(Vv>140)] = 1
     return lab
-def fill(seq, maxgap=12):
+import importlib.util
+_spec = importlib.util.spec_from_file_location('seg', 'tools/seg.py'); _seg = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_seg)
+GROW = 22  # px: el arte de un Lugar (papel rasgado de la Banda, notas de Salida, hexágonos) sobresale de su forma medida
+def loc_mask(t):
+    # máscara a resolución completa de los Lugares de la loseta t (forma medida + GROW px)
+    m = np.zeros((H, W), np.uint8)
+    for kind, sh in _seg.LOC[t]:
+        if sh[0] == 'c': cv2.circle(m, (sh[1], sh[2]), sh[3]+GROW, 1, -1)
+        elif sh[0] == 'r':
+            cx, cy, ww, hh = sh[1:]; cv2.rectangle(m, (int(cx-ww/2-GROW), int(cy-hh/2-GROW)), (int(cx+ww/2+GROW), int(cy+hh/2+GROW)), 1, -1)
+        else:
+            cx, cy, ww, hh = sh[1:]; ww += 2*GROW; hh += 2*GROW
+            pts = np.array([[cx-ww/2,cy],[cx-ww/4,cy-hh/2],[cx+ww/4,cy-hh/2],[cx+ww/2,cy],[cx+ww/4,cy+hh/2],[cx-ww/4,cy+hh/2]])
+            cv2.fillPoly(m, [pts.astype(np.int32)], 1)
+    return m.astype(bool)
+def fill(seq, maxgap=40):
     n = len(seq); i = 0
     while i < n:
         if seq[i] == 4:
@@ -30,6 +45,7 @@ for t in TILES:
     im = cv2.imread(f'tiles/t{t}.png', cv2.IMREAD_UNCHANGED)
     if im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
     lab = cv2.medianBlur(classify(im).astype(np.uint8), 5).astype(np.int8)
+    lab[loc_mask(t)] = 4
     out[str(t)] = []
     for a, b in EDGES:
         N = 786; seq = []

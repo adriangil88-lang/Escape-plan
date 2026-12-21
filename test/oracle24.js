@@ -3,18 +3,18 @@
 //  on another tile. Note: Land and/or Locations touching in a corner are not considered connected.» «A Location is any space on a City tile which is not a Land type» (los Lugares no cuentan como terreno).
 // Tipos de terreno: 1 Industrial (negro), 2 Comercial (gris), 3 Residencial (verde), 4 Agua (azul). Se empieza por el jugador inicial y cada jugador coloca 1 loseta del mostrador (4 en total); con <4 jugadores se repite;
 // en 5 jugadores el último en el orden de turno no coloca. Tras colocar las 4: se gira la loseta superior de cada pila y se roban 2 policías por loseta nueva visible (los policías de la loseta se mueven con ella).
-// Bordes a resolución completa (786 px por borde, data/edges_fullres.json de tools/edges_fullres.py, desde las imágenes del mod). Hueco medido sobre TODOS los pares de bordes: desajustes de frontera ≤ 35 px, contactos reales ≥ 95 px → conectado = ≥ 60 px continuos del mismo tipo (sin esquinas ni Lugares). Geometría hexagonal propia (5 columnas de 4,3,4,3,4 celdas).
+// Bordes a resolución completa (786 px por borde) extraídos de las imágenes del mod por tools/oracle_edges.py (clasificación RGB propia, franja de 20 px con voto; NO comparte código ni datos con el motor). Hueco medido sobre TODOS los pares de bordes: desajustes de frontera ≤ 35 px, contactos reales ≥ 95 px → conectado = ≥ 60 px continuos del mismo tipo (sin esquinas ni Lugares). Geometría hexagonal propia (5 columnas de 4,3,4,3,4 celdas).
 // El reglamento no prevé que no exista colocación legal: el motor relaja condiciones SOLO en ese caso (documentado); aquí se comprueba que sólo se relaja si de verdad no hay ninguna colocación legal.
 const E = require('../src/engine'); const AI = require('../src/ai'); const K = require('../src/core'); const PH = require('../src/phases'); const fs = require('fs');
 const W = JSON.parse(fs.readFileSync('data/w_hard_base.json'));
-const EDGES = JSON.parse(fs.readFileSync('data/edges_fullres.json')); // 786 muestras/borde (1 px), de tools/edges_fullres.py
-const NS = 786, FILL = {};
-const edgeArr = (t, k) => { const key = t + '/' + k; if (FILL[key]) return FILL[key]; const a = new Array(NS).fill(4); for (const [ty, st, en] of EDGES[t][k]) for (let i = st; i < en; i++) a[i] = ty; return FILL[key] = a; };
 const N = Number(process.argv[2] || 30), SEED0 = Number(process.argv[3] || 1);
 const viol = {}; const V = (id, ex) => { const v = viol[id] = viol[id] || { n: 0, ex: String(ex === undefined ? '' : ex).slice(0, 300) }; v.n++; };
 const cov = {}; const C = id => { cov[id] = (cov[id] || 0) + 1; };
 const mkRng = g => { let a = g; return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; };
 const J = x => JSON.stringify(x);
+const OE = JSON.parse(fs.readFileSync('test/oracle_edges.json')); // bordes extraídos por tools/oracle_edges.py (método propio, distinto del motor)
+const NS = 786, FILL = {};
+const edgeArr = (t, k) => { const key = t + '/' + k; return FILL[key] || (FILL[key] = OE[t][k].split('').map(Number)); };
 const COLN = [4, 3, 4, 3, 4]; const cells = [];
 COLN.forEach((n, c) => { for (let r = 0; r < n; r++) cells.push({ id: cells.length, c, y2: 2 * r + (c % 2) }); });
 const at = (c, y2) => { const f = cells.find(x => x.c === c && x.y2 === y2); return f ? f.id : -1; };
