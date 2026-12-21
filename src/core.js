@@ -2,6 +2,7 @@
 const D = require('./defs');
 const C = require('./city');
 const TILES = require('../data/tiles.json');
+const EDGES_FULL = require('../data/edges_fullres.json'); // bordes de las losetas a resolución completa (tools/edges_fullres.py)
 
 const FERRY = [135, 139, 142];
 const HELIPAD = [131, 141, 143, 145, 147];
@@ -98,5 +99,5 @@ function activeIds(S) { return S.order.filter(i => !S.players[i].escaped && !S.p
 function contactCount(P) { return P.contacts.filter(c => c && c.t === 'contact').length; }
 function hasCuffedSlot(P, i) { return i >= 5 - P.cuffs; }
 
-module.exports = { D, C, TILES, FERRY, HELIPAD, START, STACKS, rnd, ri, shuffle, clone, log, rebuildGraph, G, nodeId, nodeOf, cellOfKey, locDesc, findLoc,
+module.exports = { D, C, TILES, EDGES_FULL, FERRY, HELIPAD, START, STACKS, rnd, ri, shuffle, clone, log, rebuildGraph, G, nodeId, nodeOf, cellOfKey, locDesc, findLoc,
   bagDraw, dedupOfficers, officersAt, track, gainNoto, loseNoto, income, cost, P_, humans, activeIds, contactCount, hasCuffedSlot };

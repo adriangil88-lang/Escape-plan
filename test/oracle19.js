@@ -23,6 +23,7 @@ const hexDist = (a, b) => { const A = cells[a], B = cells[b]; const dx = Math.ab
 // ---------- 2) Ninguna pareja de Ubicaciones de una misma loseta se toca (distancia entre formas > suma de radios mayores) ----------
 for (const t in SHAPES) { const L = SHAPES[t].locations; const ext = s => s[0] === 'c' ? s[3] : Math.hypot(s[3], s[4]) / 2; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i].shape, b = L[j].shape; if (Math.hypot(a[1] - b[1], a[2] - b[2]) <= (a[0] === 'c' ? a[3] : Math.min(a[3], a[4]) / 2) + (b[0] === 'c' ? b[3] : Math.min(b[3], b[4]) / 2)) V('DATOS: dos Ubicaciones de una loseta no se tocan (no hay enlace Ubicación↔Ubicación dentro de la loseta)', t); } C('formas-gap'); }
 for (const t in TILES) { const ks = TILES[t].locs.map(l => l.kind); if (new Set(ks).size !== ks.length) V('DATOS: tipos de Ubicación únicos por loseta', t); }
+const FULLE = JSON.parse(fs.readFileSync('data/edges_fullres.json')); const _fa = {}; const fullArr = (tile, k) => { const key = tile + '/' + k; if (_fa[key]) return _fa[key]; const a = new Array(786).fill(4); for (const [ty, st, en] of FULLE[tile][k]) for (let i = st; i < en; i++) a[i] = ty; return (_fa[key] = a); };
 // ---------- 3) Grafo propio ----------
 function ownGraph(S) {
   const nodes = [], idx = {}; const placed = Object.keys(S.city).filter(c => S.city[c]).map(Number);
@@ -35,7 +36,9 @@ function ownGraph(S) {
     for (let k = 0; k < 6; k++) { const d = nbr(c, k); if (d < 0 || !S.city[d] || d < c) continue; const q = S.city[d], u = TILES[q.tile];
       // el borde colocado k muestra el borde original (k − giro); en el vecino, el borde opuesto (k+3). Dos lados enfrentados se recorren en sentido contrario.
       const ea = t.edges[((k - p.rot) % 6 + 6) % 6], eb = u.edges[(((k + 3) - q.rot) % 6 + 6) % 6];
-      for (let s = 0; s < ea.length; s++) put(sampleNode(c, t, ea[s]), sampleNode(d, u, eb[eb.length - 1 - s])); } }
+      // contacto real entre tipos de terreno (bordes a resolución completa, ≥ 60 px continuos de cada pareja de tipos); las muestras de Lugares se enlazan siempre
+      const fx = fullArr(p.tile, ((k - p.rot) % 6 + 6) % 6), fy = fullArr(q.tile, (((k + 3) - q.rot) % 6 + 6) % 6), cnt = {}; for (let i = 12; i < 774; i++) { const a = fx[i], b = fy[785 - i]; if (a === 4 || b === 4) continue; cnt[a * 4 + b] = (cnt[a * 4 + b] || 0) + 1; }
+      for (let s = 0; s < ea.length; s++) { const sa = ea[s], sb = eb[eb.length - 1 - s]; if (!sa[1] && !sb[1] && (cnt[t.regions[sa[0]] * 4 + u.regions[sb[0]]] || 0) < 60) continue; put(sampleNode(c, t, sa), sampleNode(d, u, sb)); } } }
   const adj = nodes.map(() => []); const cost = (a, b) => nodes[a].kind === 'land' && nodes[b].kind === 'land' ? (nodes[a].ty === nodes[b].ty ? 0 : 1) : 1;
   for (const [a, b] of E2.values()) { adj[a].push({ to: b, w: cost(a, b) }); adj[b].push({ to: a, w: cost(a, b) }); }
   // masas de agua con Ferry: componentes de regiones de agua conectadas entre sí

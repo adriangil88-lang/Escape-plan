@@ -3,11 +3,13 @@
 //  on another tile. Note: Land and/or Locations touching in a corner are not considered connected.» «A Location is any space on a City tile which is not a Land type» (los Lugares no cuentan como terreno).
 // Tipos de terreno: 1 Industrial (negro), 2 Comercial (gris), 3 Residencial (verde), 4 Agua (azul). Se empieza por el jugador inicial y cada jugador coloca 1 loseta del mostrador (4 en total); con <4 jugadores se repite;
 // en 5 jugadores el último en el orden de turno no coloca. Tras colocar las 4: se gira la loseta superior de cada pila y se roban 2 policías por loseta nueva visible (los policías de la loseta se mueven con ella).
-// Fuente independiente de los bordes: tile_analysis.json (segmentación de las imágenes del mod, 120 muestras por borde), no data/tiles.json. Geometría hexagonal propia (5 columnas de 4,3,4,3,4 celdas).
+// Bordes a resolución completa (786 px por borde, data/edges_fullres.json de tools/edges_fullres.py, desde las imágenes del mod). Hueco medido sobre TODOS los pares de bordes: desajustes de frontera ≤ 35 px, contactos reales ≥ 95 px → conectado = ≥ 60 px continuos del mismo tipo (sin esquinas ni Lugares). Geometría hexagonal propia (5 columnas de 4,3,4,3,4 celdas).
 // El reglamento no prevé que no exista colocación legal: el motor relaja condiciones SOLO en ese caso (documentado); aquí se comprueba que sólo se relaja si de verdad no hay ninguna colocación legal.
 const E = require('../src/engine'); const AI = require('../src/ai'); const K = require('../src/core'); const PH = require('../src/phases'); const fs = require('fs');
 const W = JSON.parse(fs.readFileSync('data/w_hard_base.json'));
-const SHAPES = JSON.parse(fs.readFileSync('tile_analysis.json'));
+const EDGES = JSON.parse(fs.readFileSync('data/edges_fullres.json')); // 786 muestras/borde (1 px), de tools/edges_fullres.py
+const NS = 786, FILL = {};
+const edgeArr = (t, k) => { const key = t + '/' + k; if (FILL[key]) return FILL[key]; const a = new Array(NS).fill(4); for (const [ty, st, en] of EDGES[t][k]) for (let i = st; i < en; i++) a[i] = ty; return FILL[key] = a; };
 const N = Number(process.argv[2] || 30), SEED0 = Number(process.argv[3] || 1);
 const viol = {}; const V = (id, ex) => { const v = viol[id] = viol[id] || { n: 0, ex: String(ex === undefined ? '' : ex).slice(0, 300) }; v.n++; };
 const cov = {}; const C = id => { cov[id] = (cov[id] || 0) + 1; };
@@ -18,17 +20,12 @@ COLN.forEach((n, c) => { for (let r = 0; r < n; r++) cells.push({ id: cells.leng
 const at = (c, y2) => { const f = cells.find(x => x.c === c && x.y2 === y2); return f ? f.id : -1; };
 const nbr = (cell, k) => { const { c, y2 } = cells[cell]; const d = [[0, -2], [1, -1], [1, 1], [0, 2], [-1, 1], [-1, -1]][k]; return at(c + d[0], y2 + d[1]); };
 const origEdge = (k, rot) => (k - rot + 6) % 6;           // al girar la loseta 'rot' pasos horarios, el lado k del tablero es el lado (k-rot) de la imagen
-const regType = (tile, id) => SHAPES[tile].regions.find(r => r.id === id).type;
-const STRONG = 8; // racha ≥ 8 muestras (≈7 % del borde): contacto claro; racha 0: sin contacto; 1-7: frontera ambigua en la segmentación (no se juzga)
-const MINRUN = 3; // un tramo de contacto real abarca varias muestras seguidas; 1-2 muestras aisladas son ruido de segmentación en la frontera de una región
-const EDGE_SAMPLES = 120, CORNER = 6;                     // se ignoran las muestras pegadas a las esquinas: tocar sólo en una esquina no es conectar
-// ¿al menos un tipo de terreno de la loseta nueva conecta con el mismo terreno de una loseta vecina?
-function landOk(city, cell, tile, rot) { return true; }
-function maxRun(city, cell, tile, rot) { let best = 0; for (let k = 0; k < 6; k++) { const nb = nbr(cell, k); if (nb < 0 || !city[nb]) continue; const q = city[nb]; const ea = SHAPES[tile].edges[origEdge(k, rot)], eb = SHAPES[q.tile].edges[origEdge((k + 3) % 6, q.rot)]; let run = 0; for (let s = CORNER; s < EDGE_SAMPLES - CORNER; s++) { const sa = ea[s], sb = eb[EDGE_SAMPLES - 1 - s]; if (sa[1] == null && sb[1] == null && regType(tile, sa[0]) === regType(q.tile, sb[0])) { run++; best = Math.max(best, run); } else run = 0; } } return best; }
+const CORNER = 12, CONNECT = 60; // esquinas ignoradas (tocar en una esquina no conecta); contacto real ≥ 60 px (el histograma de todos los pares de bordes tiene un hueco entre 35 px —desajuste de frontera— y 95 px)
+function maxRun(city, cell, tile, rot) { let best = 0; for (let k = 0; k < 6; k++) { const nb = nbr(cell, k); if (nb < 0 || !city[nb]) continue; const q = city[nb]; const ea = edgeArr(tile, origEdge(k, rot)), eb = edgeArr(q.tile, origEdge((k + 3) % 6, q.rot)); let run = 0; for (let i = CORNER; i < NS - CORNER; i++) { const x = ea[i], y = eb[NS - 1 - i]; if (x !== 4 && x === y) { run++; best = Math.max(best, run); } else run = 0; } } return best; }
 const DISP = {};
 const adjN = (city, cell) => [0, 1, 2, 3, 4, 5].filter(k => { const n = nbr(cell, k); return n >= 0 && city[n]; }).length;
 // 'yes' | 'no' | 'edge' (ambigua)
-const verdict = (city, cell, tile, rot) => { if (city[cell] || adjN(city, cell) < 2) return 'no'; const r = maxRun(city, cell, tile, rot); return r >= STRONG ? 'yes' : r === 0 ? 'no' : 'edge'; };
+const verdict = (city, cell, tile, rot) => { if (city[cell] || adjN(city, cell) < 2) return 'no'; const r = maxRun(city, cell, tile, rot); return r >= CONNECT ? 'yes' : 'no'; };
 // ---------- DEC.place_tile: el conjunto de opciones debe ser EXACTAMENTE el de las colocaciones legales ----------
 const _po = E.DEC.place_tile.options; let sinLegal = 0;
 E.DEC.place_tile.options = function (S, p) {
@@ -38,7 +35,7 @@ E.DEC.place_tile.options = function (S, p) {
   if (!yes.length && !edge.length) { C('colocar-sin-legal'); sinLegal++; if (!got.length) V('COLOCAR: el jugador debe poder colocar siempre (relajación si no hay legal)', ''); return got; }
   const se = new Set(yes), sedge = new Set(edge); const miss = yes.filter(x => !sg.has(x)); const extra = g.filter(x => !se.has(x) && !sedge.has(x));
   C('colocar-frontera-' + (edge.length ? 'con' : 'sin')); if (edge.length) { for (const x of edge) { DISP[sg.has(x) ? 'frontera-ofrecida' : 'frontera-no-ofrecida'] = (DISP[sg.has(x) ? 'frontera-ofrecida' : 'frontera-no-ofrecida'] || 0) + 1; } }
-  if (miss.length) V('COLOCAR: falta una colocación claramente legal (adyacente a ≥2 losetas y terreno conectado ≥ 8 muestras)', `${miss.length} p.ej. ${miss.slice(0, 3)} de ${yes.length}`);
+  if (miss.length) V('COLOCAR: falta una colocación claramente legal (adyacente a ≥2 losetas y terreno conectado ≥ 60 px continuos)', `${miss.length} p.ej. ${miss.slice(0, 3)} de ${yes.length}`);
   if (extra.length) V('COLOCAR: se ofrece una colocación claramente ilegal (sin terreno conectado o con <2 vecinas)', `${extra.length} p.ej. ${extra.slice(0, 3)} de ${g.length}`);
   if (!miss.length && !extra.length) C('colocar-conjunto-coherente'); if (new Set(g).size !== g.length) V('COLOCAR: opciones duplicadas', ''); return got;
 };

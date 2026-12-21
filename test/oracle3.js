@@ -70,12 +70,13 @@ function checkPolice(S) {
   for (const c in S.officers) { const l = S.officers[c]; if (String(c) === String(hc) && l.length) V('POLICÍAS: nunca en la tile del Hospital', c + ':' + l); if (new Set(l).size !== l.length) V('POLICÍAS: 2 del mismo tipo en una tile', c); }
 }
 // ---- Fase Ciudad: colocación legal ----
-const TL = K.TILES;
+const TL = K.TILES; const FULL = JSON.parse(require('fs').readFileSync('data/edges_fullres.json'));
 function matches(S, cell, tile, rot) { // reimplementado: algún Land del borde coincide con el mismo tipo de una tile vecina
   const nb = CELLS[cell].nb; let adj = 0, ok = false;
   for (let k = 0; k < 6; k++) { const n = nb[k]; if (n < 0 || !S.city[n]) continue; adj++;
-    const q = S.city[n]; const ea = TL[tile].edges[(k - rot + 6) % 6], eb = TL[q.tile].edges[(((k + 3) % 6) - q.rot + 6) % 6];
-    for (let i = 0; i < ea.length; i++) { const x = ea[i], y = eb[ea.length - 1 - i]; if (x[1] != null || y[1] != null) continue; if (TL[tile].regions[x[0]] === TL[q.tile].regions[y[0]]) ok = true; } }
+    const q = S.city[n]; const fa = FULL[tile][(k - rot + 6) % 6], fb = FULL[q.tile][(((k + 3) % 6) - q.rot + 6) % 6]; // bordes a resolución completa (786 px); contacto continuo ≥ 60 px (ver oracle24)
+    const arr = r => { const a = new Array(786).fill(4); for (const [ty, st, en] of r) for (let i = st; i < en; i++) a[i] = ty; return a; };
+    const x = arr(fa), y = arr(fb); let run = 0; for (let i = 12; i < 774; i++) { if (x[i] !== 4 && x[i] === y[785 - i]) { if (++run >= 60) ok = true; } else run = 0; } }
   return { adj, ok };
 }
 

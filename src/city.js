@@ -37,6 +37,15 @@ const LAND = { INDUSTRIAL: 0, COMMERCIAL: 1, RESIDENTIAL: 2, WATER: 3 };
  * edges de data/tiles.json guardan [region, kindStringOrNull]. Con la rotación `rot` (pasos de 60° en sentido horario)
  * el borde colocado k corresponde al borde original (k - rot + 6) % 6.
  */
+// Contacto real entre dos bordes (pág. 7: tocarse en una esquina no es conectar): nº de píxeles (de 786) en que el tramo de terreno de tipo ta de un borde está frente al de tipo tb del otro,
+// con 12 px de esquina ignorados; los desajustes de frontera dan ≤ 35 px y los contactos reales ≥ 95 px, así que bajo 60 px se considera que no hay contacto.
+const EF = require('../data/edges_fullres.json'); const _ef = {}, _contact = {};
+function edgeTypes(t, k) { const key = t + '/' + k; if (_ef[key]) return _ef[key]; const a = new Array(786).fill(4); for (const [ty, st, en] of EF[t][k]) for (let i = st; i < en; i++) a[i] = ty; return (_ef[key] = a); }
+function seamContact(ta, ea, tb, eb, typeA, typeB) {
+  const key = ta + '/' + ea + '|' + tb + '/' + eb; let m = _contact[key];
+  if (!m) { m = _contact[key] = {}; const x = edgeTypes(ta, ea), y = edgeTypes(tb, eb); for (let i = 12; i < 774; i++) { const p = x[i], q = y[785 - i]; if (p === 4 || q === 4) continue; m[p * 4 + q] = (m[p * 4 + q] || 0) + 1; } }
+  return m[typeA * 4 + typeB] || 0;
+}
 function origEdge(k, rot) { return (k - rot + 6) % 6; }
 
 /** Construye el grafo de movimiento a partir de las losetas colocadas.
@@ -78,6 +87,7 @@ function buildGraph(placed, tilesData, ferryTiles) {
         const B = sb[1] !== null && sb[1] !== undefined ? locNodeOnEdge(index, nbCell, u, sb) : index[`${nbCell}:r${sb[0]}`];
         if (A === undefined || B === undefined) continue;
         const na = nodes[A], nb = nodes[B];
+        if (na.kind !== 'loc' && nb.kind !== 'loc' && seamContact(p.tile, origEdge(k, p.rot), q.tile, origEdge((k + 3) % 6, q.rot), t.regions[sa[0]], u.regions[sb[0]]) < 60) continue; // contacto de frontera/esquina: no es una conexión
         link(A, B, na.kind === 'loc' && nb.kind === 'loc' ? 'll' : (na.kind === 'loc' || nb.kind === 'loc') ? 'lr' : 'rr');
       }
     }

@@ -103,19 +103,19 @@ STEP.city = {
 };
 STEP.placeTile = { run(S, a) { S.pending = { kind: 'place_tile', player: a.pid }; } };
 
+// Pág. 7: al colocar una loseta, al menos un tipo de terreno debe conectar con el MISMO tipo de otra loseta. «Land and/or Locations touching in a corner are not considered connected»
+// y un Lugar no es terreno. Bordes a resolución completa (786 px): tramos de tipo 0-3 (4 = Lugar/otro). Se ignoran 12 px en cada esquina y se exige un contacto continuo de ≥ 60 px:
+// los desajustes de frontera entre losetas vecinas son de ≤ 35 px y los contactos reales de ≥ 95 px (hueco medido sobre todos los pares de bordes).
+const EDGE_N = 786, EDGE_CORNER = 12, EDGE_CONNECT = 60, _edgeCache = {};
+function edgeArr(tile, k) { const key = tile + '/' + k; if (_edgeCache[key]) return _edgeCache[key]; const a = new Array(EDGE_N).fill(4); for (const [ty, st, en] of K.EDGES_FULL[tile][k]) for (let i = st; i < en; i++) a[i] = ty; return (_edgeCache[key] = a); }
 function landMatch(S, cell, tile, rot) {
-  const c = C.CELLS[cell], t = TILES[tile];
+  const c = C.CELLS[cell];
   for (let k = 0; k < 6; k++) {
     const nb = c.nb[k]; if (nb < 0 || !S.city[nb]) continue;
-    const q = S.city[nb], u = TILES[q.tile];
-    const ea = t.edges[C.origEdge(k, rot)], eb = u.edges[C.origEdge((k + 3) % 6, q.rot)];
-    const N = ea.length;
-    for (let s = 0; s < N; s++) {
-      const sa = ea[s], sb = eb[N - 1 - s];
-      // Reglamento (pág. 8): «A Location is any space on a City tile which is not a Land type». Un Lugar NO es un tipo de terreno: los tramos de borde ocupados por un Lugar no cuentan para la conexión de terreno.
-      if (sa[1] != null || sb[1] != null) continue;
-      if (t.regions[sa[0]] === u.regions[sb[0]]) return true;
-    }
+    const q = S.city[nb];
+    const ea = edgeArr(String(tile), C.origEdge(k, rot)), eb = edgeArr(String(q.tile), C.origEdge((k + 3) % 6, q.rot));
+    let run = 0;
+    for (let i = EDGE_CORNER; i < EDGE_N - EDGE_CORNER; i++) { const x = ea[i], y = eb[EDGE_N - 1 - i]; if (x !== 4 && x === y) { if (++run >= EDGE_CONNECT) return true; } else run = 0; }
   }
   return false;
 }
