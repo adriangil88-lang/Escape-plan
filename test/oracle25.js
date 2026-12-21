@@ -29,4 +29,23 @@ for (const ta of TILES) for (let ra = 0; ra < 6; ra++) for (let k = 0; k < 6; k+
       const gotSet = new Set(); g.adj.forEach((es, i) => { const A = g.nodes[i]; if (A.kind !== 'land' || String(A.cell) !== String(base)) return; for (const e of es) { const B = g.nodes[e.to]; if (B.kind === 'land' && String(B.cell) === String(nb)) gotSet.add(A.ltype * 4 + B.ltype); } });
       const expSet = new Set(Object.entries(m).filter(([, v]) => v >= 60).map(([x]) => Number(x))); C('grafo-2-losetas');
       if (JSON.stringify([...gotSet].sort()) !== JSON.stringify([...expSet].sort())) V('GRAFO: conexiones entre regiones de losetas vecinas = parejas de terreno con ≥ 60 px de contacto', `${ta}r${ra}~${tb}r${rb} lado ${k}: motor ${[...gotSet]} oráculo ${[...expSet]}`); } } }
+
+// (d) LUGARES: la forma de los Lugares (medida a mano para el motor y para el oráculo) se contrasta con una 3ª medición AUTOMÁTICA
+// (tools/oracle_lugares.py: color + morfología + Hough/Canny sobre las imágenes, test/oracle_lugares.json).
+{ const AU = require('./oracle_lugares.json'), MOT = require('../data/lugares_motor.json'), MAN = require('./oracle_lugares_mano.json'); const GROW = 22, STEP = 6;
+  const inShape = (f, x, y, m) => { if (f[0] === 'c') return (x - f[1]) ** 2 + (y - f[2]) ** 2 <= (f[3] + m) ** 2;
+    if (f[0] === 'r') return Math.abs(x - f[1]) <= f[3] / 2 + m && Math.abs(y - f[2]) <= f[4] / 2 + m;
+    const w = f[3] + 2 * m, h = f[4] + 2 * m, dx = Math.abs(x - f[1]), dy = Math.abs(y - f[2]); return dy <= h / 2 && dx <= w / 2 - (w / 4) * (dy / (h / 2)); };
+  const inPoly = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
+  const inAuto = (t, x, y, m) => AU[t].some(a => a[5] ? (inPoly(a[5], x, y) || (m > 0 && distPoly(a[5], x, y) <= m)) : (x - a[0]) ** 2 + (y - a[1]) ** 2 <= (a[2] / 2 + m) ** 2);
+  const distPoly = (P, x, y) => { let d = 1e9; for (let i = 0; i < P.length; i++) { const A = P[i], B = P[(i + 1) % P.length], vx = B[0] - A[0], vy = B[1] - A[1], L = vx * vx + vy * vy || 1; let u = ((x - A[0]) * vx + (y - A[1]) * vy) / L; u = Math.max(0, Math.min(1, u)); d = Math.min(d, Math.hypot(x - A[0] - u * vx, y - A[1] - u * vy)); } return d; };
+  for (const t of Object.keys(AU)) { C('lugares-loseta');
+    if (AU[t].length !== MOT[t].length || AU[t].length !== MAN[t].length) V('LUGARES: nº de Lugares por loseta (automático = motor = oráculo)', `${t}: auto ${AU[t].length} motor ${MOT[t].length} mano ${MAN[t].length}`);
+    for (const [nombre, T] of [['motor', MOT[t]], ['oráculo', MAN[t]]]) { let nA = 0, fuera = 0, nH = 0, sobra = 0;
+      for (let y = 0; y < 1359; y += STEP) for (let x = 0; x < 1573; x += STEP) {
+        if (inAuto(t, x, y, 0)) { nA++; if (!T.some(f => inShape(f, x, y, GROW))) fuera++; }
+        if (T.some(f => inShape(f, x, y, 0))) { nH++; if (!inAuto(t, x, y, 60)) sobra++; } }
+      C('lugares-pixeles');
+      if (fuera / nA > 0.02) V('LUGARES: arte de Lugar detectado automáticamente que la máscara no cubre (se leería como terreno)', `${t} ${nombre}: ${(100 * fuera / nA).toFixed(1)} % sin cubrir`);
+      if (sobra / nH > 0.12) V('LUGARES: máscara que tapa terreno real (fuera de lo detectado automáticamente)', `${t} ${nombre}: ${(100 * sobra / nH).toFixed(1)} % de la forma`); } } }
 console.log('VIOLACIONES', JSON.stringify(viol, null, 1).replace(/\n\s*/g, ' ')); console.log('COBERTURA', JSON.stringify(cov));

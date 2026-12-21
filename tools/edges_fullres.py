@@ -61,3 +61,6 @@ for t in TILES:
         out[str(t)].append(runs)
 json.dump(out, open('data/edges_fullres.json', 'w'), separators=(',', ':'))
 print('ok', sum(len(r) for v in out.values() for r in v), 'tramos')
+# Exporta las formas de Lugares que usa el motor (para que el oráculo 25 las contraste con la detección automática)
+import json as _j
+_j.dump({str(t):[list(sh) for _,sh in _seg.LOC[t]] for t in _seg.LOC},open('data/lugares_motor.json','w'))
