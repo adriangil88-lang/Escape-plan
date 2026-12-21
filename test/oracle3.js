@@ -70,7 +70,7 @@ function checkPolice(S) {
   for (const c in S.officers) { const l = S.officers[c]; if (String(c) === String(hc) && l.length) V('POLICÍAS: nunca en la tile del Hospital', c + ':' + l); if (new Set(l).size !== l.length) V('POLICÍAS: 2 del mismo tipo en una tile', c); }
 }
 // ---- Fase Ciudad: colocación legal ----
-const TL = K.TILES; const FULL = JSON.parse(require('fs').readFileSync('test/oracle_edges.json'));
+const TL = K.TILES; const FULL = JSON.parse(require('fs').readFileSync('test/oracle_edges_auto.json'));
 function matches(S, cell, tile, rot) { // reimplementado: algún Land del borde coincide con el mismo tipo de una tile vecina
   const nb = CELLS[cell].nb; let adj = 0, ok = false;
   for (let k = 0; k < 6; k++) { const n = nb[k]; if (n < 0 || !S.city[n]) continue; adj++;

@@ -148,8 +148,11 @@ function canEndAt(S, P, key) {
 function distToEnd(S, P) {
   const g = K.G(S); const T = S.turn; const n = g.nodes.length;
   const dist = new Array(n).fill(Infinity); const q = [];
-  const blocked = new Set(T.path.concat([T.start]));
-  for (const m of g.nodes) if (m.kind === 'loc' && !blocked.has(m.key) && canEndAt(S, P, m.key)) { dist[m.id] = 0; q.push(m.id); }
+  // Los nodos ya recorridos no se repiten (no aportan nada), SALVO las estaciones de Metro: entrar de nuevo en un Metro permite volver a saltar (p. 11) y, si se empezó el turno en uno,
+  // ir a otro Metro y volver al de salida es legal (sólo está prohibido TERMINAR el movimiento en la Ubicación de salida).
+  const isSub = (key) => { const m = g.nodes[K.nodeId(S, key)]; return m && m.kind === 'loc' && m.name === 'subway'; };
+  const blocked = new Set(T.path.concat([T.start]).filter(k => !isSub(k)));
+  for (const m of g.nodes) if (m.kind === 'loc' && !blocked.has(m.key) && m.key !== T.start && canEndAt(S, P, m.key)) { dist[m.id] = 0; q.push(m.id); }
   // Bellman-Ford sencillo (grafo pequeño, costes 0/1)
   const subs = g.nodes.filter(m => m.kind === 'loc' && m.name === 'subway').map(m => m.id);
   const heli = g.nodes.filter(m => m.kind === 'loc' && m.name === 'heliport').map(m => m.id);
@@ -185,7 +188,7 @@ function travelOptions(S, P) {
     for (const e of g.adj[here]) {
       if (e.cost > T.mp) continue;
       const m = g.nodes[e.to];
-      if (T.path.includes(m.key) || m.key === T.start) continue; // nunca tiene sentido volver a un nodo ya recorrido este turno
+      if ((T.path.includes(m.key) || m.key === T.start) && !(m.kind === 'loc' && m.name === 'subway')) continue; // volver a un nodo ya recorrido no aporta nada, salvo entrar de nuevo en un Metro
       if (m.kind === 'land' && m.ltype === C.LAND.WATER) {
         const body = g.body[m.id];
         if (!g.ferryBodies.has(body) && !(T.jetski && (T.jetskiBody == null || T.jetskiBody === body)) && !require('./powers').mab(P, 'R2', 1)) continue;

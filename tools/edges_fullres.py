@@ -1,6 +1,7 @@
 # Bordes de las losetas a resolución completa (786 muestras por borde, 1 por píxel) a partir de las imágenes del mod (tiles/tNNN.png).
 # Tipo por colores: 0 industrial (negro), 1 comercial (gris/beige), 2 residencial (verde), 3 agua (azul), 4 otro (Lugar, línea, ruido).
 # Salida: data/edges_fullres.json = {tile: [6 bordes: [[tipo, ini, fin], ...]]}; huecos de <40 px (marcas de borde, líneas) entre tramos del mismo tipo se rellenan.
+import json
 import cv2, numpy as np, json, math
 W, H = 1573, 1359
 TILES = [131,133,135,136,137,138,139,141,142,143,145,146,147,149]
@@ -16,19 +17,15 @@ def classify(im):
     return lab
 import importlib.util
 _spec = importlib.util.spec_from_file_location('seg', 'tools/seg.py'); _seg = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_seg)
-GROW = 22  # px: el arte de un Lugar (papel rasgado de la Banda, notas de Salida, hexágonos) sobresale de su forma medida
+GROW = 6   # px: antialias/sombra alrededor de la forma exacta de cada Lugar
+_FORMA = json.load(open('data/lugares_forma.json'))   # forma de los Lugares detectada automáticamente desde las imágenes (tools/oracle_lugares.py -> tools/lugares_a_motor.py)
 def loc_mask(t):
-    # máscara a resolución completa de los Lugares de la loseta t (forma medida + GROW px)
+    # máscara a resolución completa de los Lugares de la loseta t (forma exacta + GROW px)
     m = np.zeros((H, W), np.uint8)
-    for kind, sh in _seg.LOC[t]:
-        if sh[0] == 'c': cv2.circle(m, (sh[1], sh[2]), sh[3]+GROW, 1, -1)
-        elif sh[0] == 'r':
-            cx, cy, ww, hh = sh[1:]; cv2.rectangle(m, (int(cx-ww/2-GROW), int(cy-hh/2-GROW)), (int(cx+ww/2+GROW), int(cy+hh/2+GROW)), 1, -1)
-        else:
-            cx, cy, ww, hh = sh[1:]; ww += 2*GROW; hh += 2*GROW
-            pts = np.array([[cx-ww/2,cy],[cx-ww/4,cy-hh/2],[cx+ww/4,cy-hh/2],[cx+ww/2,cy],[cx+ww/4,cy+hh/2],[cx-ww/4,cy+hh/2]])
-            cv2.fillPoly(m, [pts.astype(np.int32)], 1)
-    return m.astype(bool)
+    for f in _FORMA[str(t)]:
+        if f[0] == 'c': cv2.circle(m, (f[1], f[2]), f[3], 1, -1)
+        else: cv2.fillPoly(m, [np.array(f[1], np.int32)], 1)
+    return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*GROW+1, 2*GROW+1))).astype(bool)
 def fill(seq, maxgap=40):
     n = len(seq); i = 0
     while i < n:
@@ -61,6 +58,3 @@ for t in TILES:
         out[str(t)].append(runs)
 json.dump(out, open('data/edges_fullres.json', 'w'), separators=(',', ':'))
 print('ok', sum(len(r) for v in out.values() for r in v), 'tramos')
-# Exporta las formas de Lugares que usa el motor (para que el oráculo 25 las contraste con la detección automática)
-import json as _j
-_j.dump({str(t):[list(sh) for _,sh in _seg.LOC[t]] for t in _seg.LOC},open('data/lugares_motor.json','w'))

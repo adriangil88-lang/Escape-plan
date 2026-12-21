@@ -12,7 +12,7 @@ const viol = {}; const V = (id, ex) => { const v = viol[id] = viol[id] || { n: 0
 const cov = {}; const C = id => { cov[id] = (cov[id] || 0) + 1; };
 const mkRng = g => { let a = g; return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; };
 const J = x => JSON.stringify(x);
-const OE = JSON.parse(fs.readFileSync('test/oracle_edges.json')); // bordes extraídos por tools/oracle_edges.py (método propio, distinto del motor)
+const OE = JSON.parse(fs.readFileSync('test/oracle_edges_auto.json')); // bordes extraídos por tools/oracle_edges.py (método propio, distinto del motor)
 const NS = 786, FILL = {};
 const edgeArr = (t, k) => { const key = t + '/' + k; return FILL[key] || (FILL[key] = OE[t][k].split('').map(Number)); };
 const COLN = [4, 3, 4, 3, 4]; const cells = [];

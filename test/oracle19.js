@@ -9,7 +9,7 @@ const E = require('../src/engine'); const AI = require('../src/ai'); const K = r
 const W = JSON.parse(fs.readFileSync('data/w_hard_base.json'));
 const TILES = JSON.parse(fs.readFileSync('data/tiles.json')); const SHAPES = JSON.parse(fs.readFileSync('tile_analysis.json'));
 const N = Number(process.argv[2] || 20), SEED0 = Number(process.argv[3] || 1);
-const viol = {}; const V = (id, ex) => { const v = viol[id] = viol[id] || { n: 0, ex: String(ex === undefined ? '' : ex).slice(0, 300) }; v.n++; };
+const viol = {}; const V = (id, ex) => { const v = viol[id] = viol[id] || { n: 0, ex: String(ex === undefined ? '' : ex).slice(0, 2000) }; v.n++; };
 const cov = {}; const C = id => { cov[id] = (cov[id] || 0) + 1; };
 const mkRng = g => { let a = g; return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; };
 const FERRY_TILES = [135, 139, 142]; // losetas con icono de Ferry en el agua (verificado contra las imágenes en la auditoría nº3)
@@ -23,7 +23,7 @@ const hexDist = (a, b) => { const A = cells[a], B = cells[b]; const dx = Math.ab
 // ---------- 2) Ninguna pareja de Ubicaciones de una misma loseta se toca (distancia entre formas > suma de radios mayores) ----------
 for (const t in SHAPES) { const L = SHAPES[t].locations; const ext = s => s[0] === 'c' ? s[3] : Math.hypot(s[3], s[4]) / 2; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i].shape, b = L[j].shape; if (Math.hypot(a[1] - b[1], a[2] - b[2]) <= (a[0] === 'c' ? a[3] : Math.min(a[3], a[4]) / 2) + (b[0] === 'c' ? b[3] : Math.min(b[3], b[4]) / 2)) V('DATOS: dos Ubicaciones de una loseta no se tocan (no hay enlace Ubicación↔Ubicación dentro de la loseta)', t); } C('formas-gap'); }
 for (const t in TILES) { const ks = TILES[t].locs.map(l => l.kind); if (new Set(ks).size !== ks.length) V('DATOS: tipos de Ubicación únicos por loseta', t); }
-const FULLE = JSON.parse(fs.readFileSync('test/oracle_edges.json')); const _fa = {}; const fullArr = (tile, k) => { const key = tile + '/' + k; if (_fa[key]) return _fa[key]; return (_fa[key] = FULLE[tile][k].split('').map(Number)); };
+const FULLE = JSON.parse(fs.readFileSync('test/oracle_edges_auto.json')); const _fa = {}; const fullArr = (tile, k) => { const key = tile + '/' + k; if (_fa[key]) return _fa[key]; return (_fa[key] = FULLE[tile][k].split('').map(Number)); };
 // ---------- 3) Grafo propio ----------
 function ownGraph(S) {
   const nodes = [], idx = {}; const placed = Object.keys(S.city).filter(c => S.city[c]).map(Number);
@@ -87,7 +87,7 @@ E.STEP.travel.run = function (S, a) { _tp.call(this, S, a);
   const mine = ownEnds(S, P); if (!mine) return; const eng = engineEnds(S); C('viajes'); C('nodos-explorados:' + (eng.n > 200 ? '>200' : '<=200'));
   const aa = [...mine.ends].sort(), b = [...eng.ends].sort();
   const onlyMine = aa.filter(x => !eng.ends.has(x)), onlyEng = b.filter(x => !mine.ends.has(x));
-  if (onlyMine.length) V('VIAJE: Ubicación alcanzable según el reglamento que el motor no ofrece', `${onlyMine} (gas ${P.gas}, inicio ${T.start})`);
+  if (onlyMine.length) V('VIAJE: Ubicación alcanzable según el reglamento que el motor no ofrece', `${onlyMine} (gas ${P.gas}, inicio ${T.start}) motor [${b}] oráculo [${aa}] ciudad ${JSON.stringify(S.city)}`);
   if (onlyEng.length) V('VIAJE: el motor ofrece terminar en una Ubicación inalcanzable/ilegal', `${onlyEng} (gas ${P.gas}, inicio ${T.start}) vía ${onlyEng.map(x => eng.how[x]).join(' ## ')}`);
   if (!mine.ends.size) C('sin-finales'); else C("finales-total:" + Math.min(9, mine.ends.size)); };
 // ---------- partidas ----------
