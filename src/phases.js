@@ -312,4 +312,4 @@ STEP.endOfDay = {
 };
 
 E.requestUnlockRef = requestUnlock;
-module.exports = { requestUnlock, placements, policeMoveOptions, landMatch };
+module.exports = { requestUnlock, placements, policeMoveOptions, landMatch, moverFor };
