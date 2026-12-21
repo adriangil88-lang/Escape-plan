@@ -61,3 +61,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [auditoria 8 / oracle26] Contrato motor-interfaz: etiquetas, titulos y nombres de todas las decisiones; corregidas decenas de opciones sin texto/indistinguibles en ui/src/main.js. 5/5 mutaciones.
 
 Auditoría nº9 (21-12-2026): ejemplos resueltos del reglamento como pruebas (oracle27, 67 comprobaciones, 9/9 mutaciones). Batería semilla 241001: 26/26 oráculos sin violaciones + rules_unit 24/24 + desempates 5/5 + oracle27 67/67. Sin fallos reales del motor en esta pasada.
+
+Auditoría nº10 (21-12-2026): oracle28, cartas y fichas contra imágenes de las cartas y págs. 19/23/24; 17/17 mutaciones; batería semilla 251001: 27/27 oráculos limpios + rules_unit 24/24 + desempates 5/5 + oracle27 67/67. Sin fallos del motor. Una discrepancia texto/icono pendiente del usuario (PM del helipuerto de Banda).
