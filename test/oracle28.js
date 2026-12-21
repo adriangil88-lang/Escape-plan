@@ -27,8 +27,8 @@ const EQUIP = { vest: [2, 'F'], hat: [2, 'C'], helmet: [2, 'S'], gasmask: [3, 'S
   for (let i = 0; i < 6; i++) if (E.assetPrice({}, i) !== 5 - i) V('DATOS: tarifa del espacio de Activos nº' + (i + 1), `${E.assetPrice({}, i)} vs ${5 - i}`);
   if (D.ASSETS.length !== 7) V('DATOS: 7 losetas de Activo'); }
 // ---------- B. efectos ----------
-// INTERPRETACIÓN documentada (RULESAUDIT, 'verificado contra imágenes'): el helipuerto de la habilidad de Banda lleva el icono del Chopper (sin PM); el texto de la pág. 19 dice «spend 1 MP». Se acepta el criterio del motor y se cuenta como cobertura.
-const HELIGANG = 0;
+// Pág. 19 «Use a Gang member»: «spend 1 MP to move to any Location or Land space…» (también la carta Gang y la Motocicleta, que usan esa habilidad): 1 PM.
+const HELIGANG = 1;
 const cells = C.CELLS; const adjc = (a, b) => { const dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y); return (Math.abs(dx - 202) < 6 && Math.abs(dy - 117.5) < 8) || (dx < 6 && Math.abs(dy - 235) < 8); };
 function cdist(S, a, b) { if (a === b) return 0; const seen = { [a]: 0 }; const q = [a]; while (q.length) { const c = q.shift(); for (const d of cells) { if (!S.city[d.id] || seen[d.id] !== undefined || !adjc(cells[c], d)) continue; seen[d.id] = seen[c] + 1; if (d.id === b) return seen[b]; q.push(d.id); } } return 99; }
 const straight2 = (a, b) => { const A = cells[a], B = cells[b]; const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2; return cells.some(m => Math.abs(m.x - mx) < 8 && Math.abs(m.y - my) < 8 && adjc(m, A) && adjc(m, B)); };
