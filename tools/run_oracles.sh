@@ -5,6 +5,7 @@ node test/rules_unit.js | tail -1
 node test/oracle_tie.js | tail -1
 echo "== oracle27 (ejemplos resueltos del reglamento)"; node test/oracle27.js | tail -3
 echo "== oracle29 (Upgrade Pack oficial)"; node test/oracle29.js | tail -3
+echo "== render del mod (162 archivos)"; [ -f ui/dist/index.html ] && python3 tools/render_audit.py ui/dist/index.html | tail -1
 node test/oracle_data.js | tail -1
 for o in audit oracle2 oracle3 oracle4 oracle5 oracle6 oracle7 oracle8 oracle9 oracle10 oracle11 oracle12 oracle13 oracle14 oracle15 oracle16 oracle17 oracle18 oracle19 oracle20 oracle21 oracle22 oracle23 oracle24 oracle25 oracle26 oracle28; do echo "== $o"; node test/$o.js ${1:-100} ${2:-1} 2>&1 | sed -n '/VIOLACIONES/,/COBERTURA/p' | grep -v COBERTURA | head -20; done
 echo "== oracle6 (misiones/habilidades pre-reveladas)"; PREREVEAL=1 node test/oracle6.js ${1:-100} ${2:-1} 2>&1 | sed -n "/VIOLACIONES/,/COBERTURA/p" | grep -v COBERTURA | head -20

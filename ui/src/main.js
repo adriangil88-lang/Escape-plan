@@ -13,6 +13,7 @@ const R = 1.35, HH = Math.sqrt(3) * R, IW = 1573, IH = 1359;
 const PWR = require('../../src/powers');
 import { openPdfViewer } from './pdfview.js';
 import * as X from './extras.js';
+import * as MOD from './mod.js';
 const A = X.A;
 const ES = { extra:'Robar extra', lose:'Perder 1 de notoriedad', gain:'Ganar 1 de notoriedad y recibir una Herida', none:'No perder notoriedad y recibir una Herida', refresh:'Refrescar Fixer', mabcontact:'Tomar un Contacto (misión)', scar:'Scar: pagar $2k y descartar bidón para evitar un policía', mab3:'Evitar un policía (misión)', shield:'Evitar un policía (activo con escudo)', mab2heli:'Helipuerto como helicóptero (misión)', rest:'Descansar (recuperar cartas usadas)', move:'Moverse', pass:'Pasar', exec:'Acción ejecutiva', ok:'OK', yes:'Sí', no:'No', skip:'Saltar', pay:'Pagar', use:'Usar disco extra', done:'Terminar', end:'Terminar movimiento', escape:'¡Escapar!', gas:'Gastar bidón de gasolina', cancel:'Cancelar movimiento', income:'Cobrar' };
 Object.assign(ES, { endTurn:'Terminar el turno', firstaid:'Usar Primeros Auxilios (curar 1 herida)', disc:'Tomar un disco de Acción Extra', unlock:'Desbloquear un Activo (bonificación de grupo)', tile:'Coger Contactos de la pila de la Salida (en vez de ingresos)', income:'Cobrar los ingresos' });
@@ -86,7 +87,7 @@ function syncTokens() {
   for (const P of S.players) { const k = (P.turn && P.pos) || P.pos; if (!k || P.escaped) continue; (at[k] = at[k] || []).push(P); }
   for (const k in at) at[k].forEach((P, i) => {
     const id = 'p' + P.id; keep.add(id);
-    setMesh(id, () => { const t = tok(P.bot ? 0xffd166 : (COLORS[P.color] || 0xffffff), P.bot ? 0.55 : 0.8, 0.13, P.bot ? 'box' : 'cyl'); t.userData.player = P.id; t.add(lblSprite(P.bot ? 'B' : String(P.id + 1), 0.7)); return t; }, locWorld(k).add(offs(i, at[k].length)));
+    setMesh(id, () => { const pw = MOD.pawnMesh(P.bot, COLORS[P.color] || 0xffffff, 0.8); const t = pw || tok(P.bot ? 0xffd166 : (COLORS[P.color] || 0xffffff), P.bot ? 0.55 : 0.8, 0.13, P.bot ? 'box' : 'cyl'); t.userData.player = P.id; t.add(lblSprite(P.bot ? 'B' : String(P.id + 1), 1.05)); return t; }, locWorld(k).add(offs(i, at[k].length)));
   });
   // policías: se empareja cada ficha con su casilla anterior para que deslicen
   const newOff = {};
@@ -101,7 +102,7 @@ function syncTokens() {
   }
   const per = {}; for (const a of assigned) (per[a.o.cell] = per[a.o.cell] || []).push(a);
   for (const c in per) per[c].forEach((a, i) => { keep.add(a.o.id);
-    setMesh(a.o.id, () => { const t = tok(a.t === 'C' ? 0x2c6dff : a.t === 'S' ? 0x1abc9c : 0x8e44ad, 0.4, 0.12); t.add(lblSprite(a.t, 0.55)); return t; }, cellPos(+c).add(new THREE.Vector3((i - per[c].length / 2) * 0.28, 0, -0.85))); });
+    setMesh(a.o.id, () => { const t = MOD.copMesh(a.t, 0.62) || tok(a.t === 'C' ? 0x2c6dff : a.t === 'S' ? 0x1abc9c : 0x8e44ad, 0.4, 0.12); t.add(lblSprite(a.t, 0.8)); return t; }, cellPos(+c).add(new THREE.Vector3((i - per[c].length / 2) * 0.28, 0, -0.85))); });
   for (const id in tokMeshes) if (!keep.has(id)) { tokenGroup.remove(tokMeshes[id]); delete tokMeshes[id]; }
   tokenGroup.visible = !tokensHidden;
 }
@@ -214,9 +215,20 @@ function showLog() { const L = $('#log'); const lines = S.log.slice(-40).map(x =
 function hud() {
   const T = S.turn; let h = `Día ${S.day}/3 · ${S.phase || ''}`;
   $('#hud').textContent = h;
-  const rows = S.players.map(P => `<tr class="${P.id === (S.pending && S.pending.player) ? 'cur' : ''}"><td style="color:#${(COLORS[P.color] || 0xffffff).toString(16).padStart(6, '0')}">●</td><td>${P.name}${P.bot ? ' (bot)' : P.ai ? ' (IA ' + P.ai + ')' : ''}</td><td>$${P.money}k</td><td>N${P.level}</td><td>♥${P.wounds.green}/${P.wounds.red}</td><td>${P.escaped ? 'huido' : P.arrested ? 'detenido' : ''}</td><td>${P.power ? PWR.POWERS[P.power].split(' - ')[0] : ''}${P.mission ? (P.mission.revealed ? ' ✔' + P.mission.card : ' ?') : ''}</td></tr>`).join('');
-  $('#players').innerHTML = '<table>' + rows + '</table>';
+  const rows = S.players.map(P => `<tr class="${P.id === (S.pending && S.pending.player) ? 'cur' : ''}" data-mesa="${P.id}"><td style="color:#${(COLORS[P.color] || 0xffffff).toString(16).padStart(6, '0')}">${MOD.restHtml(P.color, P.restMoon) || '●'}</td><td>${P.name}${P.bot ? ' (bot)' : P.ai ? ' (IA ' + P.ai + ')' : ''}</td><td>$${P.money}k</td><td>N${P.level}</td><td>♥${P.wounds.green}/${P.wounds.red}</td><td>${P.escaped ? 'huido' : P.arrested ? 'detenido' : ''}</td><td>${P.power ? PWR.POWERS[P.power].split(' - ')[0] : ''}${P.mission ? (P.mission.revealed ? ' ✔' + P.mission.card : ' ?') : ''}</td></tr>`).join('');
+  $('#players').innerHTML = '<table>' + rows + '</table>'; document.querySelectorAll('#players tr[data-mesa]').forEach(tr => tr.onclick = () => showMesa(S.players[+tr.dataset.mesa]));
   X.diffFloaters(S); if (lastDay != null && S.day > lastDay) A.sfx('day'); lastDay = S.day;
+}
+function showMesa(P) {
+  const m = MOD.modImg, EQ = { helmet: 44, hat: 46, vest: 47, gasmask: 48 }, KEY = { brown: 58, black: 59, green: 60 };
+  let money = ''; let r = P.money; for (const [v, i] of [[10, 80], [5, 79], [3, 78], [1, 77]]) while (r >= v) { money += m(i, 'height:34px'); r -= v; }
+  const bd = MOD.BOARD[P.color]; const box = $('#insp');
+  box.innerHTML = `<div class="card" style="max-width:min(96vw,640px);max-height:90vh;overflow:auto;text-align:left"><h3>${MOD.restHtml(P.color, false)} ${P.name} · $${P.money}k</h3>${bd ? m(bd, 'width:100%') : ''}
+  <p>Dinero: ${money || '—'}</p><p>Descanso: ${MOD.restHtml(P.color, P.restMoon)} · Botiquín: ${m(P.firstAid ? 138 : 137, 'height:44px')}</p>
+  <p>Equipo: ${(P.items || []).filter(Boolean).map(i => EQ[i.id || i] ? m(EQ[i.id || i], 'height:70px') : '').join('') || '—'}</p>
+  <p>Llaves: ${(P.keys || []).filter(Boolean).map(k => KEY[k.color] ? m(KEY[k.color], 'height:50px') : '').join('') || '—'}</p>
+  <p>Fichas de acción: ${(P.unlocked || []).map(u => '<span>' + u.id + (u.used ? ' (usada)' : '') + '</span>').join(', ') || '—'}</p><button id="mesaX">Cerrar</button></div>`;
+  box.style.display = 'flex'; $('#mesaX').onclick = () => { box.style.display = 'none'; };
 }
 function pickAct(acts) {
   if (acts.length === 1) return doAct(acts[0]);
@@ -393,7 +405,7 @@ function undo() {
 $('#bCfm').onclick = () => { confirmOn = !confirmOn; try { localStorage.setItem('ep_confirm', confirmOn ? '1' : '0'); } catch (e) {} updTb(); };
 $('#bTok').onclick = () => { tokensHidden = !tokensHidden; tokenGroup.visible = !tokensHidden; updTb(); };
 $('#bMenu').onclick = () => { showSaves(); $('#menu').style.display = 'flex'; };
-$('#bUndo').onclick = undo; $('#bRep').onclick = replay; $('#bPdf').onclick = () => openPdfViewer(); $('#bCards').onclick = () => S && showCards();
+$('#bUndo').onclick = undo; $('#bRep').onclick = replay; $('#bPdf').onclick = () => openPdfViewer(); $('#bMod').onclick = () => MOD.openGallery(); $('#bCards').onclick = () => S && showCards();
 $('#spd').onchange = () => { spd = +$('#spd').value; };
 const pols = {};
 function aiFor(P) { const l = P.ai || 'medium'; if (!pols[l]) pols[l] = new AI.Policy(WEIGHTS[l], { tau: TAU[l], rng: Math.random }); return pols[l]; }

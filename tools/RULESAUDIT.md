@@ -188,3 +188,10 @@ Hallazgos que NO son fallos comprobables y quedan para el usuario:
 2. **Motocicleta**: la loseta del mod imprime $1k; el libro (pág. 24) dice «Cost $2k». El motor sigue el LIBRO ($2k).
 3. **Misiones**: el mod («OPTIONAL Mission Cards», sheets/mission.jpg) trae una versión de las 6 cartas con objetivos y habilidades distintos (p. ej. $8k de ingresos, «escape one black cop»); la carta de ejemplo del PDF oficial (K2: $5k, 1 Contacto, evitar SWAT) coincide con el motor y no con el mod. El motor usa la redacción oficial para las 6; solo K2 se puede contrastar con un documento oficial en estos archivos.
 4. Los otros 6 poderes (Mr.V, Vinnie, Claws, Scar, Shadow, Da Silva) no aparecen en el PDF oficial disponible.
+
+## Renderizado de los archivos del mod (21-dic-2026)
+- `tools/mod_manifest.json`: los 162 archivos del mod (154 imágenes + 8 mallas OBJ) con su rol, grupo y texturas asociadas. Se regenera con `python3 tools/make_mod_pack.py` (crea `ui/mod` calidad adecuada y `ui/mod_full` original).
+- La UI (`ui/src/mod.js`) los muestra todos en 🧩 Mod (galería; las mallas se renderizan en 3D con su textura) y usa en la partida: policías C/F/S con la malla del mod y su textura (azul/rojo/negro, según las cartas Sobornar), peones de jugador (malla 153 teñida), Sandra y Costa con sus mallas, marcador sol/luna de descanso por color, tablero de jugador por color con dinero (fichas de $1/3/5/10), botiquín, equipo y llaves (toca la fila del jugador).
+- `tools/render_audit.py` abre la UI en Chrome sin pantalla y exige 162/162 archivos mostrados y 0 errores JS (entra en `run_oracles.sh`).
+- Sin textura en el mod: papelera (malla 143, se muestra gris). Mallas 147/149/151 (FBI, policía, motero) y 139 (bidón) solo se ven en la galería salvo Sandra/Costa.
+- Pendiente real (no es de renderizado): los 3 Fixers del Upgrade Pack no tienen texto en ningún PDF.

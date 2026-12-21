@@ -11,6 +11,11 @@ for f in glob.glob(tex + '/t*.png'):
     tag('tex', os.path.basename(f)[1:-4], 'data:image/png;base64,' + base64.b64encode(open(f, 'rb').read()).decode())
 for f in glob.glob('cards/*.jpg'):
     tag('card', os.path.basename(f)[:-4], 'data:image/jpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode())
+MD = 'mod_full' if tex == 'tex_full' else 'mod'
+for f in sorted(glob.glob(MD + '/*')):
+    b = os.path.basename(f); ext = b.split('.')[-1]
+    mime = {'png': 'image/png', 'jpg': 'image/jpeg'}.get(ext)
+    tag('mod', b.split('.')[0], ('data:%s;base64,' % mime + base64.b64encode(open(f, 'rb').read()).decode()) if mime else open(f).read())
 ORDER = ['reglamento_2022', 'upgrade_pack', 'hojas_ayuda', 'reglamento_mod_EN', 'reglamento_mod_KR', 'kickstarter_KR']
 NM = {'reglamento_2022': 'Reglamento base 2022 (EN)', 'reglamento_mod_EN': 'Reglamento del mod (EN)', 'reglamento_mod_KR': 'Reglamento coreano', 'upgrade_pack': 'Upgrade Pack: poderes y misiones', 'hojas_ayuda': 'Hojas de ayuda y cartas (imágenes)', 'kickstarter_KR': 'Kickstarter (coreano)'}
 for f in sorted(glob.glob('pdf/*.pdf'), key=lambda f: ORDER.index(os.path.basename(f)[:-4])):
@@ -25,7 +30,7 @@ for f in sorted(glob.glob('pdf/*.pdf'), key=lambda f: ORDER.index(os.path.basena
 tag('worker', 'w', open('node_modules/pdfjs-dist/build/pdf.worker.min.mjs').read())
 names = json.load(open('names.json')) if os.path.exists('names.json') else {}
 boot = """function lazyMap(a){var o={};document.querySelectorAll('script[data-'+a+']').forEach(function(e){Object.defineProperty(o,e.getAttribute('data-'+a),{enumerable:true,get:function(){return e.textContent}})});return o}
-window.__TEX__=lazyMap('tex');window.__CARDS__=lazyMap('card');
+window.__TEX__=lazyMap('tex');window.__MOD__=lazyMap('mod');window.__CARDS__=lazyMap('card');
 window.__PDFS__=(function(){var o={};document.querySelectorAll('script[data-pdf]').forEach(function(e){Object.defineProperty(o,e.getAttribute('data-pdf'),{enumerable:true,get:function(){return {name:e.getAttribute('data-name'),url:e.getAttribute('data-url'),get b64(){return e.textContent}}}})});return o})();
 Object.defineProperty(window,'__PDFWORKER__',{get:function(){return document.querySelector('script[data-worker]').textContent}});
 window.NAMES=%s;""" % json.dumps(names)

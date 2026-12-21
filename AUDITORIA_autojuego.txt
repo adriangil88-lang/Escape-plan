@@ -67,3 +67,5 @@ Auditoría nº10 (21-12-2026): oracle28, cartas y fichas contra imágenes de las
 Corrección (21-12-2026, orden del usuario «Hazlo como dicen las reglas»): la habilidad de helipuerto de la Banda/Moto/carta Gang cuesta 1 PM (pág. 19). Motor, oracle6 y oracle28 actualizados. Batería semilla 271001: 27/27 limpios, rules_unit 24/24, desempates 5/5, oracle27 67/67. UI reconstruida.
 
 Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones, 8/8 mutaciones) y revisión de fuentes: 3 Fixers del Upgrade Pack sin texto disponible, Motocicleta $1k (loseta) vs $2k (libro, usado), misiones del mod distintas de las oficiales. Ver tools/RULESAUDIT.md.
+
+[21-dic-2026] Verificación de renderizado del mod: 162/162 archivos mostrados (tools/render_audit.py, Chrome sin pantalla). Misiones: se mantiene el texto oficial; Motocicleta: $2k según el libro; los 3 Fixers del Upgrade Pack siguen sin implementar (sin texto).
