@@ -73,3 +73,5 @@ Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones
 [21-dic-2026] Auditoría nº12 (oracle30, fuzzing aleatorio uniforme + determinismo + serialización): 1 diferencia real (el arrestado mostraba puntos negativos; ahora 0). Mutaciones 8/8.
 
 [21-dic-2026] Auditoría nº13 (oracle31 juego forzado + calidad IA; text_audit.py texto de las decisiones en la UI real): 1 diferencia real (opción de loseta de valor 0 sin texto). Mutaciones 4/4.
+
+[21-dic-2026] Auditoría nº14: prueba de mutación (tools/mutate.js, 160 mutantes: 51 % detectados) + oracle32 de condiciones límite (114 comprobaciones; +9 detectados). ~20 supervivientes de reglas siguen sin cubrir (helicóptero/banda, alcantarilla, relajación de colocación, ofertas de desbloqueo).
