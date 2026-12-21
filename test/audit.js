@@ -125,7 +125,7 @@ for(let g=1;g<=N;g++){
       const held=Math.max(0,Math.min(5,P.contacts.filter(c=>c&&(c.t==='contact'||(c.t==='cuffs'&&c.card))).length-P.cuffs));
       const tiles=P.items.reduce((a,it)=>a+(it&&(it.t==='locker'||it.t==='exit')?it.val+(it.with?it.with.val:0):0),0);
       const exp=num(P.vis.biz)+num(P.vis.sh)+P.money+10*P.unlocked.filter(u=>u.used).length+(held?CP[held-1]:0)+tiles-Kc.D.NOTORIETY[S.side].penalty[P.level-1]-20*P.wounds.red;
-      if(exp!==r.score.total) V('R: puntuación final != reglamento',S,JSON.stringify({exp,got:r.score.total,id:r.id})); }
+      if((r.escaped?exp:0)!==r.score.total) V('R: puntuación final != reglamento',S,JSON.stringify({exp,got:r.score.total,id:r.id})); }
     const el=S.result.rows.filter(r=>r.escaped); if(el.length&&!S.result.winners.length) V('R: debe haber ganador si alguien escapó',S); for(const w of S.result.winners) if(!S.players[w].escaped) V('R: solo ganan los que escapan',S); if(!el.length&&S.result.winners.length) V('R: sin escapados no hay ganador',S);
     const bm=Math.max(...el.map(r=>r.score.total)); for(const w of S.result.winners) if(S.result.rows.find(r=>r.id===w).score.total!==bm) V('R: ganador no tiene la puntuación máxima',S); }
   steps+=n;games++; for(const r of (S.result?S.result.rows:[])){tot++;if(r.escaped)esc++;}

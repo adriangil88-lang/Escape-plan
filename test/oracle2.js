@@ -163,7 +163,7 @@ function checkFinal(S) {
     held = Math.max(0, Math.min(5, held - P.cuffs));
     const tiles = P.items.reduce((a, it) => a + (it && (it.t === 'locker' || it.t === 'exit') ? it.val + (it.with ? it.with.val : 0) : 0), 0);
     const exp = sum(P.vis.biz) + sum(P.vis.sh) + P.money + 10 * P.unlocked.filter(u => u.used).length + (held ? CARDS[held - 1] : 0) + tiles - pen[P.level - 1] - 20 * P.wounds.red;
-    if (exp !== r.score.total) V('FINAL: puntuación = negocios+casas+dinero+activos usados×10+contactos+losetas−notoriedad−20×heridas', S, `${r.id}: ${exp} vs ${r.score.total}`);
+    if ((r.escaped ? exp : 0) !== r.score.total) V('FINAL: puntuación = negocios+casas+dinero+activos usados×10+contactos+losetas−notoriedad−20×heridas', S, `${r.id}: ${exp} vs ${r.score.total}`);
     if (!P.escaped && r.escaped) V('FINAL: huido inconsistente', S);
   }
   const el = S.result.rows.filter(r => r.escaped);

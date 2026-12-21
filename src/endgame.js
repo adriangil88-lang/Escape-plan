@@ -51,7 +51,7 @@ STEP.endGame = {
   run(S) {
     S.q.length = 0;
     costaFinal(S);
-    const rows = S.players.filter(p => p.bot !== 'sandra').map(P => ({ id: P.id, name: P.name, escaped: !!P.escaped, score: score(S, P) }));
+    const rows = S.players.filter(p => p.bot !== 'sandra').map(P => { const sc = score(S, P); if (!P.escaped) { sc.raw = sc.total; sc.total = 0; sc.notScored = true; } /* pág. 3: «arrested, score no points, and cannot win» */ return { id: P.id, name: P.name, escaped: !!P.escaped, score: sc }; });
     const elig = rows.filter(r => r.escaped);
     let winners = [];
     if (elig.length) {

@@ -54,6 +54,7 @@ E.STEP.endGame.run = function (S, a) {
   if (R.rows.some(r => S.players[r.id].bot === 'sandra')) V('FIN: Sandra no puntúa');
   const exp = {};
   R.rows.forEach(r => { const e = pre[r.id]; if (e && e.costa) { Cv('fila-costa'); if (r.score.plans !== e.plans) V('COSTA: dinero de las visitas marcadas según su Plan de Escape', `${r.score.plans} vs ${e.plans}`); if (r.score.contacts !== CT[e.kept]) V('COSTA: contactos 0/10/30/60/100', `${r.score.contacts} vs ${CT[e.kept]}`); if (r.score.noto !== -PEN[S.side][info[r.id].lvl - 1]) V('COSTA: penalización de notoriedad'); if (r.score.wounds !== undefined || r.score.cash !== undefined) V('COSTA: no puntúa heridas ni dinero'); return; } if (!e) return; Cv('fila'); exp[r.id] = e.total;
+    if (!r.escaped) { Cv('no-huido-0'); if (r.score.total !== 0) V('PUNTUACIÓN: quien no huye (arrestado) puntúa 0 (pág. 3 «score no points»)', `${r.name} ${r.score.total}`); } else
     if (r.score.total !== e.total) V('PUNTUACIÓN: total distinto del recalculado', `${r.name} motor ${r.score.total} esperado ${e.total} (${JSON.stringify(e)} vs ${JSON.stringify(r.score)})`);
     if (r.score.contacts !== CT[e.kept]) V('PUNTUACIÓN contactos (0/10/30/60/100 tras descartar uno por Esposas)', `motor ${r.score.contacts} esperado ${CT[e.kept]}`);
     if (r.score.tiles !== e.bags) V('PUNTUACIÓN losetas Taquilla/Salida', `motor ${r.score.tiles} esperado ${e.bags}`);
