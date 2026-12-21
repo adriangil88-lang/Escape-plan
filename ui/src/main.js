@@ -15,7 +15,9 @@ import { openPdfViewer } from './pdfview.js';
 import * as X from './extras.js';
 const A = X.A;
 const ES = { extra:'Robar extra', lose:'Perder 1 de notoriedad', gain:'Ganar 1 de notoriedad y recibir una Herida', none:'No perder notoriedad y recibir una Herida', refresh:'Refrescar Fixer', mabcontact:'Tomar un Contacto (misión)', scar:'Scar: pagar $2k y descartar bidón para evitar un policía', mab3:'Evitar un policía (misión)', shield:'Evitar un policía (activo con escudo)', mab2heli:'Helipuerto como helicóptero (misión)', rest:'Descansar (recuperar cartas usadas)', move:'Moverse', pass:'Pasar', exec:'Acción ejecutiva', ok:'OK', yes:'Sí', no:'No', skip:'Saltar', pay:'Pagar', use:'Usar disco extra', done:'Terminar', end:'Terminar movimiento', escape:'¡Escapar!', gas:'Gastar bidón de gasolina', cancel:'Cancelar movimiento', income:'Cobrar' };
-const KIND = { pick_power:'Elige tu poder', mrv:'Mr.V: Casa Segura', claws:'Claws: losetas adicionales', refresh_fixer:'Lady T.: refrescar Fixer', mission_pick:'Misión cumplida: elige habilidad', place_tile:'Colocar loseta', pick_biz:'Elige un negocio', pick_sh:'Elige una casa segura', turn:'Tu turno', choose_asset:'Elige un activo', cuff_asset:'Esposas: ¿qué activo pierdes?', travel:'Movimiento', avoid:'Evitar policías', opt:'Decisión', contact_pick:'Contactos', night_offer:'¿Usar acción nocturna?', move_police:'Mueve un policía', unlock_offer:'¿Desbloquear un activo?', buy_equip:'Comprar equipo', open_locker:'Taquilla', locker_choose:'Elige botín', place_item:'Colocar objeto', take_key:'Elige llave', buy_fixer:'Comprar apaño', hospital:'Hospital', exit_closed:'Salida cerrada', exit_choose:'Salida' };
+Object.assign(ES, { endTurn:'Terminar el turno', firstaid:'Usar Primeros Auxilios (curar 1 herida)', disc:'Tomar un disco de Acción Extra', unlock:'Desbloquear un Activo (bonificación de grupo)', tile:'Coger Contactos de la pila de la Salida (en vez de ingresos)', income:'Cobrar los ingresos' });
+const TN = { F: 'Frente', C: 'Centro', S: 'Sur' };
+const KIND = { bonus:'Bonificación de grupo', turn_end:'Fin de turno', pick_power:'Elige tu poder', mrv:'Mr.V: Casa Segura', claws:'Claws: losetas adicionales', refresh_fixer:'Lady T.: refrescar Fixer', mission_pick:'Misión cumplida: elige habilidad', place_tile:'Colocar loseta', pick_biz:'Elige un negocio', pick_sh:'Elige una casa segura', turn:'Tu turno', choose_asset:'Elige un activo', cuff_asset:'Esposas: ¿qué activo pierdes?', travel:'Movimiento', avoid:'Evitar policías', opt:'Decisión', contact_pick:'Contactos', night_offer:'¿Usar acción nocturna?', move_police:'Mueve un policía', unlock_offer:'¿Desbloquear un activo?', buy_equip:'Comprar equipo', open_locker:'Taquilla', locker_choose:'Elige botín', place_item:'Colocar objeto', take_key:'Elige llave', buy_fixer:'Comprar apaño', hospital:'Hospital', exit_closed:'Salida cerrada', exit_choose:'Salida' };
 let S = null, humanSeats = [], busy = false, lastDay = null;
 // ---------- escena ----------
 const cv = $('#c'); const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
@@ -168,7 +170,24 @@ function showCards() {
   z.querySelectorAll('img.cz').forEach(e => onDouble(e, () => zoomCard(e.dataset.z)));
 }
 const nm = (id) => (window.NAMES && window.NAMES[id]) || id;
-function label(o, kind) {
+function label(o, kind) { return labelBase(o, kind) + detalle(o, kind); }
+// Detalle que distingue opciones con el mismo texto base (destino, casilla, tipo de policía, llave, hueco): el humano debe poder diferenciarlas.
+function detalle(o, kind) {
+  if (o.a === 'step' || o.a === 'subway' || o.a === 'heliport' || o.a === 'place') return '';
+  const x = [], nodes = () => K.G(S).nodes;
+  if (o.from != null && o.to != null) x.push(`casilla ${o.from} → ${o.to}`);
+  else if (o.to != null && nodes()[o.to]) x.push(`destino ${nodes()[o.to].key}`);
+  if (o.cell != null) x.push(`casilla ${o.cell}`);
+  if (o.t && TN[o.t]) x.push(`policía ${TN[o.t]}`);
+  if (o.a === 'end' && o.key) x.push('abriendo con ' + keyTxt(o.key));
+  if (o.slot != null && (o.a === 'contact' || o.a === 'equip' || o.a === 'fixer')) x.push('hueco ' + (o.slot + 1));
+  if (o.a === 'gang' && o.at) x.push('casilla ' + K.cellOfKey(o.at));
+  if (o.a === 'fixer' && o.ab) x.push(o.ab);
+  if (o.a === 'shield' && o.idx != null) { const u = S.players[S.pending.player].unlocked[o.idx]; x.push('con el activo ' + nm(u && u.id)); }
+  return x.length ? ' · ' + x.join(' · ') : '';
+}
+const keyTxt = (k) => !k ? 'ninguna llave' : k.k === 'master' ? 'la llave maestra' : k.k === 'vinnie' ? 'el poder de Vinnie' : k.k === 'ruby' ? 'el poder de Ruby' : `la llave nº ${k.i + 1}`;
+function labelBase(o, kind) {
   const P = S.players[S.pending.player];
   switch (o.a) {
     case 'power': return PWR.POWERS[o.id] + ' — ' + PWR.POWER_TEXT[o.id];
@@ -176,15 +195,18 @@ function label(o, kind) {
     case 'extra': return o.n ? `Robar ${o.n} loseta(s) adicional(es) (paga $${2 * o.n}k${S.players[S.pending.player].power === 'dasilva' ? '+' + o.n : ''})` : 'No robar adicionales';
     case 'contact': return (o.free ? '[GRATIS] ' : o.keep ? '[+$2k, no se gira] ' : '') + 'Contacto: ' + nm(P.contacts[o.slot] && P.contacts[o.slot].id) + (o.ab ? ' · ' + o.ab : '');
     case 'equip': return 'Equipo: ' + nm(P.items[o.slot] && P.items[o.slot].id);
-    case 'fixer': return 'Apaño: ' + nm(P.items[o.slot] && P.items[o.slot].id);
-    case 'lose': return 'Descartar activo: ' + nm(o.id);
+    case 'fixer': return 'Apaño: ' + nm(o.id || (P.items[o.slot] && P.items[o.slot].id));
+    case 'gang': { let d = null; try { d = K.locDesc(S, o.at); } catch (e) {} return 'Banda (' + nm(d && (d.id || d.kind)) + '): ' + ({ noto: 'perder 1 de notoriedad', heli: 'volar como el helicóptero', avoid: 'evitar los policías de una loseta' }[o.ab] || o.ab); }
+    case 'heal': return `Curar ${o.n} herida${o.n > 1 ? 's' : ''} (${[1, 3, 6][o.n - 1]}k)`;
+    case 'open': return `Abrir el casillero (${nm(o.color)}) con ` + keyTxt(o.key);
+    case 'lose': return o.id ? 'Descartar activo: ' + nm(o.id) : ES.lose;
     case 'keep': return 'No perder ningún activo (reordenarlos)';
     case 'asset': return 'Activo: ' + nm(o.id || (P.unlocked[o.idx] && P.unlocked[o.idx].id));
     case 'step': case 'subway': case 'heliport': return (o.a === 'step' ? 'Ir a ' : o.a + ' → ') + (K.G(S).nodes[o.to] ? K.G(S).nodes[o.to].key : o.to);
     case 'place': return `Pila ${o.stack} · casilla ${o.cell} · giro ${o.rot * 60}°`;
     case 'biz': case 'sh': case 'buy': case 'key': case 'pick': return nm(o.id || o.color || o.val) + (o.val ? ' ' + o.val : '');
     case 'police': return `Policía ${o.t}: casilla ${o.from} → ${o.to}`;
-    case 'box': case 'slot': case 'replace': return `Contacto ${o.uid != null ? '#' + o.uid : ''} ${o.a === 'box' ? '(ver)' : o.a === 'slot' ? '→ hueco ' + (o.i + 1) : '(reemplazar)'}`;
+    case 'box': case 'slot': case 'replace': return `Contacto ${o.uid != null ? '#' + o.uid : ''} ${o.a === 'box' ? '(ver)' : o.a === 'slot' ? '→ hueco ' + (o.i + 1) : '(reemplazar el hueco ' + (o.i + 1) + ')'}`;
     default: return ES[o.a] || (o.a + ' ' + JSON.stringify(Object.assign({}, o, { a: undefined })));
   }
 }

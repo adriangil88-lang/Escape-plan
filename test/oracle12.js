@@ -44,7 +44,7 @@ const _mp = E.DEC.move_police.apply; E.DEC.move_police.apply = function (S, act,
   if (S.players[p.of] && S.players[p.of].level >= P.level) V('UMBRAL: solo mueven los jugadores con MENOS notoriedad que quien cruza', `${S.players[p.of].level} vs ${P.level}`);
   if (!S.players[p.of].bot && mv !== p.of) V('UMBRAL: cada jugador mueve su propio policía', `${mv} vs ${p.of}`);
   return _mp.call(this, S, act, p); };
-wrap(E.STEP, 'gainDisc', function (o, S, a) { Cv('disco-umbral3'); const P = S.players[a.pid]; const before = P.discs; o.call(this, S, a); if (P.discs !== before + 1) V('UMBRAL 3: +1 disco de acción extra', ''); });
+wrap(E.STEP, 'gainDisc', function (o, S, a) { Cv('disco-umbral3'); const P = S.players[a.pid]; const before = P.discs, sup = S.discSupply; o.call(this, S, a); if (P.discs !== before + (sup > 0 ? 1 : 0)) V('UMBRAL 3: +1 disco de acción extra (si queda alguno en la reserva: los discos son un componente limitado)', `reserva ${sup}`); });
 // ---- ESCAPE y pagos tras el primer escape ----
 wrap(E.STEP, 'afterAvoid', function (o, S, a) { const T = S.turn; if (!T || !T.escaping) return o.call(this, S, a); const P = S.players[T.pid]; const m0 = P.money, ec = S.escapedCount; const posKey = T.pos; Cv('escape');
   if (S.day !== 3) V('ESCAPE: solo el día 3', S.day); const open = [1, 2, 3].filter(k => S.patrol[k] < 2); if (open.length !== 1) V('ESCAPE: solo existe 1 salida abierta', JSON.stringify(S.patrol));

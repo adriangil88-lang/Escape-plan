@@ -59,7 +59,9 @@ function ownEnds(S, P) {
   const own = ownGraph(S); const T = S.turn; const start = own.idx[T.start.replace(':r', 'r').replace(':l', 'l')]; if (start === undefined) { V('VIAJE: la posición inicial existe en el grafo propio', T.start); return null; }
   const subs = own.nodes.map((n, i) => n.kind === 'loc' && n.name === 'subway' ? i : -1).filter(i => i >= 0);
   const cellsPlaced = new Set(own.nodes.map(n => n.cell));
-  const hel = (from) => { const r = []; own.nodes.forEach((n, i) => { const d = hexDist(own.nodes[from].cell, n.cell); if (d >= 1 && d <= 2) r.push(i); }); return r; }; // 1 o 2 losetas de distancia
+  // «1 o 2 losetas de distancia»: se cuenta a través de losetas COLOCADAS (decisión de la auditoría nº8/oracle12: no se atraviesa un hueco todavía vacío del tablero)
+  const placedDist = (a, b) => { if (a === b) return 0; const d = { [a]: 0 }, q = [a]; while (q.length) { const x = q.shift(); for (let k = 0; k < 6; k++) { const y = nbr(x, k); if (y >= 0 && cellsPlaced.has(y) && d[y] === undefined) { d[y] = d[x] + 1; if (y === b) return d[y]; q.push(y); } } } return 99; };
+  const hel = (from) => { const r = []; own.nodes.forEach((n, i) => { const d = placedDist(own.nodes[from].cell, n.cell); if (d >= 1 && d <= 2) r.push(i); }); return r; };
   const water = i => own.nodes[i].kind === 'land' && own.nodes[i].ty === 3 && !own.ferryComp.has(own.comp[i]);
   const seen = new Set(), ends = new Set(); const st = [[start, 3, P.gas, false]]; const dxs = [];
   while (st.length) { const [u, mp, gas, bonus] = st.pop(); const k = u + '|' + mp + '|' + gas + '|' + bonus; if (seen.has(k)) continue; seen.add(k);
