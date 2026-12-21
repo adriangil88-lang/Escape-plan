@@ -59,3 +59,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [oracle25 (d)] Lugares: 3a medicion automatica (tools/oracle_lugares.py). Corregido rect. Banda loseta 136 (11% del arte sin enmascarar). 4/4 mutaciones detectadas.
 [Lugares exactos] Deteccion automatica de Lugares (oracle_lugares.py) usada por motor y oraculos; corregidos rect. Banda 136/141 y circulo 135; Metro: ir y volver al de salida es legal (turn.js). oracle25(d) exacto por posicion.
 [auditoria 8 / oracle26] Contrato motor-interfaz: etiquetas, titulos y nombres de todas las decisiones; corregidas decenas de opciones sin texto/indistinguibles en ui/src/main.js. 5/5 mutaciones.
+
+Auditoría nº9 (21-12-2026): ejemplos resueltos del reglamento como pruebas (oracle27, 67 comprobaciones, 9/9 mutaciones). Batería semilla 241001: 26/26 oráculos sin violaciones + rules_unit 24/24 + desempates 5/5 + oracle27 67/67. Sin fallos reales del motor en esta pasada.
