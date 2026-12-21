@@ -205,7 +205,8 @@ function labelBase(o, kind) {
     case 'asset': return 'Activo: ' + nm(o.id || (P.unlocked[o.idx] && P.unlocked[o.idx].id));
     case 'step': case 'subway': case 'heliport': return (o.a === 'step' ? 'Ir a ' : o.a + ' → ') + (K.G(S).nodes[o.to] ? K.G(S).nodes[o.to].key : o.to);
     case 'place': return `Pila ${o.stack} · casilla ${o.cell} · giro ${o.rot * 60}°`;
-    case 'biz': case 'sh': case 'buy': case 'key': case 'pick': return nm(o.id || o.color || o.val) + (o.val ? ' ' + o.val : '');
+    case 'pick': if (o.val != null && !o.id && !o.color) return o.val === 0 ? 'Loseta de valor 0 (al puntuar cuenta como la de mayor valor de su pila)' : `Loseta de valor $${o.val}k`; // val 0 es válido: antes salía vacío
+    case 'biz': case 'sh': case 'buy': case 'key': return nm(o.id || o.color || o.val) + (o.val ? ' ' + o.val : '');
     case 'police': return `Policía ${o.t}: casilla ${o.from} → ${o.to}`;
     case 'box': case 'slot': case 'replace': return `Contacto ${o.uid != null ? '#' + o.uid : ''} ${o.a === 'box' ? '(ver)' : o.a === 'slot' ? '→ hueco ' + (o.i + 1) : '(reemplazar el hueco ' + (o.i + 1) + ')'}`;
     default: return ES[o.a] || (o.a + ' ' + JSON.stringify(Object.assign({}, o, { a: undefined })));
@@ -504,3 +505,4 @@ function onNetMsg(msg) {
   window.__setCb = setCb;
   if (!X.tutorialSeen() && !X.parseHash()) setTimeout(() => X.startTutorial(), 400);
 })();
+window.__EP = { setS: (s) => { S = s; }, label, KIND, E, K, PWR };

@@ -71,3 +71,5 @@ Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones
 [21-dic-2026] Verificación de renderizado del mod: 162/162 archivos mostrados (tools/render_audit.py, Chrome sin pantalla). Misiones: se mantiene el texto oficial; Motocicleta: $2k según el libro; los 3 Fixers del Upgrade Pack siguen sin implementar (sin texto).
 
 [21-dic-2026] Auditoría nº12 (oracle30, fuzzing aleatorio uniforme + determinismo + serialización): 1 diferencia real (el arrestado mostraba puntos negativos; ahora 0). Mutaciones 8/8.
+
+[21-dic-2026] Auditoría nº13 (oracle31 juego forzado + calidad IA; text_audit.py texto de las decisiones en la UI real): 1 diferencia real (opción de loseta de valor 0 sin texto). Mutaciones 4/4.
