@@ -75,3 +75,4 @@ Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones
 [21-dic-2026] Auditoría nº13 (oracle31 juego forzado + calidad IA; text_audit.py texto de las decisiones en la UI real): 1 diferencia real (opción de loseta de valor 0 sin texto). Mutaciones 4/4.
 
 [21-dic-2026] Auditoría nº14: prueba de mutación (tools/mutate.js, 160 mutantes) + oracle32 y oracle33 (condiciones límite, 600 comprobaciones). Supervivientes: 79 → 36, todos equivalentes, código muerto, texto de avisos o heurísticas (ver tools/RULESAUDIT.md).
+[21-dic-2026] Auditoría nº15: 2ª campaña de mutación (165 mutantes nuevos, 107 detectados) + oracle34 (143 comprobaciones: tienda, ingresos, misiones, umbrales, escape, Scar); supervivientes restantes clasificados en tools/RULESAUDIT.md.
