@@ -52,3 +52,5 @@ Motocicleta, Banda, Chopper, Helicóptero, Sewer, Jet Ski y las 18 habilidades d
 [oracle21] Negocios, Casas Seguras, Bandas, bonificaciones de grupo, Hospital/Clinica/Iglesia: orden de pasos, Plan de Escape (datos del mod), cierre, llaves, ingresos, Banda, bonus. 0 violaciones; 9 mutaciones detectadas.
 [oracle21 ampliado] Poderes y misiones incluidos: Da Silva, Kitty, Ruby, Mr. V, B1.1, R1.2, B2.2 (sin exclusiones). 0 violaciones; 9 mutaciones adicionales detectadas.
 [auditoria 6 + oracle22] Discos de Accion Extra: reserva limitada a 8 (componentes limitados, pag. 4/20); gastados vuelven a la reserva; sin reserva no se ofrecen acciones que sólo dan disco. 0 violaciones; 6 mutaciones detectadas.
+[auditoria 7 + oracle23 + oracle24] Activos (desbloqueo, espacios, 7.o retirado, uso y precios), Descansar y policias movidos (oracle23, 12 mutaciones) y colocacion legal de losetas con bordes de la segmentacion independiente (oracle24, 8 mutaciones). 0 violaciones del motor.
+[auditoria 7 correccion] Acciones ejecutivas de pago ya no se ocultan en VIAJE ni se reserva $5k en la Banda (pag. 18: any number of Executive Actions). oracle23 exige completitud en VIAJE.

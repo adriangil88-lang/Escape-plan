@@ -214,15 +214,7 @@ function travelOptions(S, P) {
     if (S.patrol[id] === 1 && !S.blocked[id]) { const cost = escapeCost(S, P); if (P.money >= cost) r.push({ a: 'escape' }); }
   }
   for (const o of X.execOptions(S, P, 'travel')) {
-    let cost = 0;
-    if (o.a === 'contact') cost = o.free ? 0 : K.cost(P, P.contacts[o.slot].cost) + (o.keep ? 2 : 0); else if (o.a === 'asset') cost = E.assetPrice(P, o.idx);
-    if (cost > 0) { // el gasto no debe dejar sin visita posible (p. ej. Banda: $5k)
-      P.money -= cost;
-      const okNow = (n.kind === 'loc' && T.pos !== T.start && keyOptions(S, P, T.pos).some(ko => canVisit(S, P, T.pos, ko)));
-      const okLater = distToEnd(S, P)[here] <= T.mp + P.gas;
-      P.money += cost;
-      if (!okNow && !okLater && !(o.a === 'contact' && /medevac|chopper|sewer|spy|fixer|informer|jetski|generalstore/.test(P.contacts[o.slot].id))) continue;
-    }
+    // Pág. 18: «Any number of Executive Actions can be used during your turn»: no se oculta ninguna por quedarte sin dinero para la Visita (el jugador decide).
     r.push(o);
   }
   if (!r.length) r.push({ a: 'cancel' }); // sin salida posible (no debería ocurrir): se anula el movimiento
@@ -272,7 +264,8 @@ DEC.travel = {
 function endTravel(S, P) {
   const T = S.turn; const here = K.cellOfKey(T.pos);
   T.stage = 'avoid';
-  { const d = K.locDesc(S, T.pos); T.reserve = d && d.kind === 'ganghq' ? 5 : 0; }
+  // Sin reserva: todas las acciones ejecutivas están disponibles (la Banda sólo se contrata si al llegar hay dinero, pág. 15)
+  T.reserve = 0;
   const list = [];
   // Reglamento (pág. 12): sólo hay dos casos que mencionan el paso: (1) entre Ubicaciones de la MISMA loseta se omite; (2) si acabas en una loseta DISTINTA de la de salida, evitas las de cada loseta dejada.
   // Un viaje que acaba en la loseta de salida (otra Ubicación de la misma loseta) es el caso (1) y no cumple el (2): se omite el paso.

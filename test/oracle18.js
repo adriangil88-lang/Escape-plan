@@ -29,7 +29,7 @@ wrapD('exit_closed', 'options', function (o, S, p) { const P = S.players[p.playe
 wrapD('exit_closed', 'apply', function (o, S, act, p) { const P = S.players[p.player]; const m0 = P.money, n = cnt(P), st0 = sorted(S.exitStack[p.id] || []);
   if (act.a === 'tile') { X = { pid: p.player, id: p.id, n, st0, claws: P.power === 'claws', money0: m0 }; C('cerrada-loseta'); }
   o.call(this, S, act, p);
-  if (act.a === 'income') { C('cerrada-ingreso'); if (P.money <= m0) V('SALIDA CERRADA: elegir ingreso da dinero', `${m0}->${P.money}`); if (S.exitStack[p.id] && !eq(sorted(S.exitStack[p.id]), st0)) V('SALIDA CERRADA: elegir ingreso no toca la pila'); } });
+  if (act.a === 'income') { C('cerrada-ingreso'); if (P.money !== m0 + P.cubes + (P.power === 'dasilva' ? 3 : 0)) V('SALIDA CERRADA: elegir ingreso da exactamente los cubos que te quedan (+3 Da Silva)', `${m0}->${P.money} cubos ${P.cubes}`); if (S.exitStack[p.id] && !eq(sorted(S.exitStack[p.id]), st0)) V('SALIDA CERRADA: elegir ingreso no toca la pila'); } });
 // ---- tirada de losetas ----
 const checkFinal = (S, val, tag) => { if (!X) return; const exp = X.st0.slice(); const i = exp.indexOf(val); if (i < 0) { V('SALIDA: la loseta elegida salió de la pila', `${val} no está en ${X.st0}`); X = null; return; } exp.splice(i, 1);
   if (!eq(sorted(S.exitStack[X.id]), exp)) V('SALIDA: las demás losetas vuelven a la pila (queda la pila menos la elegida)', `${sorted(S.exitStack[X.id])} vs ${exp}`); C('pila-final-' + tag); X = null; };
