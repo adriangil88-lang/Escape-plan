@@ -407,7 +407,7 @@ DEC.turn_end = {
   },
 };
 
-module.exports = { canVisit, travelOptions, escapeCost, playersAt };
+module.exports = { canVisit, keyOptions, travelOptions, escapeCost, playersAt };
 require('./visit');
 require('./bots');
 require('./endgame');
