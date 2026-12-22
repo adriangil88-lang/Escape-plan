@@ -11,6 +11,7 @@ echo "== oracle34 (tienda, ingresos, misiones, umbrales, escape, Scar…)"; node
 echo "== oracle35 (notoriedad, Claws, Bones, banda, agua, contactos…)"; node test/oracle35.js | tail -4
 echo "== oracle36 (desempates con 2 empatados)"; node test/oracle36.js | tail -4
 echo "== oracle37 (estructura del día, B1, Acción Extra)"; node test/oracle37.js | tail -4
+echo "== oracle38 (activos Extra/Documentación, bidón, Bones)"; node test/oracle38.js | tail -4
 echo "== render del mod (162 archivos)"; [ -f ui/dist/index.html ] && python3 tools/render_audit.py ui/dist/index.html | tail -1
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2
