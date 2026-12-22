@@ -94,5 +94,17 @@ for (const [step, a0] of [['exitChoose', { id: 1, pid: 0 }], ['lockerChoose', { 
   const an = E.STEP[step].announce; T(`${step}: anuncia si todas son idénticas`, typeof an === 'function' && typeof an(null, { ...a0, drawn: [3, 3] }) === 'string' && an(null, { ...a0, drawn: [3, 3] }).length > 20, true);
   T(`${step}: no anuncia si hay que elegir`, typeof an === 'function' ? an(null, { ...a0, drawn: [3, 4] }) : 'x', null); T(`${step}: una sola loseta robada → anuncia`, typeof an === 'function' && !!an(null, { ...a0, drawn: [5] }), true);
 }
+
+// ---- Desbloqueo automático: se anuncia antes y es un paso (nunca dentro de una decisión) ----
+{
+  const S = toTravel(4); const P = S.players[0]; P.items = [null, null, null, null, null]; P.contacts = [null, null, null, null, null]; P.unlocked = [];
+  const an = E.STEP.unlockN.announce;
+  T('unlockN sin activos: no anuncia', an(S, { pid: 0, n: 1 }), null);
+  P.items[4] = { t: 'asset', id: 'moveS' }; T('unlockN con 1 bloqueado: anuncia', typeof an(S, { pid: 0, n: 1 }) === 'string', true);
+  P.contacts[4] = { t: 'asset', id: 'heal' }; T('unlockN con 2 bloqueados: pregunta, no anuncia', an(S, { pid: 0, n: 1 }), null);
+  S.q.length = 0; E.requestUnlockRef(S, 0, 1); T('requestUnlockRef siempre encola el paso', S.q.map(x => x.s), ['unlockN']); T('…sin desbloquear aún', E.lockedAssets(P).length, 2);
+  // cadena N=2 tras elegir: el segundo desbloqueo automático vuelve a ser un paso anunciado
+  S.q.length = 0; S.pending = null; PH.requestUnlock(S, 0, 2); E.advance(S); E.act(S, E.options(S).find(o => o.id === 'heal')); T('tras elegir con N=2 queda un paso unlockN pendiente o ya resuelto', E.lockedAssets(P).length <= 1, true);
+}
 console.log('ok', ok, 'fallos', bad); for (const f of fails.slice(0, 20)) console.log('  ✗', f);
 process.exit(bad ? 1 : 0);

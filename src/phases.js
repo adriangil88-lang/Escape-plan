@@ -50,7 +50,7 @@ STEP.offerUnlock = {
 DEC.unlock_offer = {
   options: () => [{ a: 'pay' }, { a: 'skip' }],
   apply(S, act, p) {
-    if (act.a === 'pay') { S.players[p.player].money -= K.cost(S.players[p.player], 3); log(S, `${PN(S, p.player)} paga $3k para desbloquear un activo`); requestUnlock(S, p.player, 1); }
+    if (act.a === 'pay') { S.players[p.player].money -= K.cost(S.players[p.player], 3); log(S, `${PN(S, p.player)} paga $3k para desbloquear un activo`); pushFront(S, { s: 'unlockN', a: { pid: p.player, n: 1 } }); }
   },
 };
 /** Desbloquear n activos: pide elección si hay varios distintos (un único candidato se elige directamente) */
@@ -67,7 +67,7 @@ DEC.choose_asset = {
   apply(S, act, p) {
     const P = S.players[p.player];
     E.unlockAsset(S, P, act.id); log(S, `${P.name} desbloquea ${act.id}`);
-    if (p.n > 1) requestUnlock(S, p.player, p.n - 1);
+    if (p.n > 1) pushFront(S, { s: 'unlockN', a: { pid: p.player, n: p.n - 1 } });
   },
 };
 
@@ -260,7 +260,10 @@ function moverFor(S, Q, crosser) {
   const other = hs.find(h => h.id !== crosser);
   return (other || hs[0] || S.players[0]).id;
 }
-STEP.unlockN = { run(S, a) { requestUnlock(S, a.pid, a.n); } };
+STEP.unlockN = {
+  announce(S, a) { const P = S.players[a.pid]; const L = E.lockedAssets(P); return L.length === 1 ? `${P.name} sólo tiene un activo bloqueado (${L[0]}): se desbloquea automáticamente, no hay nada que elegir.` : null; },
+  run(S, a) { requestUnlock(S, a.pid, a.n); },
+};
 STEP.gainDisc = { run(S, a) { if (E.takeDisc(S, S.players[a.pid])) log(S, `${S.players[a.pid].name} toma un disco de acción extra`); else log(S, 'no quedan discos de acción extra en la reserva'); } };
 
 // ---- mover policía hacia un jugador ----
@@ -311,5 +314,5 @@ STEP.endOfDay = {
   },
 };
 
-E.requestUnlockRef = requestUnlock;
+E.requestUnlockRef = (S, pid, n) => pushFront(S, { s: 'unlockN', a: { pid, n } }); // siempre como paso: así el desbloqueo automático se anuncia antes
 module.exports = { requestUnlock, placements, policeMoveOptions, landMatch, moverFor };

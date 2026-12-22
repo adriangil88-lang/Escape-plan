@@ -77,3 +77,4 @@ Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones
 [21-dic-2026] Auditoría nº14: prueba de mutación (tools/mutate.js, 160 mutantes) + oracle32 y oracle33 (condiciones límite, 600 comprobaciones). Supervivientes: 79 → 36, todos equivalentes, código muerto, texto de avisos o heurísticas (ver tools/RULESAUDIT.md).
 [21-dic-2026] Auditoría nº15: 2ª campaña de mutación (165 mutantes nuevos, 107 detectados) + oracle34 (143 comprobaciones: tienda, ingresos, misiones, umbrales, escape, Scar); supervivientes restantes clasificados en tools/RULESAUDIT.md.
 [21-dic-2026] Auditoría nº16: 3ª tanda de mutación (166 mutantes) + oracle35 (138 comprobaciones). Resto equivalente (ver tools/RULESAUDIT.md).
+[21-dic-2026] Auditoría nº17: pasada multi-semilla (6x40 partidas): corregido el desbloqueo automático sin aviso (unlockN).

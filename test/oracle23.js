@@ -64,8 +64,8 @@ const _ta = E.DEC.turn.apply; E.DEC.turn.apply = function (S, act, p) {
   const lk = pre.snap.locked.length; const unNow = P.unlocked.length;
   const dist = new Set(pre.snap.locked.map(x => x.id)).size;
   if (lk === 0) { C('descanso-sin-activos'); if (J(P.unlocked) !== pre.snap.unl) V('DESCANSAR 3: sin Activos bloqueados no desbloquea nada', ''); }
-  else if (dist === 1) { C('descanso-activo-unico'); if (lockedList(P).length !== lk - 1) V('DESCANSAR 3: desbloquea exactamente 1 Activo', `${lk}->${lockedList(P).length}`); }
-  else { C('descanso-elegir'); const q = S.q.slice(0, 2).find(x => x.s === 'askUnlock'); if (!q || q.a.n !== 1 || q.a.pid !== P.id) V('DESCANSAR 3: con varios Activos distintos el jugador elige (1)', J(S.q.slice(0, 2))); if (lockedList(P).length !== lk) V('DESCANSAR 3: la elección es posterior (no desbloquea solo)', ''); }
+  else if (dist === 1) { C('descanso-activo-unico'); const q = S.q.slice(0, 2).find(x => x.s === 'unlockN'); if (!q || q.a.n !== 1 || q.a.pid !== P.id) V('DESCANSAR 3: el desbloqueo único es un paso anunciado (1)', J(S.q.slice(0, 2))); if (lockedList(P).length !== lk) V('DESCANSAR 3: el desbloqueo ocurre después del aviso', `${lk}->${lockedList(P).length}`); }
+  else { C('descanso-elegir'); const q = S.q.slice(0, 2).find(x => x.s === 'unlockN'); if (!q || q.a.n !== 1 || q.a.pid !== P.id) V('DESCANSAR 3: con varios Activos distintos el jugador elige (1)', J(S.q.slice(0, 2))); if (lockedList(P).length !== lk) V('DESCANSAR 3: la elección es posterior (no desbloquea solo)', ''); }
 };
 const _cu = E.requestUnlockRef; // los desbloqueos de Descansar se etiquetan
 const _tapp = E.DEC.turn.apply; E.DEC.turn.apply = function (S, act, p) { ctxTag = act.a === 'rest' ? 'descanso' : 'otro'; try { return _tapp.call(this, S, act, p); } finally { ctxTag = 'otro'; } };
