@@ -253,3 +253,8 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 ## Auditoría nº21: 6.ª tanda de mutación (semilla 9, índices 662-827) + oracle38
 - 166 mutantes: 122 detectados, 44 supervivientes. Clasificados: equivalentes (`>`/`>=` en filtros de un único ganador de endgame.js, `nl<1`, `nl>levels` con over=0, `contactsCountable` con índice 5 inexistente), bucles de 6 lados, heurísticas de distancia de la IA (turn.js), RNG/log/textos de aviso, filtros de Sandra/Costa sin efecto observable.
 - **Huecos reales del oráculo (motor correcto):** Acción Extra / Documentación con exactamente 1 disco en la reserva, el Bidón de gasolina (+1 PM exacto, solo en viaje) y el poder Bones (1 bidón solo si queda en la tienda). Nuevo `test/oracle38.js` (26 comprobaciones); los 3 mutantes correspondientes ahora mueren.
+
+## Auditoría nº22: 7.ª tanda de mutación (semilla 9, índices 828-880; el motor solo tiene ~880 puntos mutables, con esto queda barrido el 100 %) + oracle39
+- 52 mutantes: 38 detectados, 14 supervivientes: equivalentes (`cuffOn` `j<=idx` con la casilla ya ocupada por las Esposas, `leftmostEmptyContact`, `shuffle`, guardas de seguridad, `timeMarker`), heurísticas de la IA, RNG, setup de jugadores.
+- **Hueco real del oráculo (motor correcto):** `moverFor` (quién decide por Sandra/Costa al cruzar: el otro humano; si solo hay uno, ese; huidos/detenidos no cuentan; sin humanos activos, el primero). Nuevo `test/oracle39.js` (8 comprobaciones); el mutante `||`→`&&` ahora muere.
+- Con las 7 tandas (semilla 9, índices 0-880) ya no quedan puntos de mutación sin clasificar.
