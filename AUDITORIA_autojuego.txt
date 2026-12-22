@@ -84,3 +84,4 @@ Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones
 [22-dic-2026] Auditoría nº21: 166 mutantes (122 detectados); nuevo oracle38 (activos Extra/Doc, bidón, Bones); sin fallos de motor.
 [22-dic-2026] Auditoría nº22: última tanda de mutación (52, barrido completo ~880 puntos); nuevo oracle39 (moverFor); sin fallos de motor.
 [22-dic-2026] Auditoría nº23: operadores nuevos de mutación (300 de 739); nuevo oracle40 (119 comprobaciones de efectos exactos); sin fallos de motor.
+[22-dic-2026] Auditoría nº24: OPS2 completo (739 puntos); nuevos oracle41 (52) y oracle42 (38); sin fallos de motor.

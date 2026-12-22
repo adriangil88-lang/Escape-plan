@@ -1,0 +1,31 @@
+// Oráculo independiente nº42 (auditoría nº24): 3.ª tanda de mutación con operadores nuevos (OPS2, índices 521-738) → lagunas halladas.
+// Costa (Casas Seguras), losetas finales, detenidos puntúan 0, pago de contacto «conservar» (+$2k), elegir habilidad de misión, Mr. V, Kitty, tomar contacto, comprar equipo.
+const E = require('../src/engine'); const K = E.K; const X = require('../src/exec'); const EG = require('../src/endgame'); const D = require('../src/defs');
+let ok = 0, bad = 0; const T = (n, got, exp) => { if (JSON.stringify(got) === JSON.stringify(exp)) ok++; else { bad++; console.log('FALLO', n, 'obtenido', JSON.stringify(got), 'esperado', JSON.stringify(exp)); } };
+function toTravel(seed) { const S = E.SETUP.setup({ players: Array.from({ length: 3 }, (_, i) => ({ name: 'P' + i, human: i === 0 })), seed, upgrade: { powers: true, missions: true } }); E.advance(S); let n = 0; while (S.pending && S.pending.kind !== 'travel' && n++ < 800) E.act(S, E.options(S)[0]); return S; }
+function fresh(seed) { const S = toTravel(seed); const P = S.players[S.pending.player]; P.power = null; P.mission = null; P.money = 20; P.cubes = 4; P.cb = { bottom: 3, red: 0, blue: 6 }; P.wounds = { green: 3, red: 0 }; P.contacts = [null, null, null, null, null]; P.items = [null, null, null, null, null]; P.discs = 1; S.discSupply = 5; S.q.length = 0; S.pending = null; return { S, P }; }
+// ---- Costa: Casas Seguras visitadas con 'x' suman el valor del plan ----
+{ const S = E.SETUP.setup({ players: [{ name: 'a', human: true }], seed: 3, upgrade: {} }); const W = S.players.find(p => p.bot === 'costa'); W.plan = 0; const plan = D.ESCAPE_PLANS[0]; W.costaCards = []; W.pile = []; W.level = 1;
+  for (const [sh, exp] of [[{ sh1: true }, plan.sh[0] === 'I' ? 0 : plan.sh[0]], [{ sh1: true, sh2: true, sh3: true }, plan.sh.reduce((a, v) => a + (v === 'I' ? 0 : v), 0)], [{ sh3: true }, plan.sh[2] === 'I' ? 0 : plan.sh[2]]]) { W.vis = { biz: {}, sh, bonusBiz: [false, false], bonusSh: false }; T(`Costa: Casas Seguras ${Object.keys(sh)}`, EG.score(S, W).plans, exp); } }
+// ---- Losetas finales de un jugador: Cajón/Salida (+ la apilada debajo) ----
+{ const { S, P } = fresh(3); P.items = [{ t: 'locker', val: 5, with: { val: 3 } }, { t: 'exit', val: 4 }, { t: 'equip', id: 'vest', val: 9 }, null, null]; T('losetas finales (5+3 + 4; el equipo no cuenta)', EG.score(S, P).tiles, 12); }
+// ---- Detenido: 0 puntos, no puntuado, no puede ganar; el que huye gana aunque tenga menos ----
+{ const { S, P } = fresh(3); for (const q of S.players) { q.escaped = false; q.arrested = true; } const Q = S.players[1]; Q.escaped = true; Q.arrested = false; P.money = 99; Q.money = 0; S.q.length = 0; E.STEP.endGame.run(S, {});
+  const rowP = S.result.rows.find(r => r.id === P.id); T('detenido: total 0', rowP.score.total, 0); T('detenido: marcado no puntuado', rowP.score.notScored, true); T('detenido: conserva puntuación en bruto', rowP.score.raw > 0, true); T('gana el que huyó', S.result.winners, [Q.id]); }
+// ---- Contacto «conservar» (K1.2) cuesta +$2k; gratis no paga y gasta la habilidad ----
+for (const [keep, free, cost, exp] of [[false, false, 3, 3], [true, false, 3, 5], [true, false, 0, 2], [false, true, 3, 0]]) { const { S, P } = fresh(3); P.contacts[0] = { id: 'generalstore', cost, step: 'T', t: 'contact', used: false, star: false }; P.cubes = 0; P.mission = { card: 'K1', revealed: true, ab: 1, used: false }; const m0 = P.money;
+  X.applyExec(S, P, { a: 'contact', slot: 0, keep, free }); T(`contacto cost ${cost} keep ${keep} free ${free}: pago`, m0 - P.money, exp); T('contacto: girado salvo conservar', P.contacts[0].used, !keep); T('contacto: habilidad gastada solo si gratis', P.mission.used, free); }
+// ---- Elegir habilidad de misión: fija el número y la deja disponible ----
+for (const n of [1, 2, 3]) { const { S, P } = fresh(3); P.mission = { card: 'B1', revealed: true, ab: 0, used: true }; E.DEC.mission_pick.apply(S, { a: 'ab', n }, { player: P.id }); T(`habilidad ${n}`, [P.mission.ab, P.mission.used], [n, false]); }
+// ---- Mr. V (texto del poder): perder 1 sin herida; ganar 1 o no perder ninguna → recibes 1 Herida ----
+for (const [a, cb, red] of [['lose', { bottom: 2, red: 0, blue: 7 }, 0], ['gain', { bottom: 2, red: 1, blue: 6 }, 1], ['none', { bottom: 3, red: 0, blue: 6 }, 1]]) { const { S, P } = fresh(3); P.power = 'mrv'; S.q.length = 0; try { E.DEC.mrv.apply(S, { a }, { player: P.id }); } catch (e) { } T(`Mr.V ${a}: notoriedad`, P.cb, cb); T(`Mr.V ${a}: heridas rojas`, P.wounds.red, red); }
+// ---- Kitty: toma la banda inicial (2 bandas), marcador, pierde $3k (mín. 0) ----
+for (const money of [20, 2]) { const { S, P } = fresh(3); const key = K.findLoc(S, 'ganghq'); S.gangAt[key] = 0; delete S.gangCtl[key]; P.gangs = 0; P.gangMarkers = 3; S.powerPool = ['kitty']; P.money = money; E.DEC.pick_power.apply(S, { a: 'power', id: 'kitty' }, { player: P.id });
+  T(`Kitty $${money}: bandas y control`, [P.gangs, P.gangMarkers, S.gangCtl[key] === P.id, S.gangAt[key]], [2, 2, true, 0]); T(`Kitty $${money}: dinero`, P.money, Math.max(0, money - 3)); }
+// ---- Tomar contacto de la exhibición: casilla elegida, sin girar ----
+{ const { S, P } = fresh(3); S.contactDisplay = [{ uid: 77, id: 'informer', cost: 1, step: 'T', star: false }, { uid: 78, id: 'medic', cost: 2, step: 'T', star: false }]; P.contacts = [null, null, null, null, null];
+  E.DEC.contact_pick.apply(S, { a: 'slot', uid: 78, i: 2 }, { player: P.id }); T('contacto tomado: casilla 2', [P.contacts[2] && P.contacts[2].id, P.contacts[2] && P.contacts[2].used, P.contacts[2] && P.contacts[2].t], ['medic', false, 'contact']); T('contacto tomado: sale de la exhibición (se repone)', [S.contactDisplay.some(c => c.uid === 78), S.contactDisplay.some(c => c.uid === 77), S.contactDisplay.length], [false, true, 2]); }
+// ---- Comprar equipo: paga el coste, baja la tienda, entra sin usar ----
+{ const { S, P } = fresh(3); S.equip.vest = 4; const m0 = P.money; E.DEC.buy_equip.apply(S, { a: 'buy', id: 'vest' }, { player: P.id, bought: [], n: 1 }); T('equipo: paga', m0 - P.money, D.EQUIP.vest.cost); T('equipo: tienda -1', S.equip.vest, 3);
+  const st = S.q.find(x => x.s === 'placeItem' || x.s === 'offerEquip'); T('equipo: pasos encolados', !!st, true); }
+console.log('ok', ok, 'fallos', bad);

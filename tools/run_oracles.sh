@@ -14,6 +14,8 @@ echo "== oracle37 (estructura del día, B1, Acción Extra)"; node test/oracle37.
 echo "== oracle38 (activos Extra/Documentación, bidón, Bones)"; node test/oracle38.js | tail -4
 echo "== oracle39 (quién decide por Sandra/Costa)"; node test/oracle39.js | tail -4
 echo "== oracle40 (efectos exactos de contactos/Fixers/activos, Claws, misiones, Costa)"; node test/oracle40.js | tail -4
+echo "== oracle41 (contactos finales con Esposas, bono de grupos, llaves, reinicio diario)"; node test/oracle41.js | tail -4
+echo "== oracle42 (Costa SH, losetas finales, detenidos, K1.2, Mr.V, Kitty, contactos, equipo)"; node test/oracle42.js | tail -4
 echo "== render del mod (162 archivos)"; [ -f ui/dist/index.html ] && python3 tools/render_audit.py ui/dist/index.html | tail -1
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2
