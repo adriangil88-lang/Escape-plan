@@ -241,3 +241,7 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 ## Auditoría nº18: barrido de avisos y revisión estática de costes (Da Silva)
 - `oracle14` (cobertura de avisos de acciones automáticas) con 40 semillas nuevas × 60 partidas: limpio tras la corrección de la nº17.
 - Revisión estática de todos los pagos (`money -=`): todos pasan por `K.cost` (Da Silva: «todos los costes aumentan en $1k») salvo el pago de $3k a Costa. **Corregido:** con Da Silva se pagan $4k (aviso y cobro) y, si no se tiene, 2 Heridas; antes se cobraba $3k y oracle13 lo toleraba con una excepción. oracle13 ahora exige el importe exacto y oracle35 lo fija con casos fijos. Decisión por filosofía de diseño (el pago a Costa es un coste); si prefieres lo contrario, es una línea en `turn.js` (`resolveAvoid`).
+
+## Auditoría nº19: 4.ª tanda de mutación (semilla 9, índices 330-495) + oracle36
+- 166 mutantes: 129 detectados, 37 supervivientes. Clasificados: equivalentes/código muerto (city.js bucles de 6 lados, hash core.js, shuffle), heurísticas de distancia de la IA (turn.js:155/165/173), textos de aviso, filtros de Sandra/Costa que no cambian el resultado observable.
+- **Hueco real encontrado:** el mutante de endgame.js:60 (`winners.length > 1` → `> 2`) sobrevivía: ningún oráculo probaba un desempate con EXACTAMENTE 2 empatados a puntos con dinero distinto. Nuevo `test/oracle36.js` (desempates con 2 empatados, detenido que no gana, victoria compartida); mata ese mutante. El motor era correcto.
