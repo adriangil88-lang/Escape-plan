@@ -294,5 +294,5 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 ## Auditoría nº29 — oracle47 (Negocios, Casas Seguras, bonificaciones de grupo)
 - Envuelve los pasos `bizCube`/`shCube` y verifica cada visita en partidas reales de 2 a 5 jugadores: primera visita, −1 cubo de Ingresos, cubo anotado, Ingreso inmediato (= K.income) o dinero diferido, cierre con 2 visitas (1-3 jug.) o 3 (4-5). Llave de Casa Segura: colores disponibles, espacio correcto, boca arriba, −1 de la casa.
 - Bonificaciones: una sola vez por grupo, solo con el grupo/las 3 Casas visitados; opciones exactas (Disco si hay reserva, Activo si hay bloqueados, si no «skip»); Negocios + Activo = −1 notoriedad, Casas + Activo = +Ingreso; casos sintéticos (grupo incompleto, mezclado, ya cobrado, prioridad del grupo sobre las Casas, sin discos ni Activos).
-- 9 semillas, ~4.500 comprobaciones, 0 fallos. Batería 531001: 31/31. Sin fallos del motor.
+- 9 semillas, ~4.500 comprobaciones, 0 fallos. Batería 531001: 31/31 (el oracle47 dio 1 falso positivo en la batería: el fin de día reinicia los cubos de notoriedad; corregido cortando la cola, y la sustitución de loseta al desbloquear un Activo puede dar +1 notoriedad). Sin fallos del motor.
 - Mutación: sin notoriedad, sin Ingreso, Casas con 2, Ingreso +1, cierre tardío, Casa visitable otra vez: todos mueren.

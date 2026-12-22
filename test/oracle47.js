@@ -6,6 +6,7 @@ const n = Number(process.argv[2] || 20), seed0 = Number(process.argv[3] || 1);
 let ok = 0, bad = 0; const cov = {}; const cv = (k) => cov[k] = (cov[k] || 0) + 1; const T = (nm, got, exp) => { if (JSON.stringify(got) === JSON.stringify(exp)) ok++; else { bad++; if (bad < 25) console.log('FALLO', nm, 'obtenido', JSON.stringify(got), 'esperado', JSON.stringify(exp)); } };
 const lcg = (s) => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
 const GROUPS = [['casino', 'bar', 'restaurant'], ['gym', 'nightclub', 'art']]; const SH = ['sh1', 'sh2', 'sh3'];
+const gain = (c) => { c = { ...c }; if (c.bottom > 0) { c.bottom--; c.red++; } else if (c.blue > 0) { c.blue--; c.bottom++; } return c; };
 const lose = (c) => { c = { ...c }; if (c.bottom > 0) { c.bottom--; c.blue++; } else if (c.red > 0) { c.red--; c.bottom++; } return c; };
 const special = (P) => P.power === 'mrv' || (P.mission && P.mission.revealed && P.mission.card === 'B2');
 // --- envolver los pasos de cubo para verificar la visita con el estado exacto antes/después
@@ -22,10 +23,10 @@ function bonus(S) {
   const p = S.pending, P = S.players[p.player], w = p.which; const g = w.t === 'biz' ? w.g : 's'; const key = S.__gid + ':' + P.id + ':' + w.t + g; nb[key] = (nb[key] || 0) + 1; T('bonus: una sola vez por grupo', nb[key], 1);
   if (w.t === 'biz') { T('bonus negocios: todo visitado', GROUPS[w.g].every(b => P.vis.biz[b]), true); T('bonus negocios: no cobrado antes', !P.vis.bonusBiz[w.g], true); } else { T('bonus casas: todas visitadas', SH.every(s => P.vis.sh[s]), true); T('bonus casas: no cobrado antes', !P.vis.bonusSh, true); }
   const locked = E.lockedAssets(P).length; const exp = [].concat(S.discSupply > 0 ? ['disc'] : [], locked ? ['unlock'] : []); T('bonus: opciones exactas', E.options(S).map(o => o.a).sort(), (exp.length ? exp : ['skip']).sort());
-  for (const o of E.options(S)) { const C = K.clone(S); const Pc = C.players[p.player]; E.act(C, o); cv('bonus_' + w.t + '_' + o.a);
+  for (const o of E.options(S)) { const C = K.clone(S); const Pc = C.players[p.player]; C.q.length = 0; E.act(C, o); cv('bonus_' + w.t + '_' + o.a);
     T('bonus: marcado', w.t === 'biz' ? Pc.vis.bonusBiz[w.g] : Pc.vis.bonusSh, true);
     if (o.a === 'disc') T('bonus disco: +1 disco, -1 reserva', [Pc.discs - P.discs, S.discSupply - C.discSupply], [1, 1]);
-    if (o.a === 'unlock' && !special(P)) { if (w.t === 'biz') { T('bonus negocios activo: -1 notoriedad', Pc.cb, lose(P.cb)); T('bonus negocios: sin dinero', Pc.money, P.money); } else { T('bonus casas activo: +Ingreso', Pc.money - P.money, K.income(P)); T('bonus casas: notoriedad igual', Pc.cb, P.cb); } } } }
+    if (o.a === 'unlock' && !special(P)) { if (w.t === 'biz') { T('bonus negocios activo: -1 notoriedad (+1 si el Activo sustituye una loseta)', [JSON.stringify(lose(P.cb)), JSON.stringify(gain(lose(P.cb)))].includes(JSON.stringify(Pc.cb)), true); T('bonus negocios: sin dinero', Pc.money, P.money); } else { T('bonus casas activo: +Ingreso', Pc.money - P.money, K.income(P)); T('bonus casas: notoriedad igual (+1 si el Activo sustituye una loseta)', [JSON.stringify(P.cb), JSON.stringify(gain(P.cb))].includes(JSON.stringify(Pc.cb)), true); } } } }
 function takeKey(S) { const p = S.pending, ks = S.shKeys[p.id]; const opts = E.options(S); T('llave: colores disponibles', opts.map(o => o.color).sort(), [...new Set(ks)].sort());
   for (const o of opts) { const C = K.clone(S); const Pc = C.players[p.player]; E.act(C, o); cv('key'); const i = Number(p.id[2]) - 1; T('llave: en su espacio, boca arriba', Pc.keys[i] && [Pc.keys[i].color, Pc.keys[i].used], [o.color, false]); T('llave: -1 de la casa', C.shKeys[p.id].length, ks.length - 1); } }
 // Casos sintéticos de la bonificación (turnEnd): cuándo se ofrece y cuándo no
