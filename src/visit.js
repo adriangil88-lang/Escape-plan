@@ -322,6 +322,7 @@ DEC.exit_closed = {
   },
 };
 STEP.exitChoose = {
+  announce: (S, a) => new Set(a.drawn).size === 1 ? `Salida ${a.id}: las losetas robadas son idénticas (valor ${a.drawn[0]}); no hay nada que elegir, se toma esa y las demás vuelven a la pila barajadas.` : null,
   run(S, a) {
     const vals = [...new Set(a.drawn)];
     if (vals.length === 1) { finishExit(S, a, vals[0]); return; }
