@@ -258,3 +258,8 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 - 52 mutantes: 38 detectados, 14 supervivientes: equivalentes (`cuffOn` `j<=idx` con la casilla ya ocupada por las Esposas, `leftmostEmptyContact`, `shuffle`, guardas de seguridad, `timeMarker`), heurísticas de la IA, RNG, setup de jugadores.
 - **Hueco real del oráculo (motor correcto):** `moverFor` (quién decide por Sandra/Costa al cruzar: el otro humano; si solo hay uno, ese; huidos/detenidos no cuentan; sin humanos activos, el primero). Nuevo `test/oracle39.js` (8 comprobaciones); el mutante `||`→`&&` ahora muere.
 - Con las 7 tandas (semilla 9, índices 0-880) ya no quedan puntos de mutación sin clasificar.
+
+## Auditoría nº23: nuevos operadores de mutación (`OPS2=1`: `===`→`!==`, true/false, `break;`/`continue;` eliminados, `.some`/`.every`, `+`/`-`, Math.min/max) + oracle40
+- 739 puntos nuevos; probados 300 (semilla 5): 196 detectados, 104 supervivientes (muchos equivalentes: textos de aviso, caídas de `case` inofensivas, heurísticas de distancia de la IA, hash/RNG).
+- **Huecos reales del oráculo (motor correcto):** el efecto exacto y aislado de cada Contacto/Fixer/Activo (Teléfono, Disfraz, Documentación, Caja fuerte +ingresos, Almacén, Medevac con loseta abandonada, Espía 1/2/3, Médico, Informante, Moto acuática, Curar), las opciones sin duplicados de cada contacto, Claws (base + n fichas, pago n×$2k), misiones sin revelar al empezar, `S.over` al acabar, elección de Cajón/Salida (fichas iguales → sin decisión), puntuación completa de Teniente Costa y habilidad de misión «tomar contacto». Nuevo `test/oracle40.js` (119 comprobaciones); los mutantes correspondientes mueren.
+- Pendientes de clasificar (OPS2, índices 300-738): quedan para una próxima tanda.
