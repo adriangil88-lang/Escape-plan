@@ -272,3 +272,8 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 ## Auditoría nº25: soak de 2 semillas + oracle43 (movimiento en Viaje)
 - Batería completa con semillas 481001 y 481002 (40 partidas cada una, en paralelo): 31/31 limpias las dos.
 - Nuevo `test/oracle43.js`: en cada decisión de Viaje de partidas reales IA-vs-IA se aplica CADA opción sobre una copia y se comprueba el efecto exacto: paso (pasos +1, recorrido +1, destino, 0-1 PM, loseta abandonada ⇔ cambio de loseta), Metro (+1 PM solo la 1.ª vez, abandona la loseta), Helipuerto (−1 PM, abandona la loseta), Bidón (+1 PM, −1 bidón del jugador, +1 en la tienda) y Cancelar (vuelve a la loseta inicial). ~10 000 comprobaciones en 8 partidas; los mutantes de `turn.js` (metro/helipuerto/paso) ahora mueren. Sin fallos del motor.
+
+## Auditoría nº26 — oracle44 (fase Evitar policías)
+- Partidas reales IA-vs-IA; en cada decisión de Evitar se aplica cada opción sobre una copia: sale exactamente 1 policía (Scar, mab3, Escudo, Equipo, Doble) o toda la loseta (Luchador, Boxeador, Ninja, Coche, Activos) sin tocar nunca a Costa ($); pago exacto (Scar $2k + bidón a la tienda, contactos con coste, conservar +$2k, Da Silva +$1k), Equipo/mab3 gratis y girados.
+- 5 semillas, ~7.600 comprobaciones, 0 fallos. Batería 501001: 31/31. Sin fallos del motor.
+- Mutación: splice(i,2) muere (27 fallos). Límite documentado: "la loseta entera también se llevaría a Costa" no muere porque Costa casi nunca coincide con un contacto de loseta en partida; el pago de Costa lo cubren oracle13/35.

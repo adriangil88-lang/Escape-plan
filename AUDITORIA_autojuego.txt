@@ -86,3 +86,5 @@ Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones
 [22-dic-2026] Auditoría nº23: operadores nuevos de mutación (300 de 739); nuevo oracle40 (119 comprobaciones de efectos exactos); sin fallos de motor.
 [22-dic-2026] Auditoría nº24: OPS2 completo (739 puntos); nuevos oracle41 (52) y oracle42 (38); sin fallos de motor.
 [22-dic-2026] Auditoría nº25: soak 2 semillas 31/31; nuevo oracle43 (movimiento en Viaje, ~10k comprobaciones); sin fallos de motor.
+
+Auditoría nº26: oracle44 (Evitar policías, ~7.600 comprobaciones, 0 fallos); batería 501001 31/31.
