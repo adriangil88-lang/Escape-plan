@@ -106,5 +106,12 @@ for (const [step, a0] of [['exitChoose', { id: 1, pid: 0 }], ['lockerChoose', { 
   // cadena N=2 tras elegir: el segundo desbloqueo automático vuelve a ser un paso anunciado
   S.q.length = 0; S.pending = null; PH.requestUnlock(S, 0, 2); E.advance(S); E.act(S, E.options(S).find(o => o.id === 'heal')); T('tras elegir con N=2 queda un paso unlockN pendiente o ya resuelto', E.lockedAssets(P).length <= 1, true);
 }
+
+// ---- Costa: pagar $3k para «escapar» de él; con Da Silva todos los costes +$1k (pág. 22 del reglamento + poder) ----
+for (const [power, money, paid, wounds] of [[null, 2, 0, 2], [null, 3, 3, 0], [null, 9, 3, 0], ['dasilva', 3, 0, 2], ['dasilva', 4, 4, 0]]) {
+  const S = toTravel(6); const P = S.players[S.pending.player]; const Tn = S.turn; P.power = power; P.money = money; P.wounds = { green: 3, red: 0 }; P.cuffs = 0; Tn.pid = P.id; Tn.av = { list: [{ cell: 1, t: '$', id: 1 }] }; S.pending = null; S.q.length = 0; E.STEP.resolveAvoid.run(S, {});
+  let g = 0; while (S.pending && g++ < 5) E.act(S, E.options(S)[0]); T(`Costa ${power || 'normal'} $${money}k`, [money - P.money, P.wounds.red + 2 * P.cuffs], [paid, wounds]);
+  const an = E.STEP.resolveAvoid.announce; if (an) { Tn.av = { list: [{ cell: 1, t: '$', id: 1 }] }; T(`aviso Costa ${power || 'normal'}`, an(S).includes('$' + (power === 'dasilva' ? 4 : 3) + 'k'), true); }
+}
 console.log('ok', ok, 'fallos', bad); for (const f of fails.slice(0, 20)) console.log('  ✗', f);
 process.exit(bad ? 1 : 0);

@@ -28,10 +28,10 @@ E.STEP.avoidAsk.run = function (S, a) { const T = S.turn;
   return _aa.call(this, S, a); };
 const _rv = E.STEP.resolveAvoid.run;
 E.STEP.resolveAvoid.run = function (S, a) { const T = S.turn; const P = S.players[T.pid]; const list = T.av.list.slice(); const m0 = P.money, w0 = P.wounds.red + 2 * P.cuffs, cu0 = P.cuffs; _rv.call(this, S, a); Cv('resolver'); { let gd = 0; while (S.pending && S.pending.kind === 'cuff_asset' && gd++ < 12) { const q = S.pending; S.pending = null; E.DEC.cuff_asset.apply(S, E.DEC.cuff_asset.options(S, q)[0], q); } }
-  const costa = list.filter(e => e.t === '$').length, others = list.length - costa; let expW = others, expM = 0; if (costa) { if (m0 >= 3) expM = 3; else expW += 2; }
+  const costa = list.filter(e => e.t === '$').length, others = list.length - costa; let expW = others, expM = 0; { const pr = P.power === 'dasilva' ? 4 : 3; let mm = m0; for (let i = 0; i < costa; i++) { if (mm >= pr) { mm -= pr; expM += pr; } else expW += 2; } } // Da Silva: todos los costes +$1k (también el pago a Costa)
   const w = P.wounds.red + 2 * P.cuffs - w0; const lleno = P.cuffs >= 5 || S.players.reduce((n, q) => n + q.cuffs, 0) >= 10;
   if (w !== expW && !(lleno && w < expW)) V('EVITAR: 1 herida por cada policía no evitado (Costa: $3k o 2 heridas)', `lista ${list.map(e => e.t)} heridas ${w} esperado ${expW}`);
-  if (m0 - P.money !== expM && !(P.power === 'dasilva')) V('EVITAR: pagar $3k a Costa', `${m0 - P.money} vs ${expM}`);
+  if (m0 - P.money !== expM) V('EVITAR: pagar $3k a Costa ($4k con Da Silva)', `${m0 - P.money} vs ${expM}`);
   if (costa) Cv('costa-3k'); if (list.some(e => e.t === '*')) Cv('sandra-cuenta'); };
 let games = 0, steps = 0;
 for (let g = SEED0; g < SEED0 + N; g++) {

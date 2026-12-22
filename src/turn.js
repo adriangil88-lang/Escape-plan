@@ -305,12 +305,12 @@ STEP.resolveAvoid = {
   announce(S) {
     const T = S.turn; const l = T.av.list; if (!l.length) return null;
     const w = l.filter(e => e.t !== '$').length, costa = l.some(e => e.t === '$');
-    return `No logras evitar ${w} policía(s): sufres ${w} herida(s)` + (costa ? ' y debes pagar $3k al Teniente Costa (si no puedes, 2 heridas más).' : '.');
+    return `No logras evitar ${w} policía(s): sufres ${w} herida(s)` + (costa ? ` y debes pagar $${K.cost(S.players[S.turn.pid], 3)}k al Teniente Costa (si no puedes, 2 heridas más).` : '.');
   },
   run(S) {
     const T = S.turn; const P = S.players[T.pid];
     let w = 0;
-    for (const e of T.av.list) { if (e.t === '$') { if (P.money >= 3) P.money -= 3; else w += 2; } else w++; }
+    for (const e of T.av.list) { if (e.t === '$') { const c3 = K.cost(P, 3); if (P.money >= c3) P.money -= c3; else w += 2; } else w++; }
     if (w) { E.takeWound(S, P, w); log(S, `${P.name} sufre ${w} herida(s)`); }
     T.av.list = [];
     pushFront(S, { s: 'afterAvoid', a: {} });
