@@ -296,3 +296,9 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 - Bonificaciones: una sola vez por grupo, solo con el grupo/las 3 Casas visitados; opciones exactas (Disco si hay reserva, Activo si hay bloqueados, si no «skip»); Negocios + Activo = −1 notoriedad, Casas + Activo = +Ingreso; casos sintéticos (grupo incompleto, mezclado, ya cobrado, prioridad del grupo sobre las Casas, sin discos ni Activos).
 - 9 semillas, ~4.500 comprobaciones, 0 fallos. Batería 531001: 31/31 (el oracle47 dio 1 falso positivo en la batería: el fin de día reinicia los cubos de notoriedad; corregido cortando la cola, y la sustitución de loseta al desbloquear un Activo puede dar +1 notoriedad). Sin fallos del motor.
 - Mutación: sin notoriedad, sin Ingreso, Casas con 2, Ingreso +1, cierre tardío, Casa visitable otra vez: todos mueren.
+
+## Auditoría nº30 — oracle48 (Heridas y Esposas)
+- Envuelve `E.takeWound` en partidas reales de 2 a 5 jugadores y compara cada resolución con un modelo independiente: Verde→Rojo; con Verde vacío, Esposa (máx. 5 por jugador y 10 en total) y Rojo→Verde; varias Heridas una a una; 3 cubos siempre; cartas de Esposa = P.cuffs; un Contacto nunca se pierde (queda cubierto); Activos perdidos ≤ Esposas nuevas; decisión `cuff_asset` (conservar/descartar) verificada tras resolverse.
+- Casos sintéticos exactos: ejemplo del libro (Claws, 3 rojas + 3 heridas → 1 verde, 2 rojas, 2 esposas), 4 y 7 heridas, 5 Esposas (sin sexto espacio), reserva de 10 agotada, Esposa sobre Contacto, Esposa sobre Activo con y sin huecos.
+- 8 semillas, ~9.500 comprobaciones, 0 fallos. Batería 541001: 31/31. Sin fallos del motor.
+- Mutación: tope 6, reserva 11, primer verde, espacio equivocado: todos mueren.
