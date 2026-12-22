@@ -80,3 +80,4 @@ Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones
 [21-dic-2026] Auditoría nº17: pasada multi-semilla (6x40 partidas): corregido el desbloqueo automático sin aviso (unlockN).
 [22-dic-2026] Auditoría nº18: Costa cobra $4k con Da Silva (todos los costes +$1k); barrido de avisos oracle14 limpio (40 semillas).
 [22-dic-2026] Auditoría nº19: 166 mutantes (129 detectados); nuevo oracle36 de desempates de 2; sin fallos de motor.
+[22-dic-2026] Auditoría nº20: 166 mutantes (130 detectados); nuevo oracle37 (estructura del día, B1 extra); sin fallos de motor.

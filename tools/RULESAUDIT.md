@@ -245,3 +245,7 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 ## Auditoría nº19: 4.ª tanda de mutación (semilla 9, índices 330-495) + oracle36
 - 166 mutantes: 129 detectados, 37 supervivientes. Clasificados: equivalentes/código muerto (city.js bucles de 6 lados, hash core.js, shuffle), heurísticas de distancia de la IA (turn.js:155/165/173), textos de aviso, filtros de Sandra/Costa que no cambian el resultado observable.
 - **Hueco real encontrado:** el mutante de endgame.js:60 (`winners.length > 1` → `> 2`) sobrevivía: ningún oráculo probaba un desempate con EXACTAMENTE 2 empatados a puntos con dinero distinto. Nuevo `test/oracle36.js` (desempates con 2 empatados, detenido que no gana, victoria compartida); mata ese mutante. El motor era correcto.
+
+## Auditoría nº20: 5.ª tanda de mutación (semilla 9, índices 496-661) + oracle37
+- 166 mutantes: 130 detectados, 36 supervivientes. Clasificados: equivalentes/código muerto (`hasCuffedSlot` sin uso, bucles de 6 lados de city.js, `cuffOn`/Asset-slice sin efecto observable), heurísticas de distancia de la IA, contadores de seguridad, RNG, textos de aviso.
+- **Huecos reales del oráculo (motor correcto):** (1) ningún oráculo exigía que los Ingresos se paguen solo al empezar los días 2 y 3 (mutante `S.day > 2` sobrevivía); (2) el contador diario de Acciones Extra (misión B1.1: 2 en el mismo día) no tenía prueba exacta (+2 por uso sobrevivía). Nuevo `test/oracle37.js` (12 comprobaciones: pasos de cada día, B1 con 0/1/2/3 extras, +1 por uso, reinicio diario); ambos mutantes ahora mueren.
