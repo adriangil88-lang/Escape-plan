@@ -118,7 +118,7 @@ STEP.offerFixer = {
   run(S, a) { const P = S.players[a.pid]; if (!fixerOpts(S, P).length) return; S.pending = { kind: 'buy_fixer', player: P.id }; },
 };
 function fixerOpts(S, P) {
-  const r = [];
+  const r = []; if (!placeOpts(P, { t: 'fixer' }).length) return r; // sin Espacio de Objeto disponible no se puede colocar la loseta (pág. 15): no se compra
   for (const id of S.fixers) { const f = D.FIXERS.find(x => x.id === id); if (P.money >= K.cost(P, f.cost)) r.push({ a: 'fixer', id }); }
   return r;
 }
@@ -219,7 +219,7 @@ STEP.offerEquip = {
   },
 };
 function equipOpts(S, P, bought) {
-  const r = [];
+  const r = []; if (!placeOpts(P, { t: 'equip' }).length) return r; // sin Espacio de Objeto disponible no se puede colocar la loseta (pág. 15): no se compra
   for (const id of Object.keys(D.EQUIP)) if (S.equip[id] > 0 && !bought.includes(id) && P.money >= K.cost(P, D.EQUIP[id].cost)) r.push({ a: 'buy', id });
   return r;
 }

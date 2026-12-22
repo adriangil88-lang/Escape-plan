@@ -89,3 +89,4 @@ Auditoría nº11 (21-12-2026): oracle29 (Upgrade Pack oficial, 32 comprobaciones
 
 Auditoría nº26: oracle44 (Evitar policías, ~7.600 comprobaciones, 0 fallos); batería 501001 31/31.
 Auditoría nº27: oracle45 (Hospital/Iglesia/Clínica, ~3.200 comprobaciones, 0 fallos); batería 511001 31/31.
+Auditoría nº28: oracle46 (Tienda) + corrección: sin Espacio de Objeto no se ofrece comprar; batería 521001 31/31.
