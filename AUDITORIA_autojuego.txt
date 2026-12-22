@@ -92,3 +92,4 @@ Auditoría nº27: oracle45 (Hospital/Iglesia/Clínica, ~3.200 comprobaciones, 0 
 Auditoría nº28: oracle46 (Tienda) + corrección: sin Espacio de Objeto no se ofrece comprar; batería 521001 31/31.
 Auditoría nº29: oracle47 (Negocios/Casas Seguras/bonificaciones, ~4.500 comprobaciones, 0 fallos); batería 531001 31/31.
 Auditoría nº30: oracle48 (Heridas y Esposas, ~9.500 comprobaciones, 0 fallos); batería 541001 31/31.
+Auditoría nº31: oracle49 (Acción Descansar, ~24.000 comprobaciones, 0 fallos); batería 551001 31/31.

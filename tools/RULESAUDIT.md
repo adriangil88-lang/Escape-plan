@@ -302,3 +302,9 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 - Casos sintéticos exactos: ejemplo del libro (Claws, 3 rojas + 3 heridas → 1 verde, 2 rojas, 2 esposas), 4 y 7 heridas, 5 Esposas (sin sexto espacio), reserva de 10 agotada, Esposa sobre Contacto, Esposa sobre Activo con y sin huecos.
 - 8 semillas, ~9.500 comprobaciones, 0 fallos. Batería 541001: 31/31. Sin fallos del motor.
 - Mutación: tope 6, reserva 11, primer verde, espacio equivocado: todos mueren.
+
+## Auditoría nº31 — oracle49 (Acción Descansar)
+- Partidas reales de 2 a 5 jugadores; en cada decisión de turno clona y aplica «Descansar» y comprueba: se ofrece solo con la ficha por el lado sol y máx. 1 vez al día; ficha a la luna; todos los Contactos y Equipos usados vuelven, Primeros Auxilios vuelve; Fixers, llaves y Activos desbloqueados NO se reinician; dinero y heridas iguales; se desbloquea exactamente 1 Activo bloqueado (al espacio de Activo libre; si ya hay 6, se descarta); sin Activos bloqueados no pasa nada; «pass» solo si no hay otra opción.
+- Lady T.: refrescar Fixer verificado (opciones exactas con $1k + coste, pago exacto, Da Silva +$1k).
+- 6 semillas, ~24.000 comprobaciones, 0 fallos. Batería 551001: 31/31. Sin fallos del motor.
+- Mutación: Descansar siempre, no devolver Primeros Auxilios, sin desbloqueo, devolver Fixers, excluir contactos de estrella: todos mueren.
