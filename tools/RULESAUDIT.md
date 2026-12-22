@@ -277,3 +277,10 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 - Partidas reales IA-vs-IA; en cada decisión de Evitar se aplica cada opción sobre una copia: sale exactamente 1 policía (Scar, mab3, Escudo, Equipo, Doble) o toda la loseta (Luchador, Boxeador, Ninja, Coche, Activos) sin tocar nunca a Costa ($); pago exacto (Scar $2k + bidón a la tienda, contactos con coste, conservar +$2k, Da Silva +$1k), Equipo/mab3 gratis y girados.
 - 5 semillas, ~7.600 comprobaciones, 0 fallos. Batería 501001: 31/31. Sin fallos del motor.
 - Mutación: splice(i,2) muere (27 fallos). Límite documentado: "la loseta entera también se llevaría a Costa" no muere porque Costa casi nunca coincide con un contacto de loseta en partida; el pago de Costa lo cubren oracle13/35.
+
+## Auditoría nº27 — oracle45 (Hospital, Iglesia, Clínica)
+- Partidas reales IA-vs-IA. Hospital: opciones legales exactas ($1k/$3k/$6k = 1/2/3 heridas, +$1k Da Silva), pago, rojas→verdes y +1 notoriedad después (cubos abajo/rojo/azul recalculados a mano). Iglesia: $1k (+Da Silva) y −1 notoriedad; "no" no cambia nada. Clínica: curar 1 herida gratis.
+- La cadena se corta en `turnEnd` para no mezclar ingresos/actualización de la pista (que reinicia los cubos). Se excluyen Mr.V y misión B2 (alteran la notoriedad).
+- 6 semillas, ~3.200 comprobaciones, 0 fallos. Batería 511001: 31/31. Sin fallos del motor.
+- Mutación: coste 2 heridas, notoriedad +2, Iglesia −2, Clínica cura 2: mueren. Hospital 3 heridas por $5k solo muere con más partidas (caso raro: exactamente $5k).
+- Límite: el +1 notoriedad por otros jugadores en Clínica/Iglesia lo cubren oracle27-29 y los otros oráculos de visita, no este.
