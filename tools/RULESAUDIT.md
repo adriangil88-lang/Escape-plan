@@ -308,3 +308,9 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 - Lady T.: refrescar Fixer verificado (opciones exactas con $1k + coste, pago exacto, Da Silva +$1k).
 - 6 semillas, ~24.000 comprobaciones, 0 fallos. Batería 551001: 31/31. Sin fallos del motor.
 - Mutación: Descansar siempre, no devolver Primeros Auxilios, sin desbloqueo, devolver Fixers, excluir contactos de estrella: todos mueren.
+
+## Auditoría nº32 — oracle50 (Tomar un Contacto, pág. 13)
+- Partidas reales de 2 a 5 jugadores + casos sintéticos. En cada `contact_pick`: opciones exactas con modelo propio de huecos (espacio sin Contacto ni Activo ni Esposa; los Activos se reordenan: primeros a+1 espacios libres si hay uno vacío de verdad); A) caja, B) espacio vacío (sin Contacto ni Activo perdido, sin notoriedad), C) sustituir un Contacto propio aunque haya hueco (+1 notoriedad); la carta sale de la exposición y se roba la superior del mazo (si está vacío no se roba). Preparación: 7 cartas en exposición, 33 (+1 Gas Can) en total.
+- Sintéticos: mazo vacío, 5 contactos (sin B), 2 Activos en los 2 espacios no-Contacto (sin B), 1 Activo + 1 vacío (B en 2 sitios), Esposas.
+- 6 semillas, ~22.000 comprobaciones, 0 fallos. Batería 561001: 31/31. Sin fallos del motor.
+- Mutación: sin notoriedad al sustituir, robar tras devolver a la caja, sustituir solo sin hueco, tope de hueco ±1: todos mueren.
