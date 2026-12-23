@@ -324,3 +324,7 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 - Envuelve `partStart`, `startTurn`, `botTurn`, `adjustNoto` y `night_offer` en partidas reales de 1 a 5 jugadores: Mañana/Tarde/Tarde-noche = 1 turno de cada jugador activo, sin repetir y en orden de turno; Noche y Alba = turno opcional que exige gastar 1 disco TENIDO antes de empezar esa parte (−1 en el jugador, +1 en la reserva; «no usar» no cambia nada); actualización de notoriedad 1 vez por parte; 5 partes por día; 3 a 5 turnos al día para quien no escapa ni es arrestado; la partida termina y no pasa del día 3.
 - 6 semillas, ~6.000 comprobaciones, 0 fallos. Batería 581001: 31/31. Sin fallos del motor.
 - Mutación: ofrecer Noche sin discos, Noche obligatoria, no gastar el disco: los tres mueren.
+
+## Auditoría nº35 — oracle53 (estructura del día, fases 1-6)
+- Partidas reales de 1-5 jugadores: orden exacto de fases por día (Ingresos sólo días 2-3, Patrulla, Ciudad, Orden de turno, 5 partes, Cambio de día); ingreso = nº de cubos (+3 Da Silva, +5 misión K2.1) y bots/huidos/arrestados no cobran; Patrulla 2+2+1 cartas con el mazo de 5 (1,1,2,2,3,3 menos una), salida bloqueada ⇔ 2 cartas; Cambio de día: lunas → sol, día+1, parte 0; máx. 3 días y fin de partida.
+- 6 semillas, ~4.200 comprobaciones, 0 fallos. Batería 591001: 31/31. 5 de 6 mutaciones mueren; la 6.ª (robar 1 carta el día 3 en vez de «las restantes») es equivalente: el mazo siempre tiene 1 carta ese día.
