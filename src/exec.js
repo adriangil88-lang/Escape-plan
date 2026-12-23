@@ -150,7 +150,7 @@ function execOptions(S, P, stage) {
 
 function gangAbilityOpts(S, P, stage) {
   const r = [];
-  r.push({ ab: 'noto' }); // perder 1 notoriedad (cualquier momento)
+  if (P.cb.bottom + P.cb.red > 0) r.push({ ab: 'noto' }); // perder 1 notoriedad (cualquier momento); sin cubos que mover («you cannot lose any more Notoriety this turn») la habilidad no se ofrece, igual que el Informante
   if (stage === 'travel' && S.turn.mp >= 1 && hasHelipad(S, P, K.cellOfKey(S.turn.pos)) && !S.turn.noMove) { // pág. 19: «spend 1 MP to move to any Location or Land space…»
     for (const d of heliDestinations(S, P, S.turn.pos, S.turn.mp - 1)) r.push({ ab: 'heli', to: d });
   }
