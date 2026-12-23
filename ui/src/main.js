@@ -18,7 +18,7 @@ import * as MOD from './mod.js';
 const A = X.A;
 const ES = { extra:'Robar extra', lose:'Perder 1 de notoriedad', gain:'Ganar 1 de notoriedad y recibir una Herida', none:'No perder notoriedad y recibir una Herida', refresh:'Refrescar Fixer', mabcontact:'Tomar un Contacto (misión)', scar:'Scar: pagar $2k y descartar bidón para evitar un policía', mab3:'Evitar un policía (misión)', shield:'Evitar un policía (activo con escudo)', mab2heli:'Helipuerto como helicóptero (misión)', rest:'Descansar (recuperar cartas usadas)', move:'Moverse', pass:'Pasar', exec:'Acción ejecutiva', ok:'OK', yes:'Sí', no:'No', skip:'Saltar', pay:'Pagar', use:'Usar disco extra', done:'Terminar', end:'Terminar movimiento', escape:'¡Escapar!', gas:'Gastar bidón de gasolina', cancel:'Cancelar movimiento', income:'Cobrar' };
 Object.assign(ES, { endTurn:'Terminar el turno', firstaid:'Usar Primeros Auxilios (curar 1 herida)', disc:'Tomar un disco de Acción Extra', unlock:'Desbloquear un Activo (bonificación de grupo)', tile:'Coger Contactos de la pila de la Salida (en vez de ingresos)', income:'Cobrar los ingresos' });
-const TN = { F: 'Frente', C: 'Centro', S: 'Sur' };
+const TN = { F: 'Frente', C: 'Centro', S: 'Sur', '*': 'Sandra', '$': 'Costa' };
 const KIND = { bonus:'Bonificación de grupo', turn_end:'Fin de turno', pick_power:'Elige tu poder', mrv:'Mr.V: Casa Segura', claws:'Claws: losetas adicionales', refresh_fixer:'Lady T.: refrescar Fixer', mission_pick:'Misión cumplida: elige habilidad', place_tile:'Colocar loseta', pick_biz:'Elige un negocio', pick_sh:'Elige una casa segura', turn:'Tu turno', choose_asset:'Elige un activo', cuff_asset:'Esposas: ¿qué activo pierdes?', travel:'Movimiento', avoid:'Evitar policías', opt:'Decisión', contact_pick:'Contactos', night_offer:'¿Usar acción nocturna?', move_police:'Mueve un policía', unlock_offer:'¿Desbloquear un activo?', buy_equip:'Comprar equipo', open_locker:'Taquilla', locker_choose:'Elige botín', place_item:'Colocar objeto', take_key:'Elige llave', buy_fixer:'Comprar apaño', hospital:'Hospital', exit_closed:'Salida cerrada', exit_choose:'Salida' };
 let S = null, humanSeats = [], busy = false, lastDay = null;
 // ---------- escena ----------
@@ -180,7 +180,7 @@ function detalle(o, kind) {
   if (o.from != null && o.to != null) x.push(`casilla ${o.from} → ${o.to}`);
   else if (o.to != null && nodes()[o.to]) x.push(`destino ${nodes()[o.to].key}`);
   if (o.cell != null) x.push(`casilla ${o.cell}`);
-  if (o.t && TN[o.t]) x.push(`policía ${TN[o.t]}`);
+  if (o.t && TN[o.t]) x.push(o.t === '*' || o.t === '$' ? `objetivo ${TN[o.t]}` : `policía ${TN[o.t]}`);
   if (o.a === 'end' && o.key) x.push('abriendo con ' + keyTxt(o.key));
   if (o.slot != null && (o.a === 'contact' || o.a === 'equip' || o.a === 'fixer')) x.push('hueco ' + (o.slot + 1));
   if (o.a === 'gang' && o.at) x.push('casilla ' + K.cellOfKey(o.at));
@@ -199,6 +199,7 @@ function labelBase(o, kind) {
     case 'equip': return 'Equipo: ' + nm(P.items[o.slot] && P.items[o.slot].id);
     case 'fixer': return 'Apaño: ' + nm(o.id || (P.items[o.slot] && P.items[o.slot].id));
     case 'gang': { let d = null; try { d = K.locDesc(S, o.at); } catch (e) {} return 'Banda (' + nm(d && (d.id || d.kind)) + '): ' + ({ noto: 'perder 1 de notoriedad', heli: 'volar como el helicóptero', avoid: 'evitar los policías de una loseta' }[o.ab] || o.ab); }
+    case 'refresh': return 'Refrescar Fixer: ' + nm(P.items[o.slot] && P.items[o.slot].id) + ' (hueco ' + (o.slot + 1) + ')';
     case 'heal': return `Curar ${o.n} herida${o.n > 1 ? 's' : ''} (${[1, 3, 6][o.n - 1]}k)`;
     case 'open': return `Abrir el casillero (${nm(o.color)}) con ` + keyTxt(o.key);
     case 'lose': return o.id ? 'Descartar activo: ' + nm(o.id) : ES.lose;

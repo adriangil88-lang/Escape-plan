@@ -42,7 +42,7 @@ for (let g = SEED0; g < SEED0 + N + 160 && (g < SEED0 + N || (N >= 80 && !TODAS.
         C('opciones');
         if (typeof t !== 'string' || !t.trim()) { V('ETIQUETA: opción sin texto', `${kind} ${JSON.stringify(x)}`); continue; }
         if (BAD.test(t)) V('ETIQUETA: texto con undefined/null/NaN/[object]', `${kind} ${t}`);
-        if (!ui.ES[x.a] && !/^(power|ab|extra|contact|equip|fixer|lose|keep|asset|step|subway|heliport|place|biz|sh|buy|key|pick|police|box|slot|replace|gang|heal|open)$/.test(x.a)) V('ETIQUETA: opción sin texto en español (se vería el volcado JSON)', `${kind} a=${x.a}`);
+        if (!ui.ES[x.a] && !/^(power|ab|extra|contact|equip|fixer|lose|keep|asset|step|subway|heliport|place|biz|sh|buy|key|pick|police|box|slot|replace|gang|heal|open|refresh)$/.test(x.a)) V('ETIQUETA: opción sin texto en español (se vería el volcado JSON)', `${kind} a=${x.a}`);
         if (!MAPA.has(x.a)) { if (!labs.has(t)) labs.set(t, []); labs.get(t).push(x); } }
       for (const [t, xs] of labs) if (xs.length > 1) V('DISTINGUIBLES: dos opciones distintas con la misma etiqueta', `${kind}: «${t}» ×${xs.length} ${JSON.stringify(xs[0])} / ${JSON.stringify(xs[1])}`);
     }

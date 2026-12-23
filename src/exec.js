@@ -92,7 +92,7 @@ function execOptions(S, P, stage) {
   P.contacts.forEach((c, i) => {
     if (!c || c.t !== 'contact' || c.used) return;
     const PWm = require('./powers'); const cc = K.cost(P, c.cost);
-    const freeOk = PWm.mabFree(P, 'K1', 1), keepOk = PWm.mab(P, 'K1', 2) && spare >= cc + 2;
+    const freeOk = PWm.mabFree(P, 'K1', 1), keepOk = PWm.mab(P, 'K1', 2) && spare >= K.cost(P, c.cost + 2);
     if (spare < cc && !freeOk) return;
     const k = kindOf(c);
     const okStep = c.step === 'B' ? (inTravel || inAvoid) : c.step === 'T' ? inTravel : inAvoid;
@@ -248,7 +248,7 @@ function applyExec(S, P, act) {
   switch (act.a) {
     case 'contact': {
       const c = P.contacts[act.slot]; const k = kindOf(c);
-      if (act.free) P.mission.used = true; else pay(P, K.cost(P, c.cost) + (act.keep ? 2 : 0)); if (c.star) K.gainNoto(P, 1);
+      if (act.free) P.mission.used = true; else pay(P, K.cost(P, c.cost + (act.keep ? 2 : 0))); if (c.star) K.gainNoto(P, 1);
       log(S, `${P.name} usa el contacto ${c.id}`);
       applyContactEffect(S, P, c, k, act);
       if (!act.keep) c.used = true; // se gira DESPUÉS de resolver el efecto (también Spy 2)

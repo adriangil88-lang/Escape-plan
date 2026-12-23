@@ -37,6 +37,7 @@ echo "== oracle60 (Usar miembro de banda)"; node test/oracle60.js 10 1 | tail -2
 echo "== oracle61 (Fichas de bots visibles)"; node test/oracle61.js 6 3 | tail -2
 echo "== oracle62 (Casos de mutantes: noMove, anuncio de pago, llaves, nodos pisados)"; node test/oracle62.js 6 3 | tail -2
 echo "== oracle63 (Curar, aviso Casa Segura)"; node test/oracle63.js 6 | tail -2
+echo "== oracle64 (Enlaces de Ubicaciones entre losetas)"; node test/oracle64.js 20 3 | tail -2
 echo "== render del mod (162 archivos)"; [ -f ui/dist/index.html ] && python3 tools/render_audit.py ui/dist/index.html | tail -1
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2
