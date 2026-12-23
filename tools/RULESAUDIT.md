@@ -366,3 +366,6 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 ## Auditoría nº44 — mutación masiva de view/phases/turn (oracle62)
 255 mutantes; los supervivientes contra la batería completa se triaron. oracle62 mata: turn.js:188 (noMove tras MEDEVAC), turn.js:42 (anuncio de pago solo si ya escapó alguien), turn.js:134 equivalente (llaves solo en negocio cerrado; el `||→&&` de un solo operador es equivalente) y nodos pisados (turn.js:158 sólo se detecta parcialmente).
 LÍMITES (incluidos en el oráculo como no verificados): turn.js:158 (lista de metros para el filtro de callejón sin salida), turn.js:167 (nodos bloqueados en el grafo de distancias), phases.js:118/129 (bucle de bordes y recuento de adyacencia con la celda 0: completitud de colocaciones legales) y turn.js:162 (equivalente, iteraciones 60/61). Sin cambios en src/.
+
+## Auditoría nº45 — mutación de exec/visit/endgame/powers (semilla 4501, 40 mutantes) + oracle63
+37 muertos de 40. Supervivientes: exec.js:7 (curar con 0 heridas rojas: matado por oracle63), visit.js:26 (aviso de +notoriedad en Casa Segura con B1 ab1: matado por oracle63 tras corregir el oráculo para que aparezca una Casa Segura), endgame.js:61 (desempate con 1 solo ganador: EQUIVALENTE). Sin cambios en src/.
