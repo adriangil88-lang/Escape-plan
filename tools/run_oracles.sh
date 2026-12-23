@@ -51,6 +51,7 @@ echo "== oracle73 (Lady T., Gas Can, nombres)"; node test/oracle73.js | tail -2
 echo "== oracle74 (flags iniciales, activos en EVITAR, Metro+bidones, agua, policía)"; node test/oracle74.js | tail -2
 echo "== oracle75 (inicio de turno, disco, anuncios de visita y de evitar)"; node test/oracle75.js | tail -2
 echo "== oracle76 (Negocio/Casa Segura únicos, panel de bandas, salir del Metro)"; node test/oracle76.js | tail -2
+echo "== oracle77 (colocar objeto, Ubicación inexistente, policías sin loseta)"; node test/oracle77.js | tail -2
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2
 node test/oracle_data.js | tail -1

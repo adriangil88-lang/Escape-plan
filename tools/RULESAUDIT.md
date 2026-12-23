@@ -415,3 +415,6 @@ oracle75 cubre: banderas de inicio de turno (turn.js:49), takeDisc (engine.js:78
 
 ## Auditoría nº58 (mutación OPS2 semilla 5801, 60 mutantes; 56 muertos + 4 supervivientes)
 oracle76 cubre: pickBiz/pickSh con 1 libre sin preguntar y con ≥2 decisión con todos (phases.js:164), panel de bandas «clave=n» (view.js:68), propagación del Metro de salida en distToEnd (turn.js:171) y paso fuera de un Metro con 2 PM (turn.js:192, antes anotado como redundante: en realidad se detecta). Todos los supervivientes cubiertos, ninguno equivalente. Sin cambios en src/.
+
+## Auditoría nº59 (mutación OPS2 semilla 5901, 60 mutantes; 55 muertos + 5 supervivientes)
+oracle77 cubre: colocar loseta de objeto (visit.js:139: sin pregunta sólo si la única opción es un hueco libre; con reemplazos posibles se pregunta con todas las opciones; sin opciones se descarta), canVisit de nodo inexistente (turn.js:112) y allOfficers ignorando celdas sin loseta (exec.js:16). Equivalentes: core.js:16 (mezcla del PRNG: cualquier hash válido sirve) y setup.js:103 (`deck` de Sandra es una propiedad que nada lee). Sin cambios en src/.
