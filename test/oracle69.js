@@ -13,5 +13,12 @@ for (let g = 0; g < (Number(process.argv[2]) || 8); g++) { const rnd = lcg(g * 7
         P.contacts[0] = { ...card, t: 'contact', used: false }; P.money = 60;
         for (const nm of [true, false]) { S.turn.noMove = nm; const n = X.execOptions(S, P, 'travel').filter(o => o.a === 'contact' && o.slot === 0).length; if (nm) T(`noMove: sin ${id}`, n, 0); else if (n) pos++; } }
       P.contacts = saveC; S.turn.noMove = saveN; } }
+    if (S.pending.kind === 'travel' && S.turn && S.pending.player != null && guard % 11 === 0) { const P = S.players[S.pending.player]; const card = [...S.contactDeck, ...S.contactDisplay].find(c => c.id === 'sewer');
+      if (card && P && !P.bot) { const C = require('../src/city'); const g0 = K.G(S);
+        for (const A of Object.keys(S.city).map(Number)) for (let k = 0; k < 6; k++) { const M = C.CELLS[A].nb[k]; if (M < 0 || !S.city[M]) continue; const F = C.CELLS[M].nb[k]; if (F < 0 || !S.city[F]) continue;
+          const nd = g0.nodes.find(m => m.kind === 'land' && m.cell === A); if (!nd) continue;
+          for (const gap of [false, true]) { const c = K.clone(S); const Q = c.players[c.pending.player]; Q.contacts[0] = { ...card, t: 'contact', used: false }; Q.money = 60; c.turn.pos = nd.key; c.turn.mp = 3; c.turn.noMove = false; if (gap) delete c.city[M];
+            const gg = K.G(c); const has = X.execOptions(c, Q, 'travel').some(o => o.a === 'contact' && o.slot === 0 && o.to != null && gg.nodes[o.to] && gg.nodes[o.to].cell === F);
+            if (gap) T('Alcantarilla: no cruza una casilla vacía (hueco en la ciudad) entre las dos losetas', has, false); else if (has) pos++; } break; } } }
     const o = E.options(S); if (!o.length) break; E.act(S, o[Math.floor(rnd() * o.length)]); } }
 console.log('controles positivos con noMove=false:', pos); console.log('ok', ok, 'fallos', bad);
