@@ -30,6 +30,7 @@ echo "== oracle53 (Estructura del día, fases 1-6)"; node test/oracle53.js 15 3 
 echo "== oracle54 (Fase Ciudad)"; node test/oracle54.js 15 3 | tail -2
 echo "== oracle55 (Marcador de tiempo)"; node test/oracle55.js 12 3 | tail -2
 echo "== oracle56 (Información pública visible: HUD)"; node test/oracle56.js 8 3 | tail -2
+echo "== oracle57 (Ficha personal visible)"; node test/oracle57.js 5 3 | tail -2
 echo "== render del mod (162 archivos)"; [ -f ui/dist/index.html ] && python3 tools/render_audit.py ui/dist/index.html | tail -1
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2

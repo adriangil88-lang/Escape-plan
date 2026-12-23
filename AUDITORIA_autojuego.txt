@@ -100,3 +100,4 @@ Auditoría nº35: oracle53 (fases 1-6 del día, ~4.200 comprobaciones, 0 fallos)
 Auditoría nº36: oracle54 (fase Ciudad, ~4.500 comprobaciones, 0 fallos); batería 601001 31/31.
 Auditoría nº37: oracle55 (marcador de tiempo) + corrección motor/HUD; batería 611001 31/31.
 Auditoría nº38: oracle56 (información pública del HUD) + src/view.js y HUD ampliado; batería 621001 31/31.
+Auditoría nº39: oracle57 (ficha personal visible) + ficha ampliada con view.mesa; batería 631001 31/31.

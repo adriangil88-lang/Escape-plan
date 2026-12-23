@@ -229,7 +229,7 @@ function showMesa(P) {
   <p>Dinero: ${money || '—'}</p><p>Descanso: ${MOD.restHtml(P.color, P.restMoon)} · Botiquín: ${m(P.firstAid ? 138 : 137, 'height:44px')}</p>
   <p>Equipo: ${(P.items || []).filter(Boolean).map(i => EQ[i.id || i] ? m(EQ[i.id || i], 'height:70px') : '').join('') || '—'}</p>
   <p>Llaves: ${(P.keys || []).filter(Boolean).map(k => KEY[k.color] ? m(KEY[k.color], 'height:50px') : '').join('') || '—'}</p>
-  <p>Fichas de acción: ${(P.unlocked || []).map(u => '<span>' + u.id + (u.used ? ' (usada)' : '') + '</span>').join(', ') || '—'}</p><button id="mesaX">Cerrar</button></div>`;
+  <p>Fichas de acción: ${(P.unlocked || []).map(u => '<span>' + u.id + (u.used ? ' (usada)' : '') + '</span>').join(', ') || '—'}</p><div style="font-size:13px;line-height:1.5">${VIEW.mesaText(S, P, S.pending && S.pending.player != null ? S.pending.player : -1).map(t => '<div>' + t + '</div>').join('')}</div><button id="mesaX">Cerrar</button></div>`;
   box.style.display = 'flex'; $('#mesaX').onclick = () => { box.style.display = 'none'; };
 }
 function pickAct(acts) {
