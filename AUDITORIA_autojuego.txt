@@ -105,3 +105,5 @@ Auditoría nº40: oracle58 (tablero público visible) + panel Tablero; batería 
 Auditoría nº41: oracle59 (Bandas) + corrección del motor (marcadores de control) + ayudas; batería 651001 31/31.
 Auditoría nº42: oracle60 (miembros de banda) + corrección del motor (perder notoriedad sin cubos); batería 661001 31/31.
 Auditoría nº43: oracle61 (fichas de bots) + ficha de Costa; estrés de componentes agotados sin fallos; batería 671001 31/31.
+
+Auditoría nº44: mutación masiva (view/phases/turn), oracle62 (noMove, anuncio de pago, llaves, nodos pisados). Sin fallos del motor. Límites documentados en tools/RULESAUDIT.md.
