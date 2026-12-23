@@ -409,3 +409,6 @@ HUECOS REALES cubiertos con oracle73: turn.js:80 (Lady T. no podía refrescar Fi
 
 ## Auditoría nº56 (mutación OPS2 semilla 5601, 60 mutantes; 53 muertos + 7 supervivientes)
 oracle74 cubre: flags iniciales restMoon/firstAid (setup.js:14), activos moveF/C/S en EVITAR sin objetivos de evitar (exec.js:214), Metro con bidones nunca pierde destinos (turn.js:201), pasos que no aíslan por agua (turn.js:161, BFS propio con endable) y mover policía hacia un jugador (phases.js:280, modelo completo). Equivalentes documentados: exec.js:337 (último case, break redundante) y turn.js:204 (helipuerto: un loc terminable siempre tiene dist 0). Sin cambios en src/.
+
+## Auditoría nº57 (mutación OPS2 semilla 5701, 60 mutantes; 50 muertos + 10 supervivientes)
+oracle75 cubre: banderas de inicio de turno (turn.js:49), takeDisc (engine.js:78), anuncios de visita sin colarse el texto de otro tipo (visit.js:32/34) y anuncio «No logras evitar» con Costa mezclado (turn.js:308). Equivalentes documentados: turn.js:204 y :173 (el atajo de helipuerto en distToEnd nunca cambia dist porque un helipuerto terminable tiene dist 0 y el de salida está bloqueado), turn.js:163 (`changed` se reinicia en cada vuelta), powers.js:69 (cuerpo vacío), exec.js:178 (Alcantarilla es paso 'T': okStep ya filtra la etapa). Sin cambios en src/.
