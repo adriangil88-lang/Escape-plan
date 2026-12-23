@@ -102,3 +102,4 @@ Auditoría nº37: oracle55 (marcador de tiempo) + corrección motor/HUD; baterí
 Auditoría nº38: oracle56 (información pública del HUD) + src/view.js y HUD ampliado; batería 621001 31/31.
 Auditoría nº39: oracle57 (ficha personal visible) + ficha ampliada con view.mesa; batería 631001 31/31.
 Auditoría nº40: oracle58 (tablero público visible) + panel Tablero; batería 641001 31/31.
+Auditoría nº41: oracle59 (Bandas) + corrección del motor (marcadores de control) + ayudas; batería 651001 31/31.

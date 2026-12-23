@@ -23,9 +23,9 @@ export const HELP = {
   avoid: 'Evitar: cada policía de las losetas que dejaste (no la de destino) te hiere si no lo evitas. Evitarlos requiere acciones ejecutivas. Cada policía no evitado = 1 herida.',
   contact_pick: 'Elige una carta de contacto de la exposición: devolverla a la caja, ponerla en tu hueco libre más a la izquierda, o reemplazar una tuya (ganas 1 notoriedad).',
   place_tile: 'Coloca una loseta nueva: debe tocar al menos 2 losetas ya puestas y estar girada para que al menos un tipo de terreno conecte con el mismo tipo vecino (solo por esquina no cuenta).',
-  exit_choose: 'Salida: necesitas dinero suficiente para pagarla; si no, te arrestan, no puntúas y no puedes ganar.',
+  exit_choose: 'Salida (solo el Día 3): su coste depende del nº de jugadores y de en qué orden escapas (el primero no paga). Si no puedes pagarla te arrestan, no puntúas y no puedes ganar. Tras el primer escape, los demás pagan $1k al empezar cada turno.',
   exit_closed: 'Esa salida ya está cerrada por patrullas. Solo queda abierta una el Día 3.',
-  night_offer: 'Opcional. Elige si quieres usar la acción nocturna.',
+  night_offer: 'Opcional (Noche y Alba). Gastas 1 disco de Acción Extra que ya tuvieras antes de empezar esta parte para hacer un turno extra; si no lo usas, pasas. El disco gastado vuelve a la reserva.',
   opt: 'Decisión opcional (el reglamento dice «puedes»). Elige o salta.',
 };
 export function helpFor(kind) { return HELP[kind] || ''; }

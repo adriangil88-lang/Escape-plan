@@ -119,6 +119,7 @@ function canVisit(S, P, key, keyOpt) {
     case 'safehouse': return !P.vis.sh[d.id];
     case 'ganghq': {
       if (S.gangCtl[key] != null) return false;
+      if (P.gangMarkers < 1) return false; // pág. 15: «Place 1 of your Gang Control markers on the location» (cada jugador sólo tiene 2)
       if (playersAt(S, key, P.id).some(q => !q.bot || true)) return false;
       if (P.power === 'kitty') return false;
       return P.power !== 'kitty' && P.money >= require('./powers').gangCost(P) && (S.gangAt[key] || 0) >= 2;
