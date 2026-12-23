@@ -47,6 +47,8 @@ function mesa(S, P, viewer) {
     assets: (P.unlocked || []).map(u => u.id + (u.used ? ' (usada)' : '')),
     bizVisited: vis(P.vis.biz), shVisited: vis(P.vis.sh),
     plan: own ? P.plan : undefined, mission: own && P.mission ? P.mission.card : undefined,
+    // Teniente Costa («places [the contact cards] next to his Player board»): cartas a la vista y nº de losetas de su pila (su valor no se muestra; su Plan se revela al final)
+    costaContacts: P.bot === 'costa' ? (P.costaCards || []).map(c => c.id) : undefined, costaTiles: P.bot === 'costa' ? (P.pile || []).length : undefined,
   };
 }
 function mesaText(S, P, viewer) {
@@ -54,7 +56,7 @@ function mesaText(S, P, viewer) {
   return [`Notoriedad N${m.level} · cubos abajo ${m.cubes.bottom} / rojo ${m.cubes.red} / azul ${m.cubes.blue}`, `Heridas verdes ${m.wounds.green} · rojas ${m.wounds.red} · esposas ${m.cuffs}`,
     `Ingresos: ${m.income} cubos · bidones ${m.gas} · bandas ${m.gangs} · discos ${m.discs}`, `Descanso: ${m.rest} · Botiquín: ${m.firstAid}`,
     `Objetos: ${m.items.join(' | ')}`, `Contactos: ${m.contacts.join(' | ')}`, `Llaves: ${m.keys.join(', ') || '—'}`, `Fichas de Activo: ${m.assets.join(', ') || '—'}`,
-    `Negocios visitados: ${m.bizVisited.join(', ') || '—'} · Casas Seguras: ${m.shVisited.join(', ') || '—'}`].concat(own(m) ? [`Plan de Escape: nº ${m.plan}` + (m.mission ? ` · Misión ${m.mission}` : '')] : []);
+    `Negocios visitados: ${m.bizVisited.join(', ') || '—'} · Casas Seguras: ${m.shVisited.join(', ') || '—'}`].concat(m.costaContacts ? [`Contactos de Costa: ${m.costaContacts.join(', ') || '—'} · losetas en su pila: ${m.costaTiles}`] : []).concat(own(m) ? [`Plan de Escape: nº ${m.plan}` + (m.mission ? ` · Misión ${m.mission}` : '')] : []);
   function own(x) { return x.plan !== undefined; }
 }
 
