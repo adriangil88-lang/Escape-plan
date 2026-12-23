@@ -328,3 +328,7 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 ## Auditoría nº35 — oracle53 (estructura del día, fases 1-6)
 - Partidas reales de 1-5 jugadores: orden exacto de fases por día (Ingresos sólo días 2-3, Patrulla, Ciudad, Orden de turno, 5 partes, Cambio de día); ingreso = nº de cubos (+3 Da Silva, +5 misión K2.1) y bots/huidos/arrestados no cobran; Patrulla 2+2+1 cartas con el mazo de 5 (1,1,2,2,3,3 menos una), salida bloqueada ⇔ 2 cartas; Cambio de día: lunas → sol, día+1, parte 0; máx. 3 días y fin de partida.
 - 6 semillas, ~4.200 comprobaciones, 0 fallos. Batería 591001: 31/31. 5 de 6 mutaciones mueren; la 6.ª (robar 1 carta el día 3 en vez de «las restantes») es equivalente: el mazo siempre tiene 1 carta ese día.
+
+## Auditoría nº36 — oracle54 (fase 3 · Ciudad, pág. 7)
+- Partidas reales de 1-5 jugadores: 4 losetas por fase colocadas en orden de turno repitiendo la secuencia (5 jugadores: el último no coloca); celda libre y ≥2 losetas adyacentes; los policías se mueven con la loseta; Negocios/Casas Seguras colocados = espacios de la loseta; 2 miembros de banda por Cuartel; revelado de la pila superior de cada pila; exactamente 2 robos del saco por loseta nueva, el repetido vuelve al saco sin reposición; conservación de policías por tipo.
+- 6 semillas, ~4.500 comprobaciones, 0 fallos. Batería 601001: 31/31. 7 mutaciones: todas mueren (la de «robar 1 en vez de 2» sólo tras contar los robos reales).

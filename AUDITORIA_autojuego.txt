@@ -97,3 +97,4 @@ Auditoría nº32: oracle50 (Tomar Contacto, ~22.000 comprobaciones, 0 fallos); b
 Auditoría nº33: oracle51 (límites declarados ejecutables); batería 571001 31/31.
 Auditoría nº34: oracle52 (5 partes del día, ~6.000 comprobaciones, 0 fallos); batería 581001 31/31.
 Auditoría nº35: oracle53 (fases 1-6 del día, ~4.200 comprobaciones, 0 fallos); batería 591001 31/31.
+Auditoría nº36: oracle54 (fase Ciudad, ~4.500 comprobaciones, 0 fallos); batería 601001 31/31.
