@@ -112,3 +112,4 @@ Auditoría nº46: mutación core/engine/city/setup/bots (semilla 4601) + oracle6
 Auditoría nº47: batería 751001 limpia; mutación (semilla 4701) + oracle65 (B1.2). Sin fallos del motor.
 Auditoría nº49: mutación (semilla 4901) + oracle66 (avisos de Umbral y Casa Segura). Sin fallos del motor.
 Auditoría nº50: mutación (semilla 5001) + oracle67 (Ferry), oracle68 (Costa/Negocios cerrados), oracle69 (noMove). Sin fallos del motor.
+Auditoría nº51: mutación (semilla 5101) + oracle70 + refuerzo oracle50. Sin fallos del motor.

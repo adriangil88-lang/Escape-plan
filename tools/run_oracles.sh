@@ -43,6 +43,7 @@ echo "== oracle66 (Avisos: umbral y Casa Segura)"; node test/oracle66.js | tail 
 echo "== oracle67 (Ferry)"; node test/oracle67.js 100 3 | tail -2
 echo "== oracle68 (Costa y Negocios cerrados)"; node test/oracle68.js 10 3 | tail -2
 echo "== oracle69 (noMove tras Medevac)"; node test/oracle69.js 8 3 | tail -2
+echo "== oracle70 (Aviso de misión cumplida)"; node test/oracle70.js | tail -2
 echo "== render del mod (162 archivos)"; [ -f ui/dist/index.html ] && python3 tools/render_audit.py ui/dist/index.html | tail -1
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2
