@@ -43,4 +43,12 @@ for (const [mk, ctl, others, money, pw, exp, gat] of [[2, null, false, 5, 'bones
   for (const q of S.players) if (q.id !== P.id) q.pos = '0:l0'; if (others) S.players.find(q => q.id !== P.id).pos = key;
   P.pos = key; S.turn.pos = key; S.turn.start = '0:l0'; S.pending = { kind: 'travel', player: P.id };
   const has = E.options(S).some(o => o.a === 'end'); T(`sintético miembros ${gat != null ? gat : 2} marcadores ${mk} control ${ctl} otros ${others} dinero ${money} ${pw}: visita posible`, has, exp); cv('sintetico'); }
+// Sandra (1 jugador) y Costa (2 jugadores) en la Banda cuentan como «otro jugador presente» (p. 21): no se puede visitar; sin ellos, sí
+for (const [np, botName, present, exp] of [[1, 'sandra', true, false], [1, 'sandra', false, true], [2, 'costa', true, false], [2, 'costa', false, true]]) {
+  const S = E.SETUP.setup({ players: Array.from({ length: np }, (_, i) => ({ name: 'p' + i, human: true })), seed: 9, upgrade: { powers: true, missions: false } }); E.advance(S);
+  let guard = 0; while (!(S.pending && S.pending.kind === 'turn') && guard++ < 50) { const o = E.options(S); E.act(S, o[0]); }
+  const key = K.findLoc(S, 'ganghq'); const P = S.players.find(q => !q.bot && q.id === S.pending.player); const B = S.players.find(q => q.bot === botName); if (!P || !B) continue;
+  P.gangMarkers = 2; P.money = 20; P.power = 'bones'; S.gangCtl = {}; S.gangAt[key] = 2; for (const q of S.players) if (q.id !== P.id) q.pos = '0:l0'; if (present) B.pos = key;
+  P.pos = key; S.turn.pos = key; S.turn.start = '0:l0'; S.pending = { kind: 'travel', player: P.id };
+  const has = E.options(S).some(o => o.a === 'end'); T(`${botName} ${present ? 'presente' : 'ausente'} en la Banda: visita posible`, has, exp); cv('bot_' + botName + (present ? '_si' : '_no')); }
 console.log('cobertura', JSON.stringify(cov)); console.log('ok', ok, 'fallos', bad);
