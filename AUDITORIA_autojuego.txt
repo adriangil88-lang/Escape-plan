@@ -109,3 +109,4 @@ Auditoría nº43: oracle61 (fichas de bots) + ficha de Costa; estrés de compone
 Auditoría nº44: mutación masiva (view/phases/turn), oracle62 (noMove, anuncio de pago, llaves, nodos pisados). Sin fallos del motor. Límites documentados en tools/RULESAUDIT.md.
 Auditoría nº45: mutación exec/visit/endgame (semilla 4501) + oracle63. Sin fallos del motor.
 Auditoría nº46: mutación core/engine/city/setup/bots (semilla 4601) + oracle64 (enlaces de Ubicaciones entre losetas). Hueco real cubierto; sin fallos del motor.
+Auditoría nº47: batería 751001 limpia; mutación (semilla 4701) + oracle65 (B1.2). Sin fallos del motor.
