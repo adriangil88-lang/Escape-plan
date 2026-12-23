@@ -412,3 +412,6 @@ oracle74 cubre: flags iniciales restMoon/firstAid (setup.js:14), activos moveF/C
 
 ## Auditoría nº57 (mutación OPS2 semilla 5701, 60 mutantes; 50 muertos + 10 supervivientes)
 oracle75 cubre: banderas de inicio de turno (turn.js:49), takeDisc (engine.js:78), anuncios de visita sin colarse el texto de otro tipo (visit.js:32/34) y anuncio «No logras evitar» con Costa mezclado (turn.js:308). Equivalentes documentados: turn.js:204 y :173 (el atajo de helipuerto en distToEnd nunca cambia dist porque un helipuerto terminable tiene dist 0 y el de salida está bloqueado), turn.js:163 (`changed` se reinicia en cada vuelta), powers.js:69 (cuerpo vacío), exec.js:178 (Alcantarilla es paso 'T': okStep ya filtra la etapa). Sin cambios en src/.
+
+## Auditoría nº58 (mutación OPS2 semilla 5801, 60 mutantes; 56 muertos + 4 supervivientes)
+oracle76 cubre: pickBiz/pickSh con 1 libre sin preguntar y con ≥2 decisión con todos (phases.js:164), panel de bandas «clave=n» (view.js:68), propagación del Metro de salida en distToEnd (turn.js:171) y paso fuera de un Metro con 2 PM (turn.js:192, antes anotado como redundante: en realidad se detecta). Todos los supervivientes cubiertos, ninguno equivalente. Sin cambios en src/.
