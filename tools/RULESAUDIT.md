@@ -319,3 +319,8 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 - Norma del usuario «Incluye todo en el oráculo»: cada límite o interpretación queda como una aserción que fija lo que hace el motor y se imprime como «LÍMITES DECLARADOS» en el informe: (1) 3 Fixers del Upgrade Pack sin texto → no implementados (8 Fixers); (2) Motocicleta $2k (libro 2022) aunque la imagen diga $1k; (3) disco de Acción Extra gastado vuelve a la reserva; (4) colocación de loseta sin opción legal → se relajan condiciones; (5) sin Espacio de Objeto no se ofrece comprar Equipo/Fixer; (6) Costa con 5 pilas descarta una al azar y gana 1 notoriedad (comprobado con notoriedad exacta por tienda); (7) Costa toma solo 1 Contacto (la más a la derecha) y la exposición se desliza y se repone por la izquierda.
 - 10 comprobaciones, 0 fallos. Batería 571001: 31/31. Sin fallos del motor.
 - Mutación: Costa toma 2 contactos, sin notoriedad al sustituir pila, Motocicleta $1k: los tres mueren.
+
+## Auditoría nº34 — oracle52 (las 5 partes del día, pág. 8)
+- Envuelve `partStart`, `startTurn`, `botTurn`, `adjustNoto` y `night_offer` en partidas reales de 1 a 5 jugadores: Mañana/Tarde/Tarde-noche = 1 turno de cada jugador activo, sin repetir y en orden de turno; Noche y Alba = turno opcional que exige gastar 1 disco TENIDO antes de empezar esa parte (−1 en el jugador, +1 en la reserva; «no usar» no cambia nada); actualización de notoriedad 1 vez por parte; 5 partes por día; 3 a 5 turnos al día para quien no escapa ni es arrestado; la partida termina y no pasa del día 3.
+- 6 semillas, ~6.000 comprobaciones, 0 fallos. Batería 581001: 31/31. Sin fallos del motor.
+- Mutación: ofrecer Noche sin discos, Noche obligatoria, no gastar el disco: los tres mueren.
