@@ -22,7 +22,7 @@ for (const seed of [9, 21, 33]) {
   // ---- Informer / Disguise: perder 1 notoriedad exige algún cubo abajo o en rojo ----
   for (const id of ['informer', 'disguise']) { const card = [...S.contactDeck, ...S.contactDisplay].find(c => c.id === id); if (!card) continue; P.contacts[0] = { ...card, t: 'contact', used: false }; P.money = 60; const sv = S.turn.reserve; S.turn.reserve = 0;
     const stage = card.step === 'A' ? 'avoid' : 'travel';
-    for (const [bt, rd, exp] of [[0, 0, 0], [1, 0, 1], [0, 1, 1], [2, 2, 1]]) { P.cb = { bottom: bt, red: rd, blue: 9 - bt - rd }; const has = X.execOptions(S, P, stage).filter(o => o.a === 'contact' && o.slot === 0).length; T(`${id} cubos ${bt}/${rd}`, has, exp); }
+    for (const [bt, rd, exp] of [[0, 0, 1], [1, 0, 1], [0, 1, 1], [2, 2, 1]]) { P.cb = { bottom: bt, red: rd, blue: 9 - bt - rd }; const has = X.execOptions(S, P, stage).filter(o => o.a === 'contact' && o.slot === 0).length; T(`${id} cubos ${bt}/${rd}`, has, exp); }
     P.contacts[0] = null; S.turn.reserve = sv; P.cb = { bottom: 4, red: 0, blue: 0 }; }
   // ---- Medevac ----
   const md = [...S.contactDeck, ...S.contactDisplay].find(c => c.id === 'medevac');

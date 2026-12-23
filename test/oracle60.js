@@ -25,8 +25,8 @@ function checkOpts(S) { const p = S.pending; if (!p || p.player == null) return;
   const keys = Object.keys(S.gangCtl).filter(k => S.gangCtl[k] === P.id);
   for (const x of g) { T('opción de banda: sólo en Bandas con su marcador y con miembros disponibles', P.gangs > 0 && keys.includes(x.at), true); T('habilidad válida', ['noto', 'heli', 'avoid'].includes(x.ab), true);
     if (x.ab === 'heli') T('Helipuerto: sólo durante el VIAJE', p.kind, 'travel'); if (x.ab === 'avoid') T('Evitar: sólo durante el paso de EVITAR', S.turn && S.turn.stage === 'avoid', true); }
-  const noto = g.filter(x => x.ab === 'noto').map(x => x.at).sort(); const expNoto = P.gangs > 0 && canLose(P) ? keys.slice().sort() : [];
-  if (['travel', 'turn', 'turn_end', 'avoid_ask', 'avoid'].includes(p.kind)) T('habilidad «perder notoriedad»: una por Banda controlada y sólo si hay algo que perder', noto, expNoto); }
+  const noto = g.filter(x => x.ab === 'noto').map(x => x.at).sort(); const expNoto = P.gangs > 0 ? keys.slice().sort() : [];
+  if (['travel', 'turn', 'turn_end', 'avoid_ask', 'avoid'].includes(p.kind)) T('habilidad «perder notoriedad»: una por Banda controlada, aunque no queden cubos que perder (pág. 19: cualquiera de sus 3 habilidades)', noto, expNoto); }
 // inyección: da al jugador al que le toca un control de Banda (2 miembros en su ficha) para ejercitar las 3 habilidades en todas las fases
 const p0 = (S) => S.pending && S.pending.kind === 'turn' && S.players[S.pending.player] && !S.players[S.pending.player].bot;
 function inject(S, rnd) { const P = S.players[S.pending.player]; if (P.gangs > 0 || P.gangMarkers < 1) return; const ks = Object.keys(S.gangAt); const free = ks.filter(k => S.gangCtl[k] == null); if (!free.length) return; const k = free[Math.floor(rnd() * free.length)]; if ((S.gangAt[k] || 0) < 2) return; P.gangs = 2; S.gangAt[k] = 0; S.gangCtl[k] = P.id; P.gangMarkers--; S.gangReserve = S.gangReserve; cv('inyeccion'); }

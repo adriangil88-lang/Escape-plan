@@ -150,7 +150,8 @@ function execOptions(S, P, stage) {
 
 function gangAbilityOpts(S, P, stage) {
   const r = [];
-  if (P.cb.bottom + P.cb.red > 0) r.push({ ab: 'noto' }); // perder 1 notoriedad (cualquier momento); sin cubos que mover («you cannot lose any more Notoriety this turn») la habilidad no se ofrece, igual que el Informante
+  r.push({ ab: 'noto' }); // (pág. 19: «use any one of their 3 abilities»; el reglamento no exige que tenga efecto: si ya no quedan cubos que mover, se gasta el miembro sin efecto)
+  // perder 1 notoriedad (cualquier momento); sin cubos que mover («you cannot lose any more Notoriety this turn») la habilidad no se ofrece, igual que el Informante
   if (stage === 'travel' && S.turn.mp >= 1 && hasHelipad(S, P, K.cellOfKey(S.turn.pos)) && !S.turn.noMove) { // pág. 19: «spend 1 MP to move to any Location or Land space…»
     for (const d of heliDestinations(S, P, S.turn.pos, S.turn.mp - 1)) r.push({ ab: 'heli', to: d });
   }
@@ -163,7 +164,7 @@ function contactEffectOpts(S, P, c, stage) {
   const T = S.turn;
   const r = [];
   switch (k) {
-    case 'informer': if (P.cb.bottom + P.cb.red > 0) r.push({}); break; // perder 1 notoriedad
+    case 'informer': r.push({}); break; // perder 1 notoriedad
     case 'medevac': if (stage === 'travel' && !T.noMove && T.pos !== S.hospitalKey && T.start !== S.hospitalKey) r.push({}); break;
     case 'jetski': if (stage === 'travel' && !T.jetski) r.push({}); break;
     case 'chopper': case 'chopper2':
@@ -191,7 +192,7 @@ function fixerOpts(S, P, it, stage) {
   switch (it.id) {
     case 'firstaid': if (canHeal(P)) r.push({}); break;
     case 'telephone': if (S.contactDisplay.length) r.push({}); break;
-    case 'disguise': if (P.cb.bottom + P.cb.red > 0) r.push({}); break;
+    case 'disguise': r.push({}); break;
     case 'helicopter':
       if (stage === 'travel' && T.mp >= 1 && !T.noMove && hasHelipad(S, P, K.cellOfKey(T.pos))) for (const d of heliDestinations(S, P, T.pos, T.mp - 1)) r.push({ to: d });
       break;

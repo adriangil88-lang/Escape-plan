@@ -110,7 +110,7 @@ for (const seed of [2, 8]) {
   const fx = (id, st) => X.execOptions(S, P, st).filter(o => o.a === 'fixer' && o.slot === 1).length; P.items[1] = { t: 'fixer', id: 'idcard', used: false };
   for (const [d, exp] of [[0, 0], [1, 1], [5, 1]]) { S.discSupply = d; T(`ID Card reserva ${d}`, fx('idcard', 'main'), exp); }
   P.items[1] = { t: 'fixer', id: 'disguise', used: false };
-  for (const [bt, rd, exp] of [[0, 0, 0], [1, 0, 1], [0, 1, 1], [3, 3, 1]]) { P.cb = { bottom: bt, red: rd, blue: 9 - bt - rd }; T(`Disguise cubos ${bt}/${rd}`, fx('disguise', 'avoid'), exp); }
+  for (const [bt, rd, exp] of [[0, 0, 1], [1, 0, 1], [0, 1, 1], [3, 3, 1]]) { P.cb = { bottom: bt, red: rd, blue: 9 - bt - rd }; T(`Disguise cubos ${bt}/${rd}`, fx('disguise', 'avoid'), exp); }
   P.items[1] = null; P.cb = { bottom: 4, red: 0, blue: 0 };
   const fxc = [...S.contactDeck, ...S.contactDisplay].find(c => c.id === 'fixer'); P.contacts[0] = { ...(fxc || { id: 'fixer', cost: 4, step: 'T' }), t: 'contact', used: false }; P.money = 99;
   for (const [d, exp] of [[0, 0], [1, 1]]) { S.discSupply = d; T(`Fixer-contacto reserva ${d}`, cnt('travel', 'contact').filter(o => !o.free && !o.keep).length, exp); } P.contacts[0] = null;
