@@ -406,3 +406,6 @@ HUECOS REALES cubiertos: turn.js:123 (Sandra/Costa en la Banda cuentan como «ot
 
 ## Auditoría nº55 — mutación OPS2 (semilla 5501, 60 mutantes: 56 muertos) + oracle73
 HUECOS REALES cubiertos con oracle73: turn.js:80 (Lady T. no podía refrescar Fixers tras DESCANSAR: ahora se prueba con 4 Fixers, otro poder y sin dinero; mutante muere), setup.js:70 (la carta Gas Can del Upgrade Pack tiene coste 0, paso de viaje y SIN estrella: verificado en la imagen del PDF v22 p. 2), setup.js:80 (nombre por defecto «Jugador n»). EQUIVALENTE: bots.js:70 (marca de fin de Costa). Sin cambios en src/.
+
+## Auditoría nº56 (mutación OPS2 semilla 5601, 60 mutantes; 53 muertos + 7 supervivientes)
+oracle74 cubre: flags iniciales restMoon/firstAid (setup.js:14), activos moveF/C/S en EVITAR sin objetivos de evitar (exec.js:214), Metro con bidones nunca pierde destinos (turn.js:201), pasos que no aíslan por agua (turn.js:161, BFS propio con endable) y mover policía hacia un jugador (phases.js:280, modelo completo). Equivalentes documentados: exec.js:337 (último case, break redundante) y turn.js:204 (helipuerto: un loc terminable siempre tiene dist 0). Sin cambios en src/.

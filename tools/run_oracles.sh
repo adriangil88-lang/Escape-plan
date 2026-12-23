@@ -48,6 +48,7 @@ echo "== render del mod (162 archivos)"; [ -f ui/dist/index.html ] && python3 to
 echo "== oracle71 (Distancias entre losetas)"; node test/oracle71.js | tail -2
 echo "== oracle72 (Colocación de losetas: adyacencia y completitud)"; node test/oracle72.js 6 3 | tail -2
 echo "== oracle73 (Lady T., Gas Can, nombres)"; node test/oracle73.js | tail -2
+echo "== oracle74 (flags iniciales, activos en EVITAR, Metro+bidones, agua, policía)"; node test/oracle74.js | tail -2
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2
 node test/oracle_data.js | tail -1
