@@ -129,7 +129,7 @@ function execOptions(S, P, stage) {
     for (const o of fixerOpts(S, P, it, stage)) res.push(Object.assign({ a: 'fixer', slot: i }, o));
   });
   // ---- Primeros auxilios ----
-  if (!P.firstAid && canHeal(P)) res.push({ a: 'firstaid' });
+  if (!P.firstAid) res.push({ a: 'firstaid' });
   // ---- Banda ----
   if (P.gangs > 0) {
     for (const key of Object.keys(S.gangCtl)) {
@@ -179,7 +179,7 @@ function contactEffectOpts(S, P, c, stage) {
     case 'gang': case 'gang2': if (P.cb) for (const o of gangAbilityOpts(S, P, stage)) r.push(o); break;
     case 'bribe': case 'rally': for (const o of moveOfficerOpts(S, c.move, x => x)) r.push(o); break;
     case 'snitch': for (const o of removeOfficerOpts(S, c.rm, x => x)) r.push(o); break;
-    case 'medic': if (canHeal(P)) r.push({}); break;
+    case 'medic': r.push({}); break;
     case 'stunt': for (const o of avoidTargetsSingle(S, 'any', x => x)) r.push(o); break;
     case 'fighter': case 'boxer': case 'ninja': for (const o of avoidTargetsTile(S, c.avoid, x => x)) r.push(o); break;
     case 'fastcar': for (const o of avoidTargetsTile(S, 'any', x => x)) r.push(o); break;
@@ -190,7 +190,7 @@ function contactEffectOpts(S, P, c, stage) {
 function fixerOpts(S, P, it, stage) {
   const T = S.turn; const r = [];
   switch (it.id) {
-    case 'firstaid': if (canHeal(P)) r.push({}); break;
+    case 'firstaid': r.push({}); break;
     case 'telephone': if (S.contactDisplay.length) r.push({}); break;
     case 'disguise': r.push({}); break;
     case 'helicopter':
@@ -214,7 +214,7 @@ function assetOpts(S, P, u, stage) {
     case 'moveS': for (const o of moveOfficerOpts(S, 'S', x => x)) r.push(o); break;
     case 'avoid': if (stage === 'avoid') for (const o of avoidTargetsTile(S, 'any', x => x)) r.push(o); break;
     case 'masterkey': break; // se usa al visitar negocios cerrados/taquillas
-    case 'heal': if (canHeal(P)) r.push({}); break;
+    case 'heal': r.push({}); break;
   }
   return r;
 }

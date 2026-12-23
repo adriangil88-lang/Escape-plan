@@ -82,7 +82,7 @@ E.act = function (S, action) {
       if (pre.u.used) V('USO: cada Activo se usa una sola vez por partida', pre.u.id); if (pre.money < price) V('USO: hay que pagar el valor del espacio', `${pre.money} < ${price}`);
       const same = S.pending && S.pending.kind === pre.kind && S.pending.player === pre.id && S.day === pre.day && S.part === pre.part && P.pos === pre.pos0 || (S.pending && S.pending.kind === pre.kind && S.pending.player === pre.id && S.day === pre.day && S.part === pre.part && J(P.pos) === pre.pos0); if (same ? P.money !== pre.money - price : false) V('USO 1: se paga exactamente el valor del espacio (5,4,3,2,1,0)', `idx ${pre.idx} ${pre.money}->${P.money} precio ${price} acción ${J(action)} pendiente ${S.pending && S.pending.kind} poder ${P.power}`);
       if (!P.unlocked[pre.idx].used) V('USO 3: el Activo se gira', ''); P.unlocked.forEach((u, i) => { const pu = JSON.parse(pre.unl)[i]; if (same && i !== pre.idx && pu && (u.id !== pu.id || !!u.used !== !!pu.used)) V('USO: sólo se gira el Activo usado', `${i} ${J(u)} vs ${J(pu)} acción ${J(action)} pendiente ${S.pending && S.pending.kind}`); });
-      if (pre.u.id === 'heal') { if (pre.red < 1) V('USO heal: sólo con una herida roja', ''); if (P.wounds.red !== pre.red - 1 || P.wounds.green !== pre.green + 1) V('USO heal: cubo rojo → verde', `${pre.red}/${pre.green}->${P.wounds.red}/${P.wounds.green}`); }
+      if (pre.u.id === 'heal') { /* regla literal «You may heal 1 Wound»: sin heridas rojas se puede usar sin efecto */ const exR = Math.max(0, pre.red - 1), exG = pre.red >= 1 ? pre.green + 1 : pre.green; if (P.wounds.red !== exR || P.wounds.green !== exG) V('USO heal: cubo rojo → verde', `${pre.red}/${pre.green}->${P.wounds.red}/${P.wounds.green}`); }
       if (pre.u.id === 'extra') { if (pre.sup < 1) V('USO extra: sin discos en la reserva no se puede tomar', ''); if (P.discs !== pre.discs + 1 || S.discSupply !== pre.sup - 1) V('USO extra: toma un disco de la reserva', ''); }
       if (/^move[FCS]$/.test(pre.u.id) && S.pending && S.pending.kind !== 'avoid') { /* el destino se elige después: sin cambio todavía */ }
     } }
@@ -94,7 +94,7 @@ function checkAssetOptions(S) {
   let opts; try { opts = E.options(S); } catch (e) { return; } const as = opts.filter(o => o.a === 'asset'); C('chequeo-opciones-activos');
   for (const o of as) { const u = P.unlocked[o.idx]; if (!u) { V('OPCIONES ACTIVO: índice inexistente', J(o)); continue; } if (u.used) V('OPCIONES ACTIVO: nunca se ofrece uno ya usado', u.id);
     if (P.money < priceOf(P, o.idx)) V('OPCIONES ACTIVO: sólo si puedes pagar el valor', `${P.money} < ${priceOf(P, o.idx)}`); if (u.id === 'masterkey') V('OPCIONES ACTIVO: la llave maestra no es una acción', ''); if (u.id === 'avoid' && pd.kind !== 'avoid') V('OPCIONES ACTIVO: «evitar» sólo en el paso EVITAR', pd.kind);
-    if (u.id === 'heal' && P.wounds.red < 1) V('OPCIONES ACTIVO: curar sólo con heridas rojas', ''); if (u.id === 'extra' && S.discSupply < 1) V('OPCIONES ACTIVO: disco sólo si queda en la reserva', ''); }
+    if (u.id === 'extra' && S.discSupply < 1) V('OPCIONES ACTIVO: disco sólo si queda en la reserva', ''); }
   if (S.turn && S.turn.escaping) return; // tras elegir ESCAPAR el motor reserva el coste de la Salida (compromiso ya adquirido)
   P.unlocked.forEach((u, i) => { if (u.used || P.money < priceOf(P, i)) return; const has = as.some(o => o.idx === i);
     if (u.id === 'heal' && P.wounds.red > 0 && !has) V('OPCIONES ACTIVO: curar disponible con herida roja y dinero', `idx ${i}`);

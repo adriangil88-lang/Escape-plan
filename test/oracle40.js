@@ -42,7 +42,7 @@ for (const seed of [3, 12]) {
   T(`hay activos bloqueados [${seed}]`, lk > 0, true);
   T('Espía 2: 1 opción', cnt(S, P, 'spy2', 'travel'), 1); T('Espía 3 con bloqueados: 1 opción', cnt(S, P, 'spy3', 'travel'), 1);
   P.items[2] = null; T('Espía 3 sin bloqueados: ninguna', cnt(S, P, 'spy3', 'travel'), 0);
-  P.wounds = { green: 3, red: 0 }; T('Médico sin heridas rojas: ninguna', cnt(S, P, 'medic', 'travel'), 0);
+  P.wounds = { green: 3, red: 0 }; T('Médico sin heridas rojas: se ofrece igualmente (regla literal «Heal 1 Wound», sin efecto)', cnt(S, P, 'medic', 'travel'), 1);
   P.wounds = { green: 1, red: 2 }; T('Médico con heridas rojas: 1', cnt(S, P, 'medic', 'travel'), 1);
   P.cb = { bottom: 0, red: 0, blue: 9 }; T('Informante sin cubos abajo/rojos: se puede usar igualmente (sin efecto)', cnt(S, P, 'informer', 'travel'), 1);
   P.cb = { bottom: 2, red: 0, blue: 7 }; T('Informante con cubos: 1', cnt(S, P, 'informer', 'travel'), 1);

@@ -425,3 +425,6 @@ Nota nº60: la batería 881001 destapó un falso positivo de oracle7 (no del mot
 
 ## Auditoría nº61 (mutación OPS2 semilla 6101, 60 mutantes; 52 muertos + 8 supervivientes)
 oracle79 cubre: misión K2 (powers.js:44), habilidad K2-2 con huecos parciales/etapa/uso (exec.js:113), curar 1 sin coste (visit.js:296), Metro con 0 PM y sin gasolina (turn.js:201 2.º operador) y Alcantarilla sin efectos colaterales. Equivalentes documentados: exec.js:315 (applyGangAbility ignora actos sin `ab`), exec.js:337 (último case), turn.js:192 `continue` (el filtro `blocked` ya poda esos nodos), visit.js:35 (hospital cae en el default que no coincide con /^exit/). Sin cambios en src/.
+
+## Cambio nº62 (petición del usuario: «todo 100% exacto a las reglas»)
+Primeros Auxilios (ficha y Fixer), Médico y el Activo «curar» se ofrecen aunque no haya heridas rojas (el reglamento sólo dice «You may heal 1 Wound» y no exige tener heridas; mismo criterio literal que la habilidad de banda, el Informante y el Disfraz). Usarlos sin heridas no cambia las heridas pero sí gasta la ficha/carta. oracle40 y oracle79 actualizados. Las visitas a Clínica/Hospital/Iglesia siguen igual (opción propia de la visita).
