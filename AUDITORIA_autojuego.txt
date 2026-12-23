@@ -94,3 +94,4 @@ Auditoría nº29: oracle47 (Negocios/Casas Seguras/bonificaciones, ~4.500 compro
 Auditoría nº30: oracle48 (Heridas y Esposas, ~9.500 comprobaciones, 0 fallos); batería 541001 31/31.
 Auditoría nº31: oracle49 (Acción Descansar, ~24.000 comprobaciones, 0 fallos); batería 551001 31/31.
 Auditoría nº32: oracle50 (Tomar Contacto, ~22.000 comprobaciones, 0 fallos); batería 561001 31/31.
+Auditoría nº33: oracle51 (límites declarados ejecutables); batería 571001 31/31.

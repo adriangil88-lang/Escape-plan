@@ -314,3 +314,8 @@ En vez de otro oráculo temático, se mide qué reglas NO vigila ningún orácul
 - Sintéticos: mazo vacío, 5 contactos (sin B), 2 Activos en los 2 espacios no-Contacto (sin B), 1 Activo + 1 vacío (B en 2 sitios), Esposas.
 - 6 semillas, ~22.000 comprobaciones, 0 fallos. Batería 561001: 31/31. Sin fallos del motor.
 - Mutación: sin notoriedad al sustituir, robar tras devolver a la caja, sustituir solo sin hueco, tope de hueco ±1: todos mueren.
+
+## Auditoría nº33 — oracle51 (límites e interpretaciones declaradas, ejecutables)
+- Norma del usuario «Incluye todo en el oráculo»: cada límite o interpretación queda como una aserción que fija lo que hace el motor y se imprime como «LÍMITES DECLARADOS» en el informe: (1) 3 Fixers del Upgrade Pack sin texto → no implementados (8 Fixers); (2) Motocicleta $2k (libro 2022) aunque la imagen diga $1k; (3) disco de Acción Extra gastado vuelve a la reserva; (4) colocación de loseta sin opción legal → se relajan condiciones; (5) sin Espacio de Objeto no se ofrece comprar Equipo/Fixer; (6) Costa con 5 pilas descarta una al azar y gana 1 notoriedad (comprobado con notoriedad exacta por tienda); (7) Costa toma solo 1 Contacto (la más a la derecha) y la exposición se desliza y se repone por la izquierda.
+- 10 comprobaciones, 0 fallos. Batería 571001: 31/31. Sin fallos del motor.
+- Mutación: Costa toma 2 contactos, sin notoriedad al sustituir pila, Motocicleta $1k: los tres mueren.
