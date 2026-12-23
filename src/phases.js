@@ -214,13 +214,14 @@ STEP.turnOrder = {
 STEP.partStart = {
   run(S, a) {
     S.phase = 'action'; S.part = a.part; S.turnIdx = 0; S.turn = null;
-    if (a.part < 3) S.timeMarker = a.part;
+    S.timeMarker = a.part * 2; // pág. 8: el marcador de tiempo avanza por la pista: 2 casillas por parte (acciones, notoriedad)
     pushFront(S, { s: 'nextTurn' });
   },
 };
 STEP.adjustNoto = {
   announce: (S) => 'La notoriedad se actualiza (en orden de turno): cada cubo rojo sube 1 y cada cubo azul baja 1 en el marcador de notoriedad.',
   run(S) {
+    S.timeMarker = S.part * 2 + 1;
     const steps = [];
     for (const id of S.order) { const P = S.players[id]; if (P.arrested) continue; if (P.escaped && P.escapedPart !== S.day * 10 + S.part) continue; steps.push({ s: 'adjustOne', a: { pid: id } }); }
     pushFront(S, ...steps);
@@ -309,6 +310,7 @@ STEP.endOfDay = {
   run(S) {
     if (S.day >= 3) { pushFront(S, { s: 'endGame' }); return; }
     for (const P of S.players) P.restMoon = false;
+    S.timeMarker = -1; // pág. 18: «Reset the Time marker to the start space on the Time track»
     S.day++; S.part = 0;
     pushFront(S, { s: 'startDay' });
   },

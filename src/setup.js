@@ -30,7 +30,7 @@ function setup(opts) {
   const n = specs.length;
   S.nHuman = n;
   S.side = n >= 4 ? 'A' : 'B';
-  S.day = 1; S.part = 0; S.phase = 'setup';
+  S.day = 1; S.part = 0; S.timeMarker = -1; S.phase = 'setup';
   S.closeAt = n >= 4 ? 3 : 2;
 
   // --- ciudad ---
