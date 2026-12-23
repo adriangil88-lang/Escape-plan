@@ -116,3 +116,4 @@ Auditoría nº51: mutación (semilla 5101) + oracle70 + refuerzo oracle50. Sin f
 Auditoría nº52: mutación (semilla 5201) + oracle71 (distancias) + refuerzo oracle69 (Alcantarilla). Sin fallos del motor.
 Auditoría nº53: mutación (semilla 5301) + oracle72 (colocación de losetas, completitud). Sin fallos del motor.
 Auditoría nº54: mutación OPS2 (semilla 5401) + refuerzo oracle59/oracle69. Sin fallos del motor.
+Auditoría nº55: mutación OPS2 (semilla 5501) + oracle73 (Lady T., Gas Can, nombres). Sin fallos del motor.

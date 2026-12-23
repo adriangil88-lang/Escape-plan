@@ -403,3 +403,6 @@ Supervivientes: phases.js:129 (recuento de losetas vecinas ignoraba la celda 0: 
 
 ## Auditoría nº54 — mutación OPS2 (semilla 5401, 55 mutantes: 51 muertos) + refuerzo oracle59 y oracle69
 HUECOS REALES cubiertos: turn.js:123 (Sandra/Costa en la Banda cuentan como «otro jugador presente», p. 21: oracle59 ahora prueba con Sandra presente/ausente; mutante muere) y exec.js:177 (caída en cascada del Espía 3 hacia las opciones de Alcantarilla: oracle69 comprueba que Espías/Informante/Tienda/Fixer no ofrecen destinos de movimiento; mutante muere, 46 fallos). EQUIVALENTES: bots.js:70 (flag de escape de Costa duplicado por la fase de fin), exec.js:335 (Bebida energética cae en applyGangAbility con ab indefinido = sin efecto). Límite: caso de Costa presente en Banda (2 jugadores) no ejecutado por el generador sintético. Sin cambios en src/.
+
+## Auditoría nº55 — mutación OPS2 (semilla 5501, 60 mutantes: 56 muertos) + oracle73
+HUECOS REALES cubiertos con oracle73: turn.js:80 (Lady T. no podía refrescar Fixers tras DESCANSAR: ahora se prueba con 4 Fixers, otro poder y sin dinero; mutante muere), setup.js:70 (la carta Gas Can del Upgrade Pack tiene coste 0, paso de viaje y SIN estrella: verificado en la imagen del PDF v22 p. 2), setup.js:80 (nombre por defecto «Jugador n»). EQUIVALENTE: bots.js:70 (marca de fin de Costa). Sin cambios en src/.
