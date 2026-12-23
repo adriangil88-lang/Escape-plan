@@ -121,3 +121,4 @@ Auditoría nº56: mutación OPS2 semilla 5601 (60). Supervivientes cubiertos con
 Auditoría nº57: mutación OPS2 semilla 5701 (60). Supervivientes cubiertos con oracle75; 5 equivalentes. src/ sin cambios.
 Auditoría nº58: mutación OPS2 semilla 5801 (60). 4 supervivientes cubiertos con oracle76. src/ sin cambios.
 Auditoría nº59: mutación OPS2 semilla 5901 (60). 3 huecos cubiertos con oracle77; 2 equivalentes. src/ sin cambios.
+Auditoría nº60: mutación OPS2 semilla 6001 (60). 5 huecos cubiertos con oracle78; 1 equivalente. src/ sin cambios.

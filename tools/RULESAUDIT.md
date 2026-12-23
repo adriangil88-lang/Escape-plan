@@ -418,3 +418,7 @@ oracle76 cubre: pickBiz/pickSh con 1 libre sin preguntar y con ≥2 decisión co
 
 ## Auditoría nº59 (mutación OPS2 semilla 5901, 60 mutantes; 55 muertos + 5 supervivientes)
 oracle77 cubre: colocar loseta de objeto (visit.js:139: sin pregunta sólo si la única opción es un hueco libre; con reemplazos posibles se pregunta con todas las opciones; sin opciones se descarta), canVisit de nodo inexistente (turn.js:112) y allOfficers ignorando celdas sin loseta (exec.js:16). Equivalentes: core.js:16 (mezcla del PRNG: cualquier hash válido sirve) y setup.js:103 (`deck` de Sandra es una propiedad que nada lee). Sin cambios en src/.
+
+## Auditoría nº60 (mutación OPS2 semilla 6001, 60 mutantes; 54 muertos + 6 supervivientes)
+oracle78 cubre: Gas Can sólo +1 PM sin refrescar nada (exec.js:334), endTurn cierra el turno y otras acciones de fin de turno no (turn.js:406), anuncios del último Negocio/Casa Segura (phases.js:162), mensaje de acción ilegal (engine.js:43) y línea «Orden de turno» del registro (phases.js:208). Equivalente: exec.js:323 (último case del switch, el break es redundante). Sin cambios en src/.
+Nota nº60: la batería 881001 destapó un falso positivo de oracle7 (no del motor): al visitar Costa una Tienda con 5 pilas se descarta una pila ENTERA (1..n losetas) y se ganan las losetas nuevas, así que el incremento de la pila puede ser menor que el esperado; oracle7 ahora acepta ese rango sólo si había 5 pilas y verifica que sin reemplazo el incremento es exacto (mutante bots.js:31 `<5→<6` sigue detectado).

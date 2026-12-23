@@ -19,7 +19,7 @@ const visitedIds = {};
 wrapStep('botTurn', (S, a, run) => {
   const P = S.players[a.pid]; const kind = P.bot; C('turno-' + kind);
   const deck = kind === 'sandra' ? S.sandraDeck : S.costaDeck;
-  const b = { piles: kind === 'costa' ? new Set(P.pile.map(t => t.g)).size : 0, maxg: kind === 'costa' ? Math.max(0, ...P.pile.map(t => t.g)) : 0, dsp: S.contactDisplay.map(c => c.id), dspN: S.contactDisplay.length, cdeck: S.contactDeck.length, deck: deck.length, deckIds: deck.map(c => c[0]), net: levelsNet(P), discs: P.discs, pos: P.pos,
+  const b = { maxgs: kind === 'costa' ? Math.max(0, ...Object.values(P.pile.reduce((m, t) => (m[t.g] = (m[t.g] || 0) + 1, m), {}))) : 0, piles: kind === 'costa' ? new Set(P.pile.map(t => t.g)).size : 0, maxg: kind === 'costa' ? Math.max(0, ...P.pile.map(t => t.g)) : 0, dsp: S.contactDisplay.map(c => c.id), dspN: S.contactDisplay.length, cdeck: S.contactDeck.length, deck: deck.length, deckIds: deck.map(c => c[0]), net: levelsNet(P), discs: P.discs, pos: P.pos,
     lockers: cp(Object.fromEntries(Object.entries(S.lockers).map(([k, v]) => [k, v.length]))), exits: [1, 2, 3].map(n => (S.exitStack[n] || []).length), fixers: S.fixers.length,
     keys: Object.fromEntries(Object.entries(S.shKeys).map(([k, v]) => [k, v.length])), bizCubes: Object.fromEntries(Object.entries(S.bizCubes).map(([k, v]) => [k, v.length])), shCubes: Object.fromEntries(Object.entries(S.shCubes).map(([k, v]) => [k, v.length])),
     comp: complete(P), costaCards: P.costaCards ? P.costaCards.length : 0, pile: P.pile ? P.pile.length : 0, others: S.players.filter(p => p.id !== P.id && !p.escaped && !p.arrested), bizClosed: { ...S.bizClosed }, day: S.day, blocked: { ...S.blocked }, escaped: P.escaped };
@@ -75,7 +75,7 @@ wrapStep('botTurn', (S, a, run) => {
   } else if (/^store[A-D]$/.test(id)) { C('tienda-' + id);
     const cols = LOCK[id]; for (const c of Object.keys(b.lockers)) { const d = b.lockers[c] - S.lockers[c].length; const per = kind === 'sandra' ? 1 : (id === 'storeD' ? 1 : 2); const e = cols.includes(c) ? Math.min(per, b.lockers[c]) : 0;
       if (d !== e) V('TIENDA ' + id + ': loseta(s) de Taquilla ' + c + ' (' + (kind === 'sandra' ? 'Sandra descarta 1' : id === 'storeD' ? 'Costa toma 1 de cada pila' : 'Costa toma las 2 superiores') + ')', `${d} vs ${e}`); }
-    if (kind === 'costa') { const np = P.pile.length - b.pile; const e = cols.reduce((s, c) => s + Math.min(id === 'storeD' ? 1 : 2, b.lockers[c]), 0); if (np !== e) V('COSTA: pila de losetas de la tienda', `${np} vs ${e}`); }
+    if (kind === 'costa') { const np = P.pile.length - b.pile; const e = cols.reduce((s, c) => s + Math.min(id === 'storeD' ? 1 : 2, b.lockers[c]), 0); const room = b.piles >= 5 && e > 0; /* sin hueco libre (5 pilas): se descarta UNA pila entera al azar (1..maxgs losetas) y se gana 1 de notoriedad */ if (room ? !(np < e && np >= e - b.maxgs) : np !== e) V('COSTA: pila de losetas de la tienda', `${np} vs ${e}${room ? ' (con reemplazo, hasta ' + b.maxgs + ')' : ''}`); }
   } else if (isExit) { C('salida-cerrada');
     const d = b.exits[en - 1] - (S.exitStack[en] || []).length; const e = Math.min(kind === 'sandra' ? 1 : 2, b.exits[en - 1]); if (d !== e) V('SALIDA CERRADA: ' + (kind === 'sandra' ? 'Sandra descarta 1 loseta de Salida' : 'Costa toma las 2 superiores'), `${d} vs ${e}`);
   }
