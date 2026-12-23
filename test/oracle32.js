@@ -19,7 +19,7 @@ for (const seed of [9, 21, 33]) {
   // ---- Hospital: sólo con Heridas rojas y $1k ----
   for (const [red, m, exp] of [[0, 99, null], [1, 0, null], [1, 1, 'hospital:'], [3, 99, 'hospital:']]) { P.wounds.red = red; P.wounds.green = 3 - Math.min(3, red); P.money = m; T(`hospital rojas ${red} $${m}`, offered(S, 'offerHospital', P), exp); }
   P.wounds.red = 0; P.wounds.green = 3;
-  // ---- Informer / Disguise: perder 1 notoriedad exige algún cubo abajo o en rojo ----
+  // ---- Informer / Disguise: se pueden usar aunque no queden cubos que perder (literal p. 19) ----
   for (const id of ['informer', 'disguise']) { const card = [...S.contactDeck, ...S.contactDisplay].find(c => c.id === id); if (!card) continue; P.contacts[0] = { ...card, t: 'contact', used: false }; P.money = 60; const sv = S.turn.reserve; S.turn.reserve = 0;
     const stage = card.step === 'A' ? 'avoid' : 'travel';
     for (const [bt, rd, exp] of [[0, 0, 1], [1, 0, 1], [0, 1, 1], [2, 2, 1]]) { P.cb = { bottom: bt, red: rd, blue: 9 - bt - rd }; const has = X.execOptions(S, P, stage).filter(o => o.a === 'contact' && o.slot === 0).length; T(`${id} cubos ${bt}/${rd}`, has, exp); }
