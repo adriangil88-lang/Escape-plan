@@ -57,4 +57,24 @@ function mesaText(S, P, viewer) {
     `Negocios visitados: ${m.bizVisited.join(', ') || '—'} · Casas Seguras: ${m.shVisited.join(', ') || '—'}`].concat(own(m) ? [`Plan de Escape: nº ${m.plan}` + (m.mission ? ` · Misión ${m.mission}` : '')] : []);
   function own(x) { return x.plan !== undefined; }
 }
-module.exports = { status, text, mesa, mesaText };
+
+// Información pública de reservas y tiendas (Tienda de Conveniencia, Contactos, Bandas, Negocios, Casas Seguras, pilas de Ciudad).
+function board(S) {
+  return {
+    equip: Object.assign({}, S.equip), gasStore: S.gasStore, fixersLeft: S.fixers.length,
+    contactDisplay: S.contactDisplay.map(c => c.id), contactDeck: S.contactDeck.length,
+    gangReserve: S.gangReserve, gangs: Object.keys(S.gangAt).filter(k => S.gangAt[k] > 0).map(k => k + '=' + S.gangAt[k]).sort(),
+    bizUnplaced: S.bizFree.length, shUnplaced: S.shFree.length,
+    bizClosed: Object.keys(S.bizClosed || {}).filter(k => S.bizClosed[k]).sort(),
+    visits: { biz: Object.keys(S.bizCubes).filter(k => S.bizCubes[k].length).map(k => k + ':' + S.bizCubes[k].length).sort(), sh: Object.keys(S.shCubes).filter(k => S.shCubes[k].length).map(k => k + ':' + S.shCubes[k].length).sort() },
+    bag: S.bag.length, stacks: 'ABCD'.split('').map(l => S.stacks[l].length), discSupply: S.discSupply,
+  };
+}
+function boardText(S) {
+  const b = board(S);
+  return [`Tienda: chaleco ${b.equip.vest} · sombrero ${b.equip.hat} · casco ${b.equip.helmet} · máscara ${b.equip.gasmask} · bidones ${b.gasStore} · Fixers en el mazo ${b.fixersLeft}`,
+    `Contactos a la vista: ${b.contactDisplay.join(', ') || '—'} · mazo ${b.contactDeck}`, `Bandas en reserva ${b.gangReserve} · en el tablero: ${b.gangs.join(', ') || '—'}`,
+    `Negocios sin colocar ${b.bizUnplaced} · Casas Seguras sin colocar ${b.shUnplaced} · cerrados: ${b.bizClosed.join(', ') || '—'}`,
+    `Visitas — Negocios: ${b.visits.biz.join(' ') || '—'} · Casas Seguras: ${b.visits.sh.join(' ') || '—'}`, `Saco de policías ${b.bag} · losetas de Ciudad por pila ${b.stacks.join('/')} · discos en reserva ${b.discSupply}`];
+}
+module.exports = { status, text, mesa, mesaText, board, boardText };

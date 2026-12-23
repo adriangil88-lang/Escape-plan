@@ -216,11 +216,12 @@ function labelBase(o, kind) {
 function showLog() { const L = $('#log'); const lines = S.log.slice(-40).map(x => typeof x === 'string' ? x : (x.text || JSON.stringify(x))); L.innerHTML = lines.map(t => '<div>' + t + '</div>').join(''); L.scrollTop = L.scrollHeight; }
 function hud() {
   const T = S.turn; const PARTS = ['Mañana', 'Tarde', 'Tarde-noche', 'Noche', 'Alba']; let h = `Día ${S.day}/3 · ${S.phase === 'action' ? PARTS[S.part] + (S.timeMarker % 2 === 1 ? ' (notoriedad)' : '') : (S.phase || '')}`;
-  $('#hud').textContent = h + ' · ' + VIEW.text(S);
+  $('#hud').textContent = h + ' · ' + VIEW.text(S); $('#hud').onclick = showBoard; $('#hud').style.cursor = 'pointer'; $('#hud').title = 'Toca para ver el tablero (tienda, contactos, bandas, visitas…)';
   const rows = S.players.map(P => `<tr class="${P.id === (S.pending && S.pending.player) ? 'cur' : ''}" data-mesa="${P.id}"><td style="color:#${(COLORS[P.color] || 0xffffff).toString(16).padStart(6, '0')}">${MOD.restHtml(P.color, P.restMoon) || '●'}</td><td>${P.name}${P.bot ? ' (bot)' : P.ai ? ' (IA ' + P.ai + ')' : ''}</td><td>$${P.money}k</td><td>N${P.level}</td><td>♥${P.wounds.green}/${P.wounds.red}</td><td title="Discos de Acción Extra · cubos de ingresos · bidones">⏺${P.discs} 💵${P.cubes} ⛽${P.gas || 0}</td><td>${P.escaped ? 'huido' : P.arrested ? 'detenido' : ''}</td><td>${P.power ? PWR.POWERS[P.power].split(' - ')[0] : ''}${P.mission ? (P.mission.revealed ? ' ✔' + P.mission.card : ' ?') : ''}</td></tr>`).join('');
   $('#players').innerHTML = '<table>' + rows + '</table>'; document.querySelectorAll('#players tr[data-mesa]').forEach(tr => tr.onclick = () => showMesa(S.players[+tr.dataset.mesa]));
   X.diffFloaters(S); if (lastDay != null && S.day > lastDay) A.sfx('day'); lastDay = S.day;
 }
+function showBoard() { const box = $('#insp'); box.innerHTML = `<div class="card" style="max-width:min(96vw,640px);max-height:90vh;overflow:auto;text-align:left"><h3>Tablero</h3><div style="font-size:13px;line-height:1.6">${[VIEW.text(S)].concat(VIEW.boardText(S)).map(t => '<div>' + t + '</div>').join('')}</div><button id="mesaX">Cerrar</button></div>`; box.style.display = 'flex'; $('#mesaX').onclick = () => { box.style.display = 'none'; }; }
 function showMesa(P) {
   const m = MOD.modImg, EQ = { helmet: 44, hat: 46, vest: 47, gasmask: 48 }, KEY = { brown: 58, black: 59, green: 60 };
   let money = ''; let r = P.money; for (const [v, i] of [[10, 80], [5, 79], [3, 78], [1, 77]]) while (r >= v) { money += m(i, 'height:34px'); r -= v; }
