@@ -434,3 +434,6 @@ oracle80 cubre: Disfraz con una sola opción en un helipuerto (exec.js:195), mis
 
 ## Auditoría nº63 (mutación OPS2 semilla 6301, 60 mutantes; 55 muertos + 5 supervivientes)
 oracle81 cubre: unlockAsset de un Activo ausente (engine.js:66), Chopper/Chopper2 sin disco extra (exec.js:306) y Fixer Motocicleta sólo con habilidades de banda (exec.js:202). Equivalentes: exec.js:215 (cae en `masterkey`, que sólo hace break) y exec.js:77 (la distancia de una celda a sí misma es 0, ya filtrada por d>=1). Sin cambios en src/.
+
+## Auditoría nº64 (mutación OPS2 semilla 6401, 60 mutantes; 51 muertos + 9 supervivientes)
+oracle82 cubre: pasos que no repiten nodos recorridos salvo Metro (turn.js:192, las dos variantes del filtro de Metro), `escapedPart` = día·10+parte del turno del escape (turn.js:355) y anuncio de Patrulla del día 3 (phases.js:76). Equivalentes: core.js:16 (PRNG), turn.js:173 ×2 (atajo de helipuerto, ver nº57), exec.js:185 (fastcar es paso 'A' y gascan sólo actúa en 'travel'), bots.js:70 y setup.js:103 (propiedades sin lectores). Sin cambios en src/.
