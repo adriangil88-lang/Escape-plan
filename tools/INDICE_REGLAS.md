@@ -1,6 +1,6 @@
 # Índice de reglas (auditoría nº67)
 
-1019 frases únicas: cubierta 570, no normativa 449, hueco 0. Ancla propia 445, amplia 71, prueba entera 54, revisadas a mano 22.
+1019 frases únicas: cubierta 545, no normativa 474, hueco 0. Ancla propia 479, amplia 22, prueba entera 44, revisadas a mano 38.
 
 ## Límites
 1. ANCLAJE HEURÍSTICO: la relación frase↔aserción de las frases no revisadas a mano se decide por vocabulario (glosario concepto EN → etiqueta ES, ponderado por rareza). "cubierta" significa «existe una aserción que habla de los mismos conceptos», NO «la aserción comprueba exactamente esa frase».

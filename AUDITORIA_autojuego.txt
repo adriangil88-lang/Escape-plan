@@ -130,3 +130,4 @@ Auditoría nº64: mutación OPS2 semilla 6401 (60). 4 huecos cubiertos con oracl
 Auditoría nº65: mutación OPS2 semilla 6501 (60). 1 hueco cubierto con oracle83; 3 equivalentes. src/ sin cambios.
 Auditoría nº66: oráculo de cobertura (tools/rules_coverage.js): 458 frases; 0 sin vigilar; 43 de nivel 1 por revisar.
 Auditoría nº67: índice de reglas con huellas (1019 frases únicas, 0 huecos, 10/10 corrupciones detectadas), modelo independiente del paso Evitar (oracle84), dudas D1-D6 dentro del oráculo, prueba visual móvil (4 fallos de interfaz corregidos: HUD solapado, ventanas no arrastrables, botón Empezar fuera de pantalla).
+Auditoría nº68: revisión a mano de frases débiles; oracle85 (notoriedad exhaustiva, preparación, casas seguras, llaves, coste de escape, helipad). 0 fallos de motor.

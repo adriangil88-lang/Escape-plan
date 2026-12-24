@@ -318,5 +318,238 @@
 "oracle27#no baja del fondo de la pista"
 ],
 "motivo": ""
+},
+"e5eaf25b109f": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#cubos tras op"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"dc9c31794773": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#cubos tras op"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"bae331f1ed12": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#cubos tras op"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"d86bdf3791a2": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#cubos tras op"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"9907297af612": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#cubos tras op"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"b1594701d776": {
+"estado": "cubierta",
+"anclas": [
+"oracle85## cubos de notoriedad en la parte inferior"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"64dc5714b5b9": {
+"estado": "cubierta",
+"anclas": [
+"oracle85## cubos de notoriedad en la parte inferior"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"4dfe40471d5f": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#mazo de patrulla"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"a5ff93a33399": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#activo acción extra desbloqueado"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"b2a73e57fc02": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#los # activos restantes"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"2bb6a2076ff8": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#sandra empieza en el hospital"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"a1ac584412d9": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#casa segura ya visitada no es visitable"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"3160f7ff789d": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#el bonus de visitar todas"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"f4b8cb35aa7c": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#negocio cerrado sin llave"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"25a95add3dba": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#negocio cerrado sin llave"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"0a48c3ab220c": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#el primero que escapa no paga"
+],
+"motivo": "sentencia revisada contra oracle85"
+},
+"66a46416baca": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"466a13c0ebb3": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"7a5bc91bdb15": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"672c78310286": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"bd713c8e8689": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"ece924bb5bc2": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"b3c285e3eb82": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"7978d58eb590": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"5a98ded929c4": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"1cbf3c97abf9": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"faa47c2c9b52": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"208f645acc94": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"ff2171f8159a": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"5ba52edc1dc8": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"6e0b97d2b8ad": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"b8ff92e4ed4c": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"370360aadd7e": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"1e2ed5318ad2": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"be723fcb4001": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"3431b1ff9ea4": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"bdbc00313497": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"81b2dfa370f9": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"fd54e2135258": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"14e0d0247a89": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"4e7911370b57": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+},
+"edf9315e6eaf": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#destinos del helipad"
+],
+"motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
+},
+"7c32821fa513": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#destinos del helipad"
+],
+"motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
+},
+"e3cc8346a8d0": {
+"estado": "cubierta",
+"anclas": [
+"oracle85#destinos del helipad"
+],
+"motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
 }
 }

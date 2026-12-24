@@ -59,6 +59,7 @@ echo "== oracle81 (desbloquear Activo, Chopper, Fixer Motocicleta)"; node test/o
 echo "== oracle82 (no repetir nodos salvo Metro, escapedPart, anuncio de Patrulla)"; node test/oracle82.js | tail -2
 echo "== oracle83 (autómatas Sandra/Costa y jugadores humanos/IA)"; node test/oracle83.js | tail -2
 echo "== oracle84 (modelo independiente del paso EVITAR: opciones y resultados exactos)"; node test/oracle84.js 400 ${2:-1} | head -3
+echo "== oracle85 (comprobaciones dirigidas por frase: cubos de notoriedad, preparación, Casas Seguras, llaves, coste de escape)"; node test/oracle85.js | head -2
 echo "== audit_indice_reglas (índice frase a frase, huellas, pruebas citadas, autoprueba, dudas)"; node test/audit_indice_reglas.js | grep -E "ÍNDICE|ancla|autoprueba|VIOLACIONES"
 echo "== rules_coverage (cobertura frase a frase del reglamento; falla si algún concepto no lo vigila ninguna prueba)"; node tools/rules_coverage.js | sed -n 3,12p
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
