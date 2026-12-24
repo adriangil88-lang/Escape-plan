@@ -1,0 +1,322 @@
+{
+"03f5c94b66c9": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"a8cf2496e5e2": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"05e2bfa2b5d6": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"d48c9bf90830": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"e54779590e82": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"4ebf9e6c75f0": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"a55714801289": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"650fd0b86df3": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"7c823f77d968": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"1cf8cc07b20a": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"0b6cd652ea61": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"964885fc8a20": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"39333f658e5f": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"9850a138b1b9": {
+"estado": "no_normativa",
+"motivo": "cita de película (rótulo decorativo)"
+},
+"d967cff16a0e": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"e3a555edf054": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"54403c0a8481": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"4d55203c5abb": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"e1a0baa92796": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"2ceee49119a6": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"dee2655f5eec": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"fc8b3a5e1007": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"a65a23769ed4": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"73ce159fdd4a": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"0824508acdd3": {
+"estado": "no_normativa",
+"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+},
+"3b25cbc7280b": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"14c0a61a5135": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"89e921a98354": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"69604a25a25f": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"6d12c23e9830": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"127241691235": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"647771331447": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"b4acfe26a7bd": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"4d64546d1f3f": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"dcaa49d67b23": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"b5150c4c6a11": {
+"estado": "no_normativa",
+"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+},
+"4d2d297fa830": {
+"estado": "cubierta",
+"anclas": [
+"oracle10#prep #: cara del tablero según jugadores"
+],
+"motivo": "componentes"
+},
+"a4e4fe0dea2c": {
+"estado": "cubierta",
+"anclas": [
+"oracle10#prep #: cara del tablero según jugadores"
+],
+"motivo": ""
+},
+"241371614dc3": {
+"estado": "cubierta",
+"anclas": [
+"oracle10#prep #: cara del tablero según jugadores"
+],
+"motivo": ""
+},
+"24407ad814b6": {
+"estado": "no_normativa",
+"motivo": "aclaración: el orden de colocación no importa (el motor no depende del orden)"
+},
+"0924a7e1e9c6": {
+"estado": "cubierta",
+"anclas": [
+"oracle10#prep #: tiempo en la casilla inicial"
+],
+"motivo": "cada jugador toma su tablero y piezas: setup"
+},
+"caa81db4920e": {
+"estado": "no_normativa",
+"motivo": "frase de introducción de una figura"
+},
+"940abbc5a3dd": {
+"estado": "no_normativa",
+"motivo": "quién empieza = quien robó un banco más recientemente: no verificable en digital (ver dudas: primer jugador)"
+},
+"6f4c8592d61c": {
+"estado": "cubierta",
+"anclas": [
+"oracle83#np#: sandra con # o # jugadores (pág. # y #)"
+],
+"motivo": ""
+},
+"a0af116f9d94": {
+"estado": "cubierta",
+"anclas": [
+"oracle25#grafo: conexiones entre regiones de losetas vecinas = parejas de terreno con ≥ # px de contacto",
+"oracle3#ciudad: opciones de colocación = losetas con ≥# vecinas y terreno coincidente"
+],
+"motivo": "esquina = 0 px de contacto"
+},
+"49c570cbd34f": {
+"estado": "cubierta",
+"anclas": [
+"oracle12#orden de turno: notoriedad ↓ y empates en orden invertido",
+"audit#r: día # empate => orden invertido"
+],
+"motivo": ""
+},
+"88fd51ad4ca0": {
+"estado": "cubierta",
+"anclas": [
+"oracle55#día # parte #: marcador en la casilla de acciones",
+"oracle12#orden de turno"
+],
+"motivo": ""
+},
+"ba1d534021d9": {
+"estado": "cubierta",
+"anclas": [
+"oracle82#escapedpart = día·# + parte del turno en que escapó (seed #)"
+],
+"motivo": ""
+},
+"d84b7ffa83cf": {
+"estado": "cubierta",
+"anclas": [
+"oracle32#noche con # disco: se ofrece",
+"oracle22#noche/amanecer: sólo con un disco que ya tenías antes de esta parte"
+],
+"motivo": ""
+},
+"1ed1f726a744": {
+"estado": "cubierta",
+"anclas": [
+"oracle23#descansar #: los contactos usados vuelven a estar disponibles",
+"oracle28#voltear: devuelve todo el equipo boca arriba"
+],
+"motivo": ""
+},
+"caf306a98300": {
+"estado": "cubierta",
+"anclas": [
+"oracle4",
+"oracle6"
+],
+"motivo": "acciones ejecutivas (test de prueba entera: citan \"ejecutiv\")"
+},
+"2a3c51e8509b": {
+"estado": "cubierta",
+"anclas": [
+"oracle4",
+"oracle6"
+],
+"motivo": "idem"
+},
+"0121c9f6349c": {
+"estado": "cubierta",
+"anclas": [
+"oracle4",
+"oracle6"
+],
+"motivo": "idem"
+},
+"5d9f7246e8b7": {
+"estado": "cubierta",
+"anclas": [
+"oracle4",
+"oracle6"
+],
+"motivo": "idem"
+},
+"5ac568d562f0": {
+"estado": "cubierta",
+"anclas": [
+"oracle33#fin de turno humano=#: hay acciones opcionales"
+],
+"motivo": ""
+},
+"80e5097f0e27": {
+"estado": "cubierta",
+"anclas": [
+"oracle34#sin activos bloqueados no se ofrece",
+"oracle20#contacto: a) caja, b) espacio vacío más a la izquierda (reordenando activos), c) sustituir un contacto"
+],
+"motivo": ""
+},
+"740d8071d36c": {
+"estado": "cubierta",
+"anclas": [
+"oracle75#iglesia: limosna + activo + contacto"
+],
+"motivo": ""
+},
+"ca98aa5a72ee": {
+"estado": "cubierta",
+"anclas": [
+"oracle17#colocar: no se puede sustituir un activo"
+],
+"motivo": ""
+},
+"89e54211a515": {
+"estado": "cubierta",
+"anclas": [
+"oracle3#umbral: líneas cruzadas al subir"
+],
+"motivo": ""
+},
+"f8007a33536a": {
+"estado": "cubierta",
+"anclas": [
+"oracle27#no baja del fondo de la pista"
+],
+"motivo": ""
+},
+"1ce331b84a6b": {
+"estado": "cubierta",
+"anclas": [
+"oracle27#no baja del fondo de la pista"
+],
+"motivo": ""
+}
+}

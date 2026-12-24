@@ -139,7 +139,7 @@ cv.addEventListener('pointerup', (e) => {
 let lastTap = { t: 0, x: 0, y: 0 };
 let downPos; cv.addEventListener('pointerdown', (e) => { downPos = [e.clientX, e.clientY]; ctl._moved = false; });
 cv.addEventListener('pointermove', (e) => { if (downPos && Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) ctl._moved = true; });
-function resize() { const w = innerWidth, h = innerHeight; document.body.dataset.lay = w >= 1000 ? 'pc' : (w >= 700 && h >= 600) ? 'tablet' : w > h ? 'phone-l' : 'phone-p'; if (S) try { render(); } catch (e) {} renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+function resize() { const w = innerWidth, h = innerHeight; document.body.dataset.lay = w >= 1000 ? 'pc' : (w >= 700 && h >= 600) ? 'tablet' : w > h ? 'phone-l' : 'phone-p'; if (S) try { render(); fitTop(); } catch (e) {} renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 let camGoal = null;
 const FOLLOW_OFF = new THREE.Vector3(0, 8, 6.5);
@@ -215,12 +215,21 @@ function labelBase(o, kind) {
   }
 }
 function showLog() { const L = $('#log'); const lines = S.log.slice(-40).map(x => typeof x === 'string' ? x : (x.text || JSON.stringify(x))); L.innerHTML = lines.map(t => '<div>' + t + '</div>').join(''); L.scrollTop = L.scrollHeight; }
+// Prueba visual nº67: el HUD (texto largo) no puede quedar bajo la barra de botones ni encima de la tabla de jugadores: se acota su ancho y se coloca la tabla (y el aviso del rival) justo debajo.
+function fitTop() {
+  const h = $('#hud'), pl = $('#players'), rv = $('#rival'), tb = $('#tb'); if (!h || !pl || !tb) return;
+  for (const e of [h, pl, rv]) if (e) { e.style.top = ''; e.style.maxWidth = ''; }
+  const lay = document.body.dataset.lay; if (document.body.classList.contains('lefty')) return;
+  const tr = tb.getBoundingClientRect();
+  if (lay === 'phone-l') h.style.maxWidth = Math.max(120, tr.left - 14) + 'px'; else if (lay === 'phone-p') h.style.maxWidth = (innerWidth - 16) + 'px';
+  pl.style.top = Math.ceil(h.getBoundingClientRect().bottom + 2) + 'px'; if (rv) rv.style.top = Math.ceil(pl.getBoundingClientRect().bottom + 8) + 'px';
+}
 function hud() {
   const T = S.turn; const PARTS = ['Mañana', 'Tarde', 'Tarde-noche', 'Noche', 'Alba']; let h = `Día ${S.day}/3 · ${S.phase === 'action' ? PARTS[S.part] + (S.timeMarker % 2 === 1 ? ' (notoriedad)' : '') : (S.phase || '')}`;
   $('#hud').textContent = h + ' · ' + VIEW.text(S); $('#hud').onclick = showBoard; $('#hud').style.cursor = 'pointer'; $('#hud').title = 'Toca para ver el tablero (tienda, contactos, bandas, visitas…)';
   const rows = S.players.map(P => `<tr class="${P.id === (S.pending && S.pending.player) ? 'cur' : ''}" data-mesa="${P.id}"><td style="color:#${(COLORS[P.color] || 0xffffff).toString(16).padStart(6, '0')}">${MOD.restHtml(P.color, P.restMoon) || '●'}</td><td>${P.name}${P.bot ? ' (bot)' : P.ai ? ' (IA ' + P.ai + ')' : ''}</td><td>$${P.money}k</td><td>N${P.level}</td><td>♥${P.wounds.green}/${P.wounds.red}</td><td title="Discos de Acción Extra · cubos de ingresos · bidones">⏺${P.discs} 💵${P.cubes} ⛽${P.gas || 0}</td><td>${P.escaped ? 'huido' : P.arrested ? 'detenido' : ''}</td><td>${P.power ? PWR.POWERS[P.power].split(' - ')[0] : ''}${P.mission ? (P.mission.revealed ? ' ✔' + P.mission.card : ' ?') : ''}</td></tr>`).join('');
   $('#players').innerHTML = '<table>' + rows + '</table>'; document.querySelectorAll('#players tr[data-mesa]').forEach(tr => tr.onclick = () => showMesa(S.players[+tr.dataset.mesa]));
-  X.diffFloaters(S); if (lastDay != null && S.day > lastDay) A.sfx('day'); lastDay = S.day;
+  fitTop(); X.diffFloaters(S); if (lastDay != null && S.day > lastDay) A.sfx('day'); lastDay = S.day;
 }
 function showBoard() { const box = $('#insp'); box.innerHTML = `<div class="card" style="max-width:min(96vw,640px);max-height:90vh;overflow:auto;text-align:left"><h3>Tablero</h3><div style="font-size:13px;line-height:1.6">${[VIEW.text(S)].concat(VIEW.boardText(S)).map(t => '<div>' + t + '</div>').join('')}</div><button id="mesaX">Cerrar</button></div>`; box.style.display = 'flex'; $('#mesaX').onclick = () => { box.style.display = 'none'; }; }
 function showMesa(P) {
@@ -509,3 +518,16 @@ function onNetMsg(msg) {
   if (!X.tutorialSeen() && !X.parseHash()) setTimeout(() => X.startTutorial(), 400);
 })();
 window.__EP = { setS: (s) => { S = s; }, label, KIND, E, K, PWR };
+
+// ---- Ventanas emergentes ARRASTRABLES (#modal .card, #insp .card): asa «⠿» arriba (táctil) o cualquier zona sin botones (ratón/lápiz); se mantienen dentro de la pantalla y vuelven al centro al cerrarse ----
+(function dragCards() {
+  for (const id of ['modal', 'insp']) { const host = document.getElementById(id); if (!host) continue;
+    const addGrip = () => { const c = host.querySelector('.card'); if (c && !c.querySelector('.grip')) { const g = document.createElement('div'); g.className = 'grip'; g.textContent = '⠿ arrastra para mover'; c.insertBefore(g, c.firstChild); } };
+    new MutationObserver(() => { addGrip(); if (getComputedStyle(host).display === 'none') { const c = host.querySelector('.card'); if (c) c.style.transform = ''; } }).observe(host, { childList: true, attributes: true, attributeFilter: ['style'] });
+    let st = null;
+    host.addEventListener('pointerdown', (e) => { const c = e.target.closest('.card'); if (!c || e.target.closest('button,select,input,a,textarea')) return; if (e.pointerType === 'touch' && !e.target.closest('.grip')) return;
+      const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(c.style.transform || ''); st = { c, x: e.clientX, y: e.clientY, tx: m ? +m[1] : 0, ty: m ? +m[2] : 0, id: e.pointerId }; try { c.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+    host.addEventListener('pointermove', (e) => { if (!st || e.pointerId !== st.id) return; let tx = st.tx + e.clientX - st.x, ty = st.ty + e.clientY - st.y; const c = st.c; c.style.transform = `translate(${tx}px,${ty}px)`;
+      const r = c.getBoundingClientRect(); let dx = 0, dy = 0; if (r.left < 0) dx = -r.left; if (r.right > innerWidth) dx = innerWidth - r.right; if (r.top < 0) dy = -r.top; if (r.bottom > innerHeight) dy = innerHeight - r.bottom; if (dx || dy) c.style.transform = `translate(${tx + dx}px,${ty + dy}px)`; });
+    const end = (e) => { if (st && e.pointerId === st.id) st = null; }; host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end); }
+})();

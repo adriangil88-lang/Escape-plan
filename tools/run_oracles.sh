@@ -58,9 +58,12 @@ echo "== oracle80 (Disfraz, misión sin usar, gasolina, Alcantarilla sin aislar)
 echo "== oracle81 (desbloquear Activo, Chopper, Fixer Motocicleta)"; node test/oracle81.js | tail -2
 echo "== oracle82 (no repetir nodos salvo Metro, escapedPart, anuncio de Patrulla)"; node test/oracle82.js | tail -2
 echo "== oracle83 (autómatas Sandra/Costa y jugadores humanos/IA)"; node test/oracle83.js | tail -2
+echo "== oracle84 (modelo independiente del paso EVITAR: opciones y resultados exactos)"; node test/oracle84.js 400 ${2:-1} | head -3
+echo "== audit_indice_reglas (índice frase a frase, huellas, pruebas citadas, autoprueba, dudas)"; node test/audit_indice_reglas.js | grep -E "ÍNDICE|ancla|autoprueba|VIOLACIONES"
 echo "== rules_coverage (cobertura frase a frase del reglamento; falla si algún concepto no lo vigila ninguna prueba)"; node tools/rules_coverage.js | sed -n 3,12p
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2
 node test/oracle_data.js | tail -1
 for o in audit oracle2 oracle3 oracle4 oracle5 oracle6 oracle7 oracle8 oracle9 oracle10 oracle11 oracle12 oracle13 oracle14 oracle15 oracle16 oracle17 oracle18 oracle19 oracle20 oracle21 oracle22 oracle23 oracle24 oracle25 oracle26 oracle28 oracle30; do echo "== $o"; node test/$o.js ${1:-100} ${2:-1} 2>&1 | sed -n '/VIOLACIONES/,/COBERTURA/p' | grep -v COBERTURA | head -20; done
 echo "== oracle6 (misiones/habilidades pre-reveladas)"; PREREVEAL=1 node test/oracle6.js ${1:-100} ${2:-1} 2>&1 | sed -n "/VIOLACIONES/,/COBERTURA/p" | grep -v COBERTURA | head -20
+echo "== prueba visual (manual, lenta): python3 tools/audit_visual.py ui/dist/index.html 60"
