@@ -22,18 +22,18 @@ function mOptions(m) { const out = new Set(); const distinct = (f) => { const s 
   m.items.forEach((it, i) => { if (!it || it.used) return; for (const k of distinct(e => typed(e.t, M_EQUIP[it.id]))) out.add(`equip|${i}|${k}|`); });
   m.contacts.forEach((c, i) => { if (!c || c.used || c.step === 'T' || !M_CONTACT[c.kind]) return; // Contactos de VIAJE (icono T) no se usan al evitar
     if (m.money < c.cost + (m.dasilva ? 1 : 0)) return; const def = M_CONTACT[c.kind];
-    if (def.kind === 'gang') { out.add(`contact|${i}|:|noto`); for (const cell of new Set(m.list.filter(e => e.t !== '$').map(e => e.cell))) out.add(`contact|${i}|${cell}:|avoid`); } // Banda: 1 de 3 habilidades (pág. 19): perder 1 notoriedad o evitar toda una loseta (icono de la ficha)
+    if (def.kind === 'gang') { out.add(`contact|${i}|:|noto`); for (const cell of new Set(m.list.map(e => e.cell))) out.add(`contact|${i}|${cell}:|avoid`); } // Banda: 1 de 3 habilidades (pág. 19): perder 1 notoriedad o evitar toda una loseta (icono de la ficha)
     else if (def.kind === 'heal') out.add(`contact|${i}|:|`); // Médico: «Heal 1 Wound» (sin herida roja no tiene efecto; duda D3)
     else if (def.kind === 'one') for (const k of distinct(() => true)) out.add(`contact|${i}|${k}|`);
-    else { const cells = new Set(m.list.filter(e => e.t !== '$' && (!c.types || typed(e.t, c.types))).map(e => e.cell)); for (const cell of cells) out.add(`contact|${i}|${cell}:|`); } });
+    else { const cells = new Set(m.list.filter(e => !c.types || (e.t !== '$' && typed(e.t, c.types))).map(e => e.cell)); for (const cell of cells) out.add(`contact|${i}|${cell}:|`); } });
   return out; }
 function mApply(m, sig) { const [a, slot, tgt, ab] = sig.split('|'); if (a === 'firstaid') { m.firstAid = true; return; } const i = Number(slot); const [cell, t] = tgt.split(':');
   if (a === 'equip') { const j = m.list.findIndex(e => String(e.cell) === cell && e.t === t); m.list.splice(j, 1); m.items[i].used = true; return; }
   const c = m.contacts[i]; m.money -= c.cost + (m.dasilva ? 1 : 0); if (c.star) m.noto++; const def = M_CONTACT[c.kind];
   if (def.kind === 'heal') { /* sin heridas rojas: nada que curar */ }
-  else if (def.kind === 'gang') { if (ab === 'noto') m.noto--; else m.list = m.list.filter(e => !(String(e.cell) === cell && e.t !== '$')); }
+  else if (def.kind === 'gang') { if (ab === 'noto') m.noto--; else m.list = m.list.filter(e => !(String(e.cell) === cell)); }
   else if (def.kind === 'one') { const j = m.list.findIndex(e => String(e.cell) === cell && e.t === t); m.list.splice(j, 1); }
-  else m.list = m.list.filter(e => !(String(e.cell) === cell && e.t !== '$' && (!c.types || typed(e.t, c.types))));
+  else m.list = m.list.filter(e => !(String(e.cell) === cell && (!c.types || (e.t !== '$' && typed(e.t, c.types)))));
   c.used = true; }
 function mResolve(m) { let w = 0, pay = 0; for (const e of m.list) { if (e.t === '$') { const p = 3 + (m.dasilva ? 1 : 0); if (m.money >= p) { m.money -= p; pay += p; } else w += 2; } else w++; } return { w, pay }; }
 // ------------------------------ GENERADOR (sesgado a casos frontera) ------------------------------

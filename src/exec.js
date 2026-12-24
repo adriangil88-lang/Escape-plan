@@ -55,7 +55,7 @@ function avoidTargetsSingle(S, types, mk) {
 function avoidTargetsTile(S, types, mk) {
   const av = S.turn.av; const r = [], seen = new Set();
   for (const e of av.list) {
-    if (e.t === '$') continue;
+    // pág. 23: «Although Costa is a Police Officer…»: «TODOS los policías de una loseta» lo incluye; un tipo concreto (Federal/Condado/SWAT) no, porque Costa no tiene tipo
     if (types && types !== 'any' && !(e.t === '*' || types.includes(e.t))) continue;
     if (seen.has(e.cell)) continue; seen.add(e.cell); r.push(mk({ cell: e.cell }));
   }
@@ -67,7 +67,7 @@ function avoidSingleApply(S, t) {
 }
 function avoidTileApply(S, t, types) {
   const av = S.turn.av;
-  av.list = av.list.filter(e => !(e.cell === t.cell && e.t !== '$' && (!types || types === 'any' || e.t === '*' || types.includes(e.t))));
+  av.list = av.list.filter(e => !(e.cell === t.cell && (!types || types === 'any' || (e.t !== '$' && (e.t === '*' || types.includes(e.t))))));
 }
 
 // --------- movimiento especial (heli) ---------

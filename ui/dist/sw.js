@@ -1,4 +1,4 @@
-const V='ep-5e4f5bd1';const F=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "pdf/hojas_ayuda.pdf", "pdf/reglamento_2022.pdf", "pdf/reglamento_mod_EN.pdf", "pdf/upgrade_pack.pdf"];
+const V='ep-bc3cb8bc';const F=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "pdf/hojas_ayuda.pdf", "pdf/reglamento_2022.pdf", "pdf/reglamento_mod_EN.pdf", "pdf/upgrade_pack.pdf"];
 const say=async m=>{for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage(m)};
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);let n=0;await Promise.all(F.map(async u=>{const r=await fetch(new Request(u,{cache:'reload'}));if(!r.ok)throw new Error(u+' '+r.status);await c.put(u,r);say({t:'prog',n:++n,of:F.length})}));await say({t:'ready',v:V});await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>say({t:'active',v:V})))});
