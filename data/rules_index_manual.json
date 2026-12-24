@@ -992,5 +992,12 @@
    "oracle86#acciones extra ganadas por contactos y por completar grupo/# casas seguras"
   ],
   "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "192443035664": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle16#costa: siempre escapa"
+  ],
+  "motivo": "Costa siempre escapa (pág. 23); rescatada del filtro «título» por el barrido de no normativas (oracle89 parte C)"
  }
 }
