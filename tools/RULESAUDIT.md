@@ -437,3 +437,6 @@ oracle81 cubre: unlockAsset de un Activo ausente (engine.js:66), Chopper/Chopper
 
 ## Auditoría nº64 (mutación OPS2 semilla 6401, 60 mutantes; 51 muertos + 9 supervivientes)
 oracle82 cubre: pasos que no repiten nodos recorridos salvo Metro (turn.js:192, las dos variantes del filtro de Metro), `escapedPart` = día·10+parte del turno del escape (turn.js:355) y anuncio de Patrulla del día 3 (phases.js:76). Equivalentes: core.js:16 (PRNG), turn.js:173 ×2 (atajo de helipuerto, ver nº57), exec.js:185 (fastcar es paso 'A' y gascan sólo actúa en 'travel'), bots.js:70 y setup.js:103 (propiedades sin lectores). Sin cambios en src/.
+
+## Auditoría nº65 (mutación OPS2 semilla 6501, 60 mutantes; 56 muertos + 4 supervivientes)
+oracle83 cubre: Sandra (1-2 jugadores, pág. 5/23) y Lt. Costa (sólo solitario, pág. 23) son autómatas no humanos y sin IA; los jugadores reales respetan human/ai (setup.js:9). Equivalentes: phases.js:280 (dst===src ya queda fuera por d<d), turn.js:173 (atajo de helipuerto, nº57), bots.js:65 (la búsqueda de reserva por bizAt sólo se alcanza si findLoc falla, y findLoc ya resuelve cualquier Negocio/Casa Segura colocados). Sin cambios en src/.

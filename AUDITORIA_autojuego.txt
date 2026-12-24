@@ -127,3 +127,4 @@ Cambio nº62: Primeros Auxilios/Médico/Activo curar ofrecidos sin heridas rojas
 Auditoría nº62: mutación OPS2 semilla 6201 (60). 4 huecos cubiertos con oracle80; 4 equivalentes. src/ sin cambios.
 Auditoría nº63: mutación OPS2 semilla 6301 (60). 3 huecos cubiertos con oracle81; 2 equivalentes. src/ sin cambios.
 Auditoría nº64: mutación OPS2 semilla 6401 (60). 4 huecos cubiertos con oracle82; 6 equivalentes. src/ sin cambios.
+Auditoría nº65: mutación OPS2 semilla 6501 (60). 1 hueco cubierto con oracle83; 3 equivalentes. src/ sin cambios.
