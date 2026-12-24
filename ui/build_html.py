@@ -38,10 +38,27 @@ html = open('index.tpl.html').read().replace('<!--ASSETS-->', '\n'.join(assets))
 open('dist/index.html', 'w').write(html)
 print(len(html) // 1024, 'KB')
 import hashlib
-ver = hashlib.md5(html.encode()).hexdigest()[:8]
-files = ['./', 'index.html'] + sorted('pdf/' + f for f in os.listdir('dist/pdf')) if os.environ.get('EXT') and os.path.isdir('dist/pdf') else ['./', 'index.html']
-open('dist/sw.js', 'w').write("""const C='ep-%s';const F=%s;
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(x=>{if(x.ok){const y=x.clone();caches.open(C).then(c=>c.put(e.request,y))}return x}).catch(()=>caches.match('index.html'))))});
+from PIL import Image, ImageDraw, ImageFont
+def icon(n):
+    im = Image.new('RGB', (n, n), '#10151c'); d = ImageDraw.Draw(im); d.ellipse([n*0.12, n*0.12, n*0.88, n*0.88], fill='#1f6feb')
+    try: f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(n*0.36))
+    except Exception: f = ImageFont.load_default()
+    d.text((n/2, n/2), 'EP', fill='white', font=f, anchor='mm'); return im
+icon(192).save('dist/icon-192.png'); icon(512).save('dist/icon-512.png')
+open('dist/manifest.webmanifest', 'w').write(json.dumps({'name': 'Escape Plan', 'short_name': 'Escape Plan', 'description': 'Escape Plan digital: partidas contra la IA, sin conexión', 'start_url': './', 'scope': './', 'display': 'standalone', 'display_override': ['standalone', 'fullscreen'], 'orientation': 'any', 'background_color': '#10151c', 'theme_color': '#10151c', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}))
+pdfs = sorted('pdf/' + f for f in os.listdir('dist/pdf')) if os.environ.get('EXT') and os.path.isdir('dist/pdf') else []
+files = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'] + pdfs
+h = hashlib.md5(html.encode())
+for f in files[2:]:
+    if os.path.exists('dist/' + f): h.update(open('dist/' + f, 'rb').read())
+ver = h.hexdigest()[:8]
+# sw.js: la versión V cambia con el contenido (sin cambio en sw.js el navegador no detecta versión nueva). Instalación ATÓMICA (si falla un fichero no se activa a medias),
+# con cache:'reload' para saltarse la caché HTTP de GitHub Pages (max-age=600), skipWaiting + clients.claim, y borrado de cachés antiguas. Avisa a la página del progreso.
+open('dist/sw.js', 'w').write("""const V='ep-%s';const F=%s;
+const say=async m=>{for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage(m)};
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);let n=0;await Promise.all(F.map(async u=>{const r=await fetch(new Request(u,{cache:'reload'}));if(!r.ok)throw new Error(u+' '+r.status);await c.put(u,r);say({t:'prog',n:++n,of:F.length})}));await say({t:'ready',v:V});await self.skipWaiting()})())});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>say({t:'active',v:V})))});
+self.addEventListener('message',e=>{if(e.data==='ver')e.source.postMessage({t:'ver',v:V})});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(x=>{if(x.ok&&new URL(e.request.url).origin===location.origin){const y=x.clone();caches.open(V).then(c=>c.put(e.request,y))}return x}).catch(()=>caches.match('index.html'))))});
 """ % (ver, json.dumps(files)))
+print('sw', ver, len(files), 'ficheros')

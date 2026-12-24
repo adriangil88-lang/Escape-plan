@@ -453,3 +453,9 @@ No juega partidas: trocea el reglamento (Base + Upgrade Pack) en frases con regl
 
 ## Auditoría nº68: revisión a mano de las frases de ancla débil (oracle85)
 De las 121 frases con ancla amplia o de prueba entera, se revisaron a mano 62: 25 eran ejemplos/enlaces (pasan a no normativas) y 37 pasaron a ancla dirigida en `test/oracle85.js`, con modelo propio: cubos de notoriedad (13.440 secuencias exhaustivas desde todos los repartos), preparación (1-5 jugadores), Casas Seguras una vez, negocio cerrado con/sin llave, coste de escape, Hospital sin policías y destinos del Helipad/Heliport (BFS propio). Mutaciones: 9 de 9 detectadas (tras reforzar la prueba, 2 supervivientes iniciales eran huecos de la prueba y se cerraron). Quedan ~58 frases con ancla amplia o de prueba entera (Sandra/Costa págs. 22-23, movimiento de policías, huida): están declaradas como límite dentro de `test/audit_indice_reglas.js`; ninguna ha dado fallo, pero no tienen aserción dirigida.
+
+## Modo sin conexión y autoactualización (PWA) — nº69
+- Service worker `sw.js` generado en cada build con versión `ep-<hash del contenido>` (cambia en cada subida), instalación atómica con `cache:'reload'`, skipWaiting/clients.claim, borrado de cachés viejas. Manifest y iconos reales (standalone). Registro con `updateViaCache:'none'` y `reg.update()` al abrir, al volver a primer plano, en `pageshow` y cada 30 min.
+- Menú: estado «Preparando / Descargando n/N / Instalación completa / Listo para jugar sin conexión»; botón «Instalar app» si el navegador lo ofrece; los botones Online se desactivan sin red (la IA sigue).
+- Actualización: en el menú se aplica sola; a mitad de partida sale la barra «Hay una versión nueva» con «Actualizar» y ✕, sin recargar.
+- Oráculo `tools/audit_pwa.py` (Chrome real): instalación, recarga sin red, partida sin red, detección de versión nueva, barra, Actualizar, autoaplicación en el menú, sin errores JS. Límites declarados dentro del script.

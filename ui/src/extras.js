@@ -140,13 +140,26 @@ export function perfFrame() {
 
 // ---------- PWA ----------
 export function setupPWA() {
-  try {
-    const icon = makeIcon(192), icon5 = makeIcon(512);
-    const mf = { name: 'Escape Plan', short_name: 'Escape Plan', start_url: '.', display: 'fullscreen', orientation: 'any', background_color: '#10151c', theme_color: '#10151c', icons: [{ src: icon, sizes: '192x192', type: 'image/png' }, { src: icon5, sizes: '512x512', type: 'image/png' }] };
-    const l = document.createElement('link'); l.rel = 'manifest'; l.href = URL.createObjectURL(new Blob([JSON.stringify(mf)], { type: 'application/manifest+json' })); document.head.appendChild(l);
-    const ti = document.createElement('link'); ti.rel = 'apple-touch-icon'; ti.href = icon5; document.head.appendChild(ti);
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { const d = document.createElement('div'); d.textContent = '✔ Disponible sin conexión'; d.style.cssText = 'position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#1a7f37;color:#fff;padding:6px 12px;border-radius:8px;z-index:40;font-size:13px'; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }).catch(() => {});
-  } catch (e) {}
+  const $ = (q) => document.querySelector(q); const offl = $('#offl'); let pending = false, deferred = null;
+  const menuOpen = () => { const m = $('#menu'); return !!m && getComputedStyle(m).display !== 'none'; };
+  const setOffl = (txt, cls) => { if (offl) { offl.textContent = txt; offl.className = cls || ''; if (deferred) { const b = document.createElement('button'); b.textContent = '⬇ Instalar app'; b.style.cssText = 'margin-left:8px;padding:4px 10px'; b.onclick = async () => { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; b.remove(); }; offl.appendChild(b); } } };
+  const netState = () => { const on = navigator.onLine; for (const id of ['onHost', 'onJoin']) { const b = $('#' + id); if (b) { b.disabled = !on; b.title = on ? '' : 'Sin conexión: el modo online necesita internet (la partida contra la IA funciona igual)'; } } return on; };
+  const toast = (t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:8px;z-index:70;font-size:14px'; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); };
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (offl && offl.className === 'ok') setOffl(offl.firstChild.textContent, 'ok'); });
+  window.addEventListener('offline', () => { netState(); toast('Sin conexión: puedes seguir jugando contra la IA'); }); window.addEventListener('online', () => { netState(); if (reg) reg.update().catch(() => {}); });
+  netState(); let reg = null;
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) { setOffl('Modo sin conexión no disponible en este navegador (ábrelo desde la dirección de la app)', 'no'); return; }
+  const hadCtl = !!navigator.serviceWorker.controller; setOffl(hadCtl ? '✔ Listo para jugar sin conexión' : 'Preparando el modo sin conexión…', hadCtl ? 'ok' : '');
+  navigator.serviceWorker.addEventListener('message', (e) => { const d = e.data || {}; if (d.t === 'prog') setOffl(`⬇ Descargando para jugar sin conexión… ${d.n}/${d.of}`, ''); else if (d.t === 'ready') setOffl('✔ Instalación completa: ya puedes jugar sin conexión', 'ok'); });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadCtl) return; // primera instalación: nada que actualizar
+    if (menuOpen()) { location.reload(); return; } // en el menú: se actualiza sola
+    pending = true; const bar = $('#updBar'); if (bar) bar.style.display = 'flex'; }); // a mitad de partida NO se recarga sola: aviso con botón
+  document.addEventListener('click', (ev) => { const t = ev.target; if (!t || !t.id) return; if (t.id === 'updGo') location.reload(); else if (t.id === 'updX') $('#updBar').style.display = 'none'; }); // delegado: la barra se parsea después del script
+  setInterval(() => { if (pending && menuOpen()) location.reload(); }, 3000); // al volver al menú se aplica lo pendiente
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => { reg = r; r.update().catch(() => {});
+    const chk = () => { if (navigator.onLine) r.update().catch(() => {}); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chk(); }); window.addEventListener('pageshow', chk); setInterval(chk, 30 * 60 * 1000);
+    return navigator.serviceWorker.ready; }).then(() => { if (hadCtl || navigator.serviceWorker.controller) setOffl('✔ Listo para jugar sin conexión', 'ok'); }).catch(() => setOffl('No se pudo preparar el modo sin conexión', 'no'));
 }
 function makeIcon(n) {
   const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d');
