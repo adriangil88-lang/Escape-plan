@@ -240,34 +240,27 @@
  "caf306a98300": {
   "estado": "cubierta",
   "anclas": [
-   "oracle4",
-   "oracle6"
+   "oracle88#tras descansar se ofrece el final de turno con las acci"
   ],
-  "motivo": "acciones ejecutivas (test de prueba entera: citan \"ejecutiv\")"
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
  },
  "2a3c51e8509b": {
-  "estado": "cubierta",
-  "anclas": [
-   "oracle4",
-   "oracle6"
-  ],
-  "motivo": "idem"
+  "estado": "no_normativa",
+  "motivo": "frase introductoria: \"hay varias Acciones Ejecutivas\" (no impone ninguna regla; cada una se audita aparte)"
  },
  "0121c9f6349c": {
   "estado": "cubierta",
   "anclas": [
-   "oracle4",
-   "oracle6"
+   "oracle88#una carta con símbolo de paso sólo se puede usar durant"
   ],
-  "motivo": "idem"
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
  },
  "5d9f7246e8b7": {
   "estado": "cubierta",
   "anclas": [
-   "oracle4",
-   "oracle6"
+   "oracle88#se puede usar cualquier número de acciones ejecutivas e"
   ],
-  "motivo": "idem"
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
  },
  "5ac568d562f0": {
   "estado": "cubierta",
@@ -788,5 +781,216 @@
    "oracle87#en la salida se puede elegir no escapar"
   ],
   "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "91ba2283caa1": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#la #ª carta de patrulla sobre una salida pone encima un"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "c7f960bd604b": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#cuando aparece la loseta de la salida, la pila sigue si",
+   "oracle88#visitar la salida cerrada ofrece ingresos o tomar una l"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "0aff71556e60": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#usar la ficha de noche la gasta y da a ese jugador su t",
+   "oracle88#no usarla no gasta ninguna ficha",
+   "oracle88#de noche sólo reciben la oferta los jugadores con ficha"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "fbbcf58b56af": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#en las partes # y # cada jugador (y sandra/costa) hace"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "eda00cb78b11": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#el agua se cruza con normalidad sólo si algún espacio d",
+   "oracle88#con ferry en la masa de agua se puede entrar en ella (p",
+   "oracle88#nunca se ofrece entrar a un agua sin ferry con movimien"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "747862069630": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#empezar el turno en un"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "c693aa7a77f4": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#curar mueve # cubo de heridas rojas a verdes (verde"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "bd8f2758b323": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#hay planes de escape que dan ingresos exactamente en ba"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "31e3d01c8c06": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#elegir la ficha: +# ficha de acción extra",
+   "oracle88#el bonus de un grupo sólo se cobra una vez",
+   "oracle88#al final del turno en que completas un grupo puedes elegir el bonus"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "700312063959": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#desbloquear un activo del grupo cuesta exactamente # de",
+   "oracle88#al final del turno en que completas un grupo puedes elegir el bonus"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "661a247ed41c": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#se puede elegir cualquier fixer de la pila que puedas p",
+   "oracle88#se paga el precio del fixer elegido",
+   "oracle88#la loseta va a un espacio vacío o reemplaza otra que no"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "b2835959d928": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#sustituir una loseta que no es activo da # de notorieda"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "b7f5b9ea50b8": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#el activo de acción extra se ofrece si quedan fichas en",
+   "oracle88#tomar la ficha de acción extra: +# ficha",
+   "oracle88#sin fichas en la reserva no se ofrece"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "f63f3d3d5173": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#la llave maestra permite visitar un negocio cerrado (só",
+   "oracle88#la llave maestra abre cualquier taquilla cuyo mínimo al"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "8e3fd5c61de9": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#sandra nunca descansa: su ficha de descanso no se gira"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "d6c9b2667df6": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#una vez al día, durante tu turno, puedes tomar # contac",
+   "oracle88#tomar la carta: +# contacto y la ficha de poder se gira"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "bb82b12b23ff": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#si la habilidad es de una vez al día, la ficha de poder",
+   "oracle88#al comenzar el día siguiente la ficha de poder vuelve a"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "2a8685e82cd4": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#el activo move"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "5dbc2aae7bb7": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#el activo move"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "1411792b1fcd": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#el activo move"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "dfc68409c77f": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#el activo move"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "3537a18589a8": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#sólo cuenta como «salida» la loseta de partida"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "9ddd10af7385": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#sólo cuenta como «salida» la loseta de partida"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "c0e7929b1f89": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#sólo cuenta como «salida» la loseta de partida"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "c8b454212339": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#cruzar un umbral: todos los jugadores con menos notoriedad"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "b84d0bf37e33": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle88#cruzar un umbral: todos los jugadores con menos notoriedad"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle88)"
+ },
+ "eac31020ec28": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#acciones extra ganadas por contactos y por completar grupo/# casas seguras"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "85cc945a981b": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#acciones extra ganadas por contactos y por completar grupo/# casas seguras"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
  }
 }

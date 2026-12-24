@@ -71,3 +71,4 @@ echo "== prueba visual (manual, lenta): python3 tools/audit_visual.py ui/dist/in
 echo "== pwa =="; python3 tools/audit_pwa.py ui/dist 2>&1 | tail -3
 echo "== oracle86 (modelo independiente de Sandra y Costa: turno, notoriedad, Contactos, fichas, tiendas, salidas, umbrales)"; node test/oracle86.js | head -2
 echo "== oracle87 (policías, losetas, desbloqueo, escapar, fin de partida)"; node test/oracle87.js | head -2
+echo "== oracle88 (frases con ancla débil: salidas, noche, ferry, metro, bonus, llave maestra, K2…)"; node test/oracle88.js | head -2
