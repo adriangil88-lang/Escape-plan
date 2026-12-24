@@ -215,7 +215,7 @@ function travelOptions(S, P) {
   // escapar (día 3, salida abierta)
   if (S.day === 3 && n.kind === 'loc' && /^exit/.test(n.name)) {
     const id = Number(n.name.slice(4));
-    if (S.patrol[id] === 1 && !S.blocked[id]) { const cost = escapeCost(S, P); if (P.money >= cost) r.push({ a: 'escape' }); }
+    if (S.patrol[id] === 1 && !S.blocked[id]) { const cost = escapeCost(S, P); r.push(P.money >= cost ? { a: 'escape' } : { a: 'escape', broke: true }); } // pág. 21: «If you do not have enough money to escape the city, you are arrested and out of the game»: se puede elegir salir sin dinero y entonces te arrestan
   }
   for (const o of X.execOptions(S, P, 'travel')) {
     // Pág. 18: «Any number of Executive Actions can be used during your turn»: no se oculta ninguna por quedarte sin dinero para la Visita (el jugador decide).
@@ -350,6 +350,7 @@ STEP.afterAvoid.run = function (S) {
   const T = S.turn;
   if (T.escaping) {
     const P = S.players[T.pid];
+    if (P.money < T.escapeCost) { P.arrested = true; log(S, `${P.name} no puede pagar la salida ($${T.escapeCost}k): es arrestado y queda fuera de la partida`); pushFront(S, { s: 'turnEndFinal', a: { pid: P.id } }); return; }
     P.money -= T.escapeCost;
     P.escaped = true; P.escapeRank = S.escapedCount; S.escapedCount++;
     P.lastCell = K.cellOfKey(T.pos); P.escapedPart = S.day * 10 + S.part;

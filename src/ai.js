@@ -258,6 +258,7 @@ class Policy {
     return opts[idx];
   }
   decideTravel(S, P, opts) {
+    opts = opts.filter(o => !(o.a === 'escape' && o.broke)); // la IA nunca elige salir sin dinero (sería arrestada)
     const T = S.turn;
     // 1) escoger destino (una vez por turno de movimiento, o si el plan dejó de ser válido)
     let plan = T.plan;

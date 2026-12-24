@@ -181,6 +181,7 @@ function detalle(o, kind) {
   else if (o.to != null && nodes()[o.to]) x.push(`destino ${nodes()[o.to].key}`);
   if (o.cell != null) x.push(`casilla ${o.cell}`);
   if (o.t && TN[o.t]) x.push(o.t === '*' || o.t === '$' ? `objetivo ${TN[o.t]}` : `policía ${TN[o.t]}`);
+  if (o.a === 'escape' && o.broke) x.push('⚠ sin dinero suficiente: te arrestarán');
   if (o.a === 'end' && o.key) x.push('abriendo con ' + keyTxt(o.key));
   if (o.slot != null && (o.a === 'contact' || o.a === 'equip' || o.a === 'fixer')) x.push('hueco ' + (o.slot + 1));
   if (o.a === 'gang' && o.at) x.push('casilla ' + K.cellOfKey(o.at));

@@ -1,555 +1,792 @@
 {
-"03f5c94b66c9": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"a8cf2496e5e2": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"05e2bfa2b5d6": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"d48c9bf90830": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"e54779590e82": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"4ebf9e6c75f0": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"a55714801289": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"650fd0b86df3": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"7c823f77d968": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"1cf8cc07b20a": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"0b6cd652ea61": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"964885fc8a20": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"39333f658e5f": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"9850a138b1b9": {
-"estado": "no_normativa",
-"motivo": "cita de película (rótulo decorativo)"
-},
-"d967cff16a0e": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"e3a555edf054": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"54403c0a8481": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"4d55203c5abb": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"e1a0baa92796": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"2ceee49119a6": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"dee2655f5eec": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"fc8b3a5e1007": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"a65a23769ed4": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"73ce159fdd4a": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"0824508acdd3": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
-},
-"3b25cbc7280b": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"14c0a61a5135": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"89e921a98354": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"69604a25a25f": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"6d12c23e9830": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"127241691235": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"647771331447": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"b4acfe26a7bd": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"4d64546d1f3f": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"dcaa49d67b23": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"b5150c4c6a11": {
-"estado": "no_normativa",
-"motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
-},
-"4d2d297fa830": {
-"estado": "cubierta",
-"anclas": [
-"oracle10#prep #: cara del tablero según jugadores"
-],
-"motivo": "componentes"
-},
-"a4e4fe0dea2c": {
-"estado": "cubierta",
-"anclas": [
-"oracle10#prep #: cara del tablero según jugadores"
-],
-"motivo": ""
-},
-"241371614dc3": {
-"estado": "cubierta",
-"anclas": [
-"oracle10#prep #: cara del tablero según jugadores"
-],
-"motivo": ""
-},
-"24407ad814b6": {
-"estado": "no_normativa",
-"motivo": "aclaración: el orden de colocación no importa (el motor no depende del orden)"
-},
-"0924a7e1e9c6": {
-"estado": "cubierta",
-"anclas": [
-"oracle10#prep #: tiempo en la casilla inicial"
-],
-"motivo": "cada jugador toma su tablero y piezas: setup"
-},
-"caa81db4920e": {
-"estado": "no_normativa",
-"motivo": "frase de introducción de una figura"
-},
-"940abbc5a3dd": {
-"estado": "no_normativa",
-"motivo": "quién empieza = quien robó un banco más recientemente: no verificable en digital (ver dudas: primer jugador)"
-},
-"6f4c8592d61c": {
-"estado": "cubierta",
-"anclas": [
-"oracle83#np#: sandra con # o # jugadores (pág. # y #)"
-],
-"motivo": ""
-},
-"a0af116f9d94": {
-"estado": "cubierta",
-"anclas": [
-"oracle25#grafo: conexiones entre regiones de losetas vecinas = parejas de terreno con ≥ # px de contacto",
-"oracle3#ciudad: opciones de colocación = losetas con ≥# vecinas y terreno coincidente"
-],
-"motivo": "esquina = 0 px de contacto"
-},
-"49c570cbd34f": {
-"estado": "cubierta",
-"anclas": [
-"oracle12#orden de turno: notoriedad ↓ y empates en orden invertido",
-"audit#r: día # empate => orden invertido"
-],
-"motivo": ""
-},
-"88fd51ad4ca0": {
-"estado": "cubierta",
-"anclas": [
-"oracle55#día # parte #: marcador en la casilla de acciones",
-"oracle12#orden de turno"
-],
-"motivo": ""
-},
-"ba1d534021d9": {
-"estado": "cubierta",
-"anclas": [
-"oracle82#escapedpart = día·# + parte del turno en que escapó (seed #)"
-],
-"motivo": ""
-},
-"d84b7ffa83cf": {
-"estado": "cubierta",
-"anclas": [
-"oracle32#noche con # disco: se ofrece",
-"oracle22#noche/amanecer: sólo con un disco que ya tenías antes de esta parte"
-],
-"motivo": ""
-},
-"1ed1f726a744": {
-"estado": "cubierta",
-"anclas": [
-"oracle23#descansar #: los contactos usados vuelven a estar disponibles",
-"oracle28#voltear: devuelve todo el equipo boca arriba"
-],
-"motivo": ""
-},
-"caf306a98300": {
-"estado": "cubierta",
-"anclas": [
-"oracle4",
-"oracle6"
-],
-"motivo": "acciones ejecutivas (test de prueba entera: citan \"ejecutiv\")"
-},
-"2a3c51e8509b": {
-"estado": "cubierta",
-"anclas": [
-"oracle4",
-"oracle6"
-],
-"motivo": "idem"
-},
-"0121c9f6349c": {
-"estado": "cubierta",
-"anclas": [
-"oracle4",
-"oracle6"
-],
-"motivo": "idem"
-},
-"5d9f7246e8b7": {
-"estado": "cubierta",
-"anclas": [
-"oracle4",
-"oracle6"
-],
-"motivo": "idem"
-},
-"5ac568d562f0": {
-"estado": "cubierta",
-"anclas": [
-"oracle33#fin de turno humano=#: hay acciones opcionales"
-],
-"motivo": ""
-},
-"80e5097f0e27": {
-"estado": "cubierta",
-"anclas": [
-"oracle34#sin activos bloqueados no se ofrece",
-"oracle20#contacto: a) caja, b) espacio vacío más a la izquierda (reordenando activos), c) sustituir un contacto"
-],
-"motivo": ""
-},
-"740d8071d36c": {
-"estado": "cubierta",
-"anclas": [
-"oracle75#iglesia: limosna + activo + contacto"
-],
-"motivo": ""
-},
-"ca98aa5a72ee": {
-"estado": "cubierta",
-"anclas": [
-"oracle17#colocar: no se puede sustituir un activo"
-],
-"motivo": ""
-},
-"89e54211a515": {
-"estado": "cubierta",
-"anclas": [
-"oracle3#umbral: líneas cruzadas al subir"
-],
-"motivo": ""
-},
-"f8007a33536a": {
-"estado": "cubierta",
-"anclas": [
-"oracle27#no baja del fondo de la pista"
-],
-"motivo": ""
-},
-"1ce331b84a6b": {
-"estado": "cubierta",
-"anclas": [
-"oracle27#no baja del fondo de la pista"
-],
-"motivo": ""
-},
-"e5eaf25b109f": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#cubos tras op"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"dc9c31794773": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#cubos tras op"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"bae331f1ed12": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#cubos tras op"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"d86bdf3791a2": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#cubos tras op"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"9907297af612": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#cubos tras op"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"b1594701d776": {
-"estado": "cubierta",
-"anclas": [
-"oracle85## cubos de notoriedad en la parte inferior"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"64dc5714b5b9": {
-"estado": "cubierta",
-"anclas": [
-"oracle85## cubos de notoriedad en la parte inferior"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"4dfe40471d5f": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#mazo de patrulla"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"a5ff93a33399": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#activo acción extra desbloqueado"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"b2a73e57fc02": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#los # activos restantes"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"2bb6a2076ff8": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#sandra empieza en el hospital"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"a1ac584412d9": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#casa segura ya visitada no es visitable"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"3160f7ff789d": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#el bonus de visitar todas"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"f4b8cb35aa7c": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#negocio cerrado sin llave"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"25a95add3dba": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#negocio cerrado sin llave"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"0a48c3ab220c": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#el primero que escapa no paga"
-],
-"motivo": "sentencia revisada contra oracle85"
-},
-"66a46416baca": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"466a13c0ebb3": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"7a5bc91bdb15": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"672c78310286": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"bd713c8e8689": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"ece924bb5bc2": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"b3c285e3eb82": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"7978d58eb590": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"5a98ded929c4": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"1cbf3c97abf9": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"faa47c2c9b52": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"208f645acc94": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"ff2171f8159a": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"5ba52edc1dc8": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"6e0b97d2b8ad": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"b8ff92e4ed4c": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"370360aadd7e": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"1e2ed5318ad2": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"be723fcb4001": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"3431b1ff9ea4": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"bdbc00313497": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"81b2dfa370f9": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"fd54e2135258": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"14e0d0247a89": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"4e7911370b57": {
-"estado": "no_normativa",
-"motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
-},
-"edf9315e6eaf": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#destinos del helipad"
-],
-"motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
-},
-"7c32821fa513": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#destinos del helipad"
-],
-"motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
-},
-"e3cc8346a8d0": {
-"estado": "cubierta",
-"anclas": [
-"oracle85#destinos del helipad"
-],
-"motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
-}
+ "03f5c94b66c9": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "a8cf2496e5e2": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "05e2bfa2b5d6": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "d48c9bf90830": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "e54779590e82": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "4ebf9e6c75f0": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "a55714801289": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "650fd0b86df3": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "7c823f77d968": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "1cf8cc07b20a": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "0b6cd652ea61": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "964885fc8a20": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "39333f658e5f": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "9850a138b1b9": {
+  "estado": "no_normativa",
+  "motivo": "cita de película (rótulo decorativo)"
+ },
+ "d967cff16a0e": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "e3a555edf054": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "54403c0a8481": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "4d55203c5abb": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "e1a0baa92796": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "2ceee49119a6": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "dee2655f5eec": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "fc8b3a5e1007": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "a65a23769ed4": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "73ce159fdd4a": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "0824508acdd3": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado en el libro (la regla que ilustra está en otra frase)"
+ },
+ "3b25cbc7280b": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "14c0a61a5135": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "89e921a98354": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "69604a25a25f": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "6d12c23e9830": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "127241691235": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "647771331447": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "b4acfe26a7bd": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "4d64546d1f3f": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "dcaa49d67b23": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "b5150c4c6a11": {
+  "estado": "no_normativa",
+  "motivo": "resumen/introducción de la ronda (las reglas están en sus secciones)"
+ },
+ "4d2d297fa830": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle10#prep #: cara del tablero según jugadores"
+  ],
+  "motivo": "componentes"
+ },
+ "a4e4fe0dea2c": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle10#prep #: cara del tablero según jugadores"
+  ],
+  "motivo": ""
+ },
+ "241371614dc3": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle10#prep #: cara del tablero según jugadores"
+  ],
+  "motivo": ""
+ },
+ "24407ad814b6": {
+  "estado": "no_normativa",
+  "motivo": "aclaración: el orden de colocación no importa (el motor no depende del orden)"
+ },
+ "0924a7e1e9c6": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle10#prep #: tiempo en la casilla inicial"
+  ],
+  "motivo": "cada jugador toma su tablero y piezas: setup"
+ },
+ "caa81db4920e": {
+  "estado": "no_normativa",
+  "motivo": "frase de introducción de una figura"
+ },
+ "940abbc5a3dd": {
+  "estado": "no_normativa",
+  "motivo": "quién empieza = quien robó un banco más recientemente: no verificable en digital (ver dudas: primer jugador)"
+ },
+ "6f4c8592d61c": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle83#np#: sandra con # o # jugadores (pág. # y #)"
+  ],
+  "motivo": ""
+ },
+ "a0af116f9d94": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle25#grafo: conexiones entre regiones de losetas vecinas = parejas de terreno con ≥ # px de contacto",
+   "oracle3#ciudad: opciones de colocación = losetas con ≥# vecinas y terreno coincidente"
+  ],
+  "motivo": "esquina = 0 px de contacto"
+ },
+ "49c570cbd34f": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle12#orden de turno: notoriedad ↓ y empates en orden invertido",
+   "audit#r: día # empate => orden invertido"
+  ],
+  "motivo": ""
+ },
+ "88fd51ad4ca0": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle55#día # parte #: marcador en la casilla de acciones",
+   "oracle12#orden de turno"
+  ],
+  "motivo": ""
+ },
+ "ba1d534021d9": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle82#escapedpart = día·# + parte del turno en que escapó (seed #)"
+  ],
+  "motivo": ""
+ },
+ "d84b7ffa83cf": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle32#noche con # disco: se ofrece",
+   "oracle22#noche/amanecer: sólo con un disco que ya tenías antes de esta parte"
+  ],
+  "motivo": ""
+ },
+ "1ed1f726a744": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle23#descansar #: los contactos usados vuelven a estar disponibles",
+   "oracle28#voltear: devuelve todo el equipo boca arriba"
+  ],
+  "motivo": ""
+ },
+ "caf306a98300": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle4",
+   "oracle6"
+  ],
+  "motivo": "acciones ejecutivas (test de prueba entera: citan \"ejecutiv\")"
+ },
+ "2a3c51e8509b": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle4",
+   "oracle6"
+  ],
+  "motivo": "idem"
+ },
+ "0121c9f6349c": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle4",
+   "oracle6"
+  ],
+  "motivo": "idem"
+ },
+ "5d9f7246e8b7": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle4",
+   "oracle6"
+  ],
+  "motivo": "idem"
+ },
+ "5ac568d562f0": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle33#fin de turno humano=#: hay acciones opcionales"
+  ],
+  "motivo": ""
+ },
+ "80e5097f0e27": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle34#sin activos bloqueados no se ofrece",
+   "oracle20#contacto: a) caja, b) espacio vacío más a la izquierda (reordenando activos), c) sustituir un contacto"
+  ],
+  "motivo": ""
+ },
+ "740d8071d36c": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle75#iglesia: limosna + activo + contacto"
+  ],
+  "motivo": ""
+ },
+ "ca98aa5a72ee": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle17#colocar: no se puede sustituir un activo"
+  ],
+  "motivo": ""
+ },
+ "89e54211a515": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle3#umbral: líneas cruzadas al subir"
+  ],
+  "motivo": ""
+ },
+ "f8007a33536a": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle27#no baja del fondo de la pista"
+  ],
+  "motivo": ""
+ },
+ "1ce331b84a6b": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle27#no baja del fondo de la pista"
+  ],
+  "motivo": ""
+ },
+ "e5eaf25b109f": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#cubos tras op"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "dc9c31794773": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#cubos tras op"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "bae331f1ed12": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#cubos tras op"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "d86bdf3791a2": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#cubos tras op"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "9907297af612": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#cubos tras op"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "b1594701d776": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85## cubos de notoriedad en la parte inferior"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "64dc5714b5b9": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85## cubos de notoriedad en la parte inferior"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "4dfe40471d5f": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#mazo de patrulla"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "a5ff93a33399": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#activo acción extra desbloqueado"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "b2a73e57fc02": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#los # activos restantes"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "2bb6a2076ff8": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#sandra empieza en el hospital"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "a1ac584412d9": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#casa segura ya visitada no es visitable"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "3160f7ff789d": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#el bonus de visitar todas"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "f4b8cb35aa7c": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#negocio cerrado sin llave"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "25a95add3dba": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#negocio cerrado sin llave"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "0a48c3ab220c": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#el primero que escapa no paga"
+  ],
+  "motivo": "sentencia revisada contra oracle85"
+ },
+ "66a46416baca": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "466a13c0ebb3": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "7a5bc91bdb15": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "672c78310286": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "bd713c8e8689": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "ece924bb5bc2": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "b3c285e3eb82": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "7978d58eb590": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "5a98ded929c4": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "1cbf3c97abf9": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "faa47c2c9b52": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "208f645acc94": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "ff2171f8159a": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "5ba52edc1dc8": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "6e0b97d2b8ad": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "b8ff92e4ed4c": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "370360aadd7e": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "1e2ed5318ad2": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "be723fcb4001": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "3431b1ff9ea4": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "bdbc00313497": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "81b2dfa370f9": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "fd54e2135258": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "14e0d0247a89": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "4e7911370b57": {
+  "estado": "no_normativa",
+  "motivo": "ejemplo desarrollado, narrativa o frase de enlace (la regla está en otra frase)"
+ },
+ "edf9315e6eaf": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#destinos del helipad"
+  ],
+  "motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
+ },
+ "7c32821fa513": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#destinos del helipad"
+  ],
+  "motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
+ },
+ "e3cc8346a8d0": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle85#destinos del helipad"
+  ],
+  "motivo": "modelo propio de distancia entre losetas (oracle85 G5)"
+ },
+ "9a4d70b66295": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#sandra está en el orden de turno",
+   "oracle86#el orden de sandra se ajusta"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "85751b94617d": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#el motor añade a sandra (*)"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "5ef65305fe82": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#se mueve directamente a la ubicación"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "ea6663a0510f": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#salida abierta el día #: sólo se mueve"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "23403c4ef3e7": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#el turno de un autómata sólo encola"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "47336a31c21a": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#la carta usada sale del juego"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "96f5e7191cf1": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#acciones extra ganadas por contactos"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "fffdb2242e59": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#casa segura: cubo en el hexágono rojo"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "91b125bdc59a": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#acciones extra ganadas por contactos"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "f44d25776a96": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#sandra cruza un umbral"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "f9e1ba117af2": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#un jugador cruza y sandra tiene menos"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "c8e7bfac34b4": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#costa no tiene dinero"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "c908827dc1a4": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#costa usa # cubos de seguimiento"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "4331b7281cfd": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#el marcador de orden de costa"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "74747209bfd6": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#costa tiene su carta de plan de escape"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "3672004a52ac": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#costa: tienda d"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "ebc3ec8c6521": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle86#costa escapa el día #"
+  ],
+  "motivo": "comprobada con el modelo independiente de Sandra/Costa (oracle86)"
+ },
+ "838498fa9996": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#la oferta de pagar $#k",
+   "oracle87#sin $#k no se ofrece",
+   "oracle87#con $#k sí se ofrece"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "f1fbf07a317b": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#cada jugador coloca # loseta por turno"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "d98bcdcea21d": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#los policías de la loseta se mueven con ella"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "dc560fcd2536": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#cada espacio de negocio / casa segura se rellena"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "b4e58346df2c": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#cada espacio de negocio / casa segura se rellena"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "f35a164646d6": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#sólo se puede escapar el día #"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "45a253489504": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#acción ejecutiva: el policía va de cualquier loseta"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "6f93f380a5c9": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#acción ejecutiva: el policía va de cualquier loseta"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "1631fa2c6930": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#opciones de mover un policía por umbral"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "202caba20ed8": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#sólo se puede escapar el día #"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "ad3d7c5235d3": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#sin dinero para pagar la salida la opción de escapar existe",
+   "oracle87#sin dinero suficiente: arrestado"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "5ae2441c54c8": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#el jugador que escapa en esta parte del día",
+   "oracle87#pero no en las partes siguientes"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "a4ac3c50dc77": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#la policía se mueve hacia la última ubicación conocida"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "ccb739568284": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#la partida acaba",
+   "oracle87#la partida termina cuando no queda ningún humano"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "344ebe95db17": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#sólo pueden ganar los jugadores que escapan"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ },
+ "031ed6093cd5": {
+  "estado": "cubierta",
+  "anclas": [
+   "oracle87#en la salida se puede elegir no escapar"
+  ],
+  "motivo": "comprobada con escenas dirigidas (oracle87)"
+ }
 }

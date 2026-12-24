@@ -69,3 +69,5 @@ for o in audit oracle2 oracle3 oracle4 oracle5 oracle6 oracle7 oracle8 oracle9 o
 echo "== oracle6 (misiones/habilidades pre-reveladas)"; PREREVEAL=1 node test/oracle6.js ${1:-100} ${2:-1} 2>&1 | sed -n "/VIOLACIONES/,/COBERTURA/p" | grep -v COBERTURA | head -20
 echo "== prueba visual (manual, lenta): python3 tools/audit_visual.py ui/dist/index.html 60"
 echo "== pwa =="; python3 tools/audit_pwa.py ui/dist 2>&1 | tail -3
+echo "== oracle86 (modelo independiente de Sandra y Costa: turno, notoriedad, Contactos, fichas, tiendas, salidas, umbrales)"; node test/oracle86.js | head -2
+echo "== oracle87 (policías, losetas, desbloqueo, escapar, fin de partida)"; node test/oracle87.js | head -2

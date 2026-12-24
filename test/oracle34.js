@@ -91,7 +91,7 @@ for (const seed of [4, 17]) {
   const exits = g.nodes.filter(n => n.kind === 'loc' && /^exit\d$/.test(n.name));
   if (exits.length) { const ex = exits[0]; const id = Number(ex.name.slice(4)); Tn.pos = ex.key; Tn.start = ex.key; Tn.mp = 0; Tn.noMove = false; const TV = require('../src/turn');
     const can = (day, patrol, blocked, money) => { S.day = day; S.patrol[id] = patrol; S.blocked[id] = blocked; P.money = money; return TV.travelOptions(S, P).some(o => o.a === 'escape'); }; const cost = TV.escapeCost(S, P);
-    T('escapar: día 3, abierta, con dinero justo', can(3, 1, false, cost), true); T('escapar: $1k menos', can(3, 1, false, cost - 1), false); T('escapar: día 2', can(2, 1, false, 99), false); T('escapar: día 1', can(1, 1, false, 99), false);
+    T('escapar: día 3, abierta, con dinero justo', can(3, 1, false, cost), true); T('escapar con $1k menos: la opción existe (pág. 21: sin dinero te arrestan; oracle87 comprueba el arresto)', can(3, 1, false, cost - 1), true); T('escapar: día 2', can(2, 1, false, 99), false); T('escapar: día 1', can(1, 1, false, 99), false);
     T('escapar: salida bloqueada', can(3, 1, true, 99), false); T('escapar: salida con 2 patrullas', can(3, 2, true, 99), false); T('escapar: sin patrulla (0)', can(3, 0, false, 99), false); }
   X.viab = savedViab;
 }

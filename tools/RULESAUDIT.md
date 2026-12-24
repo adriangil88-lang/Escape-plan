@@ -459,3 +459,10 @@ De las 121 frases con ancla amplia o de prueba entera, se revisaron a mano 62: 2
 - Menú: estado «Preparando / Descargando n/N / Instalación completa / Listo para jugar sin conexión»; botón «Instalar app» si el navegador lo ofrece; los botones Online se desactivan sin red (la IA sigue).
 - Actualización: en el menú se aplica sola; a mitad de partida sale la barra «Hay una versión nueva» con «Actualizar» y ✕, sin recargar.
 - Oráculo `tools/audit_pwa.py` (Chrome real): instalación, recarga sin red, partida sin red, detección de versión nueva, barra, Actualizar, autoaplicación en el menú, sin errores JS. Límites declarados dentro del script.
+
+## Auditoría nº69 — frases débiles: Sandra, Costa, policías, escape
+- Índice: ancla propia 479→513 de 545 cubiertas (94,1 %); 32 frases siguen con ancla amplia o de prueba entera (declaradas como límite en el oráculo del índice).
+- **oracle86** (modelo independiente de los turnos de Sandra y Costa, ~5000 comprobaciones): primera carta válida, salidas abiertas, cubos de notoriedad exactos, Contactos, fichas de Acción Extra, casas seguras, tiendas A-D, salidas cerradas, umbrales, orden de turno, ingresos. 11 de 12 mutantes muertos (el 12º es equivalente: la comprobación de negocio cerrado de Costa está duplicada).
+- **oracle87** (policías con BFS propio, colocar loseta, desbloqueo $3k, escapar, fin de partida): 603 comprobaciones; 7 mutantes muertos, 1 equivalente (tabla de 2 jugadores en solitario).
+- **Fallo real corregido en el motor (pág. 21)**: «If you do not have enough money to escape the city, you are arrested and out of the game». Antes el motor ocultaba la opción de escapar sin dinero; ahora se ofrece (marcada «sin dinero suficiente: te arrestarán»), tras Evitar se arresta al jugador y queda fuera, y la IA nunca la elige. Duda D7 en el índice. oracle34 actualizado.
+- Pendientes (32 frases): preparación (losetas de Salida sobre las cartas de patrulla, pilas de Fixer), acciones ejecutivas (Metro/Heliport y Evitar, págs. 18-24), Escape Plan (págs. 14-17), Fixers del Upgrade Pack.

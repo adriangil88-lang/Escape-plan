@@ -1,6 +1,6 @@
 # Índice de reglas (auditoría nº67)
 
-1019 frases únicas: cubierta 545, no normativa 474, hueco 0. Ancla propia 479, amplia 22, prueba entera 44, revisadas a mano 38.
+1019 frases únicas: cubierta 545, no normativa 474, hueco 0. Ancla propia 513, amplia 12, prueba entera 20, revisadas a mano 74.
 
 ## Límites
 1. ANCLAJE HEURÍSTICO: la relación frase↔aserción de las frases no revisadas a mano se decide por vocabulario (glosario concepto EN → etiqueta ES, ponderado por rareza). "cubierta" significa «existe una aserción que habla de los mismos conceptos», NO «la aserción comprueba exactamente esa frase».
@@ -20,3 +20,4 @@
 - **D4 Teniente Costa en una Tienda con 5 pilas de taquilla**: descarta una pila entera al azar cuando no tiene hueco libre (sustituye exactamente una pila). Prueba `oracle16`. Pregunta: Cuando Costa visita una Tienda sin espacio libre, ¿cuál de sus pilas se sustituye: la más antigua, la de menor valor o una al azar?
 - **D5 Primer jugador («quien robó un banco más recientemente»)**: se sortea con la semilla de la partida (no es verificable en digital). Prueba `oracle12`. Pregunta: ¿Se prefiere un sorteo o que el humano elija quién empieza en la versión digital?
 - **D6 Teniente Costa y los efectos que evitan «todos los policías de una loseta»**: Costa es policía pero corrupto: el Coche rápido/Luchador/Boxeador/Ninja/activo «evitar» NO lo quitan (se le paga $3k o 2 heridas); sólo Stunt («1 policía de cualquier tipo») puede evitarlo. Prueba `oracle84`. Pregunta: «Avoid all Police Officers on one tile»: ¿incluye a Costa (que es un Police Officer) o hay que pagarle siempre?
+- **D7 Escapar sin dinero suficiente (pág. 21)**: Se puede elegir salir sin dinero: tras el paso de Evitar el jugador es arrestado y queda fuera de la partida; no se le cobra nada y no puntúa. La IA nunca lo elige.. Prueba `oracle87`. Pregunta: «If you do not have enough money to escape the city, you are arrested»: ¿se puede intentar salir sin el dinero (y ser arrestado), o la opción no existe y el jugador simplemente no escapa?
