@@ -55,6 +55,7 @@ echo "== oracle77 (colocar objeto, Ubicación inexistente, policías sin loseta)
 echo "== oracle78 (Gas Can, endTurn, anuncios último Negocio/Casa Segura, acción ilegal, orden)"; node test/oracle78.js | tail -2
 echo "== oracle79 (K2, habilidad K2-2, Alcantarilla, curar 1, Metro 0 PM)"; node test/oracle79.js | tail -2
 echo "== oracle80 (Disfraz, misión sin usar, gasolina, Alcantarilla sin aislar)"; node test/oracle80.js | tail -2
+echo "== oracle81 (desbloquear Activo, Chopper, Fixer Motocicleta)"; node test/oracle81.js | tail -2
 echo "== oracle31 (juego forzado + calidad IA)"; node test/oracle31.js 130 ${2:-1} 40 | grep -E "^partidas|CALIDAD|VIOLACIONES"
 echo "== texto de las decisiones (UI real)"; [ -f ui/dist/index.html ] && python3 tools/text_audit.py ui/dist/index.html 40 | tail -2
 node test/oracle_data.js | tail -1

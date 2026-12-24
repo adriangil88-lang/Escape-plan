@@ -431,3 +431,6 @@ Primeros Auxilios (ficha y Fixer), Médico y el Activo «curar» se ofrecen aunq
 
 ## Auditoría nº62 (mutación OPS2 semilla 6201, 60 mutantes; 52 muertos + 8 supervivientes)
 oracle80 cubre: Disfraz con una sola opción en un helipuerto (exec.js:195), misión inicial sin usar (powers.js:81), gasolina monótona en pasos y Alcantarilla (turn.js:181) y Alcantarilla sin aislar por agua (exec.js:237). Equivalentes: bots.js:106 (último case), core.js:16 (PRNG), city.js:88 (guarda de nodo inexistente que no se da), turn.js:204 (atajo de helipuerto, ver nº57). Sin cambios en src/.
+
+## Auditoría nº63 (mutación OPS2 semilla 6301, 60 mutantes; 55 muertos + 5 supervivientes)
+oracle81 cubre: unlockAsset de un Activo ausente (engine.js:66), Chopper/Chopper2 sin disco extra (exec.js:306) y Fixer Motocicleta sólo con habilidades de banda (exec.js:202). Equivalentes: exec.js:215 (cae en `masterkey`, que sólo hace break) y exec.js:77 (la distancia de una celda a sí misma es 0, ya filtrada por d>=1). Sin cambios en src/.
