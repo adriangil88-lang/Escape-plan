@@ -486,3 +486,10 @@ De las 121 frases con ancla amplia o de prueba entera, se revisaron a mano 62: 2
 - Parte C: barrido de las 474 frases «no normativas» con palabras de obligación (must/cannot/never/always/only): salió 1 mal clasificada («He always escapes», Costa, pág. 23, tomada por título); ya es cubierta (oracle16). 0 pendientes de revisar.
 - Nota: oracle89 lee data/rules_index.json, así que tras cambiar el índice hay que correr `node tools/build_indice.js` dos veces.
 - Índice: 545 cubiertas, 474 no normativas, 0 huecos.
+
+## Auditoría nº73 — oracle90: método inverso por cobertura de código (del motor a las reglas)
+- Método distinto: ejecuta las 90 pruebas con cobertura V8 y busca qué líneas/ramas del motor (src/*.js) no ejecuta NINGUNA. Si una regla está implementada pero nadie la ejecuta, nadie la vigila.
+- Resultado: 2179 líneas de código, 58 sin ejecutar (2,7 %) y 0 son reglas sin vigilar: 21 son funciones muertas (sin llamadas; confirmado con grep), 33 son la IA (entrenamiento/decisión), 3 de texto, 3 defensas y 29 triadas a mano dentro del oráculo (guardas, respaldos, cosméticas, inalcanzable por datos: `SANDRA_NOTO` de Negocios siempre +1, rama redundante de Costa/negocio cerrado). Además detecta ramas parciales dentro de una línea (se comprobó con una rama inyectada).
+- Dos ramas de regla quedaron sin ejecutar y se comprobaron en la parte B del oráculo: exposición de Contactos vacía (pág. 13, «si el mazo está vacío no robes») y Sombra apilando una Taquilla/Salida sin gastar hueco ni ganar notoriedad.
+- Fallo del motor: ninguno. Sobra código muerto (no se borra: no afecta a las reglas).
+- Límite: V8 mide ejecución, no corrección; las pruebas se miden con sus argumentos reducidos de la batería (6 partidas, semilla 1).

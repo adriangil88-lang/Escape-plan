@@ -73,3 +73,4 @@ echo "== oracle86 (modelo independiente de Sandra y Costa: turno, notoriedad, Co
 echo "== oracle87 (policías, losetas, desbloqueo, escapar, fin de partida)"; node test/oracle87.js | head -2
 echo "== oracle88 (frases con ancla débil: salidas, noche, ferry, metro, bonus, llave maestra, K2…)"; node test/oracle88.js | head -2
 echo "== oracle89 (léxico-numérico: cifras del reglamento vs anclas + cifras dirigidas)"; node test/oracle89.js | grep -v "^  \[" | head -6
+echo "== oracle90 (cobertura de código inversa: líneas del motor que ninguna prueba ejecuta; ~3 min)"; node test/oracle90.js | grep -v "^  src" | head -8

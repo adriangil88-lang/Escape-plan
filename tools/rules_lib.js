@@ -13,5 +13,5 @@ function runTest(t, args) { return new Promise((res) => { const out = path.join(
 async function runAll(tests, argsFor, par = Math.max(2, os.cpus().length)) { const q = tests.slice(), out = {}; await Promise.all(Array.from({ length: par }, async () => { while (q.length) { const t = q.shift(); out[t] = await runTest(t, argsFor(t)); } })); return out; }
 // etiquetas ESTÁTICAS (literales dentro de T(/V(/eq( ...) para las pruebas estilo V, que no registran aserciones superadas
 function staticLabels(t) { const s = fs.readFileSync(path.join(ROOT, 'test', t + '.js'), 'utf8'); const L = new Set(); const re = /\b(?:T|V|eq|ok)\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g; let m; while ((m = re.exec(s))) L.add(normLabel(m[2].replace(/\$\{[^}]*\}/g, '0'))); return [...L]; }
-const listTests = () => fs.readdirSync(path.join(ROOT, 'test')).filter(f => /^(oracle\d+|oracle_data|oracle_tie|audit|rules_unit)\.js$/.test(f)).map(f => f.replace(/\.js$/, ''));
+const listTests = () => fs.readdirSync(path.join(ROOT, 'test')).filter(f => /^(oracle\d+|oracle_data|oracle_tie|audit|rules_unit)\.js$/.test(f) && f !== 'oracle90.js').map(f => f.replace(/\.js$/, ''));
 module.exports = { ROOT, sha, extract, normLabel, runTest, runAll, staticLabels, listTests, FAILRE };
